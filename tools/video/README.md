@@ -39,7 +39,7 @@ com os frames capturados. Num rebrand futuro, regeneram-se dos templates
    vídeo): backend normal (`bun run server/index.ts`) com a mesma DB;
    garantir que `EXTRA_TRUSTED_ORIGINS` inclui a origem usada. O login de
    captura é `demo` / `demo-mode-oficinaos-2026`.
-3. **Capturar**: `python tools/video/capture.py http://localhost:4001 <pasta-trabalho>`
+3. **Capturar**: `python tools/video/capture.py http://localhost:4001 "<pasta-trabalho>"`
 4. **Montar**: copia `tools/video/assets/*.png` para a pasta de trabalho e, **dentro
    dela**, invoca o script pelo caminho absoluto do repo — os inputs são lidos do
    diretório corrente, não da pasta do script:
