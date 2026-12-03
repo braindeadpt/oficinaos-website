@@ -43,7 +43,7 @@ com os frames capturados. Num rebrand futuro, regeneram-se dos templates
 4. **Montar**: copia `tools/video/assets/*.png` para a pasta de trabalho e, **dentro
    dela**, invoca o script pelo caminho absoluto do repo — os inputs são lidos do
    diretório corrente, não da pasta do script:
-   `python C:/Users/<tu>/Documents/oficinaos-website/tools/video/build.py`
+   `python "C:/Users/<tu>/Documents/oficinaos-website/tools/video/build.py"`
    (precisa dos 8 PNG + os 3 frames capturados na pasta; ffmpeg no PATH)
 5. **Posters**: frame representativo (t=6, painel) em 640/1280 → webp + avif
    ```bash
