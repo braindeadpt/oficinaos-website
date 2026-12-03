@@ -1028,19 +1028,10 @@
     text-decoration-color: currentColor;
   }
 
-  /* Formulário da lista de espera (componente partilhado): só as cores, na linguagem desta página. */
+  /* Formulário da lista de espera (componente partilhado): herda a marca canónica
+     (tokens.css) — sem overrides locais de cor. */
   .pb-wait {
-    --oos-color-primary: #14171a;
-    --color-primary: #14171a;
-    --oos-color-primary-hover: #2a2f34;
-    --color-primary-hover: #2a2f34;
-    --oos-color-on-primary: #ffffff;
-    --color-on-primary: #ffffff;
-    --oos-color-link: #14171a;
-    --color-link: #14171a;
-    --oos-color-focus: #0b8f63;
-    --color-focus: #0b8f63;
-    background: #f6f6f3;
+    background: var(--oos-color-surface-2);
   }
   .pb-wait > section {
     background: transparent;
@@ -1049,38 +1040,10 @@
     border-radius: 999px;
     padding-inline: 1.5rem;
   }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) .pb-wait {
-      --oos-color-primary: #eef1f3;
-      --color-primary: #eef1f3;
-      --oos-color-primary-hover: #ffffff;
-      --color-primary-hover: #ffffff;
-      --oos-color-on-primary: #14171a;
-      --color-on-primary: #14171a;
-      --oos-color-link: #eef1f3;
-      --color-link: #eef1f3;
-      background: #101316;
-    }
-  }
-  :root[data-theme="dark"] .pb-wait {
-    --oos-color-primary: #eef1f3;
-    --color-primary: #eef1f3;
-    --oos-color-primary-hover: #ffffff;
-    --color-primary-hover: #ffffff;
-    --oos-color-on-primary: #14171a;
-    --color-on-primary: #14171a;
-    --oos-color-link: #eef1f3;
-    --color-link: #eef1f3;
-    background: #101316;
-  }
 
-  /* Perguntas frequentes (componente partilhado, <details> nativo): cartões na linguagem desta página. */
+  /* Perguntas frequentes (componente partilhado, <details> nativo): cartões na marca canónica. */
   .pb-faq {
-    background: #ffffff;
-    --oos-color-text: #14171a;
-    --color-text: #14171a;
-    --oos-color-text-muted: #5b636b;
-    --color-text-muted: #5b636b;
+    background: var(--oos-color-surface);
   }
   .pb-faq > section {
     background: transparent;
@@ -1099,13 +1062,15 @@
     border: 0;
     border-radius: 1.125rem;
     padding: 0 1.25rem;
-    background: #f6f6f3;
-    box-shadow: 0 0 0 1px rgb(20 23 26 / 0.07);
+    background: var(--oos-color-bg);
+    box-shadow: 0 0 0 1px color-mix(in oklab, var(--oos-color-text) 7%, transparent);
     transition: box-shadow 0.2s;
   }
   .pb-faq .divide-y > details[open] {
-    background: #ffffff;
-    box-shadow: 0 0 0 1px rgb(20 23 26 / 0.12), 0 10px 30px -12px rgb(20 23 26 / 0.18);
+    background: var(--oos-color-surface);
+    box-shadow:
+      0 0 0 1px color-mix(in oklab, var(--oos-color-text) 12%, transparent),
+      0 10px 30px -12px color-mix(in oklab, var(--oos-color-text) 18%, transparent);
   }
   .pb-faq summary {
     font-size: 1.0625rem;
@@ -1113,43 +1078,13 @@
     padding-block: 1.125rem;
   }
   .pb-faq summary:focus-visible {
-    outline: 2px solid #0b8f63;
+    outline: 2px solid var(--oos-color-focus);
     outline-offset: 4px;
     border-radius: 0.5rem;
   }
   .pb-faq details p {
     padding-bottom: 1.25rem;
     line-height: 1.65;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) .pb-faq {
-      background: #171b1f;
-      --oos-color-text: #eef1f3;
-      --color-text: #eef1f3;
-      --oos-color-text-muted: #a3acb4;
-      --color-text-muted: #a3acb4;
-    }
-    :root:not([data-theme="light"]) .pb-faq .divide-y > details {
-      background: #101316;
-      box-shadow: 0 0 0 1px rgb(255 255 255 / 0.08);
-    }
-    :root:not([data-theme="light"]) .pb-faq .divide-y > details[open] {
-      background: #1d2125;
-    }
-  }
-  :root[data-theme="dark"] .pb-faq {
-    background: #171b1f;
-    --oos-color-text: #eef1f3;
-    --color-text: #eef1f3;
-    --oos-color-text-muted: #a3acb4;
-    --color-text-muted: #a3acb4;
-  }
-  :root[data-theme="dark"] .pb-faq .divide-y > details {
-    background: #101316;
-    box-shadow: 0 0 0 1px rgb(255 255 255 / 0.08);
-  }
-  :root[data-theme="dark"] .pb-faq .divide-y > details[open] {
-    background: #1d2125;
   }
 
   /* entrada suave ao fazer scroll — só onde o browser a suporta; o resto vê tudo de imediato */
