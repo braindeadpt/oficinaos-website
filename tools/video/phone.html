@@ -1,0 +1,42 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  * { margin: 0; box-sizing: border-box; }
+  body {
+    width: 1920px; height: 863px; overflow: hidden;
+    background: radial-gradient(1200px 700px at 50% 30%, #16213e 0%, #0a0f1d 60%, #05070e 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-family: "Segoe UI", system-ui, sans-serif;
+  }
+  .phone {
+    width: 430px; height: 800px; border-radius: 46px;
+    background: #0d1117; padding: 12px;
+    box-shadow: 0 40px 90px rgba(0,0,0,.75), 0 0 0 2px #2a3345,
+                0 0 80px rgba(37,99,235,.18);
+    position: relative;
+  }
+  .screen {
+    width: 100%; height: 100%; border-radius: 36px; overflow: hidden;
+    position: relative; background: linear-gradient(#e0e8ed, #d6e0e7);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .screen img { width: 100%; height: 100%; object-fit: contain; }
+  .notch {
+    position: absolute; top: 12px; left: 50%; transform: translateX(-50%);
+    width: 120px; height: 26px; border-radius: 14px; background: #0d1117; z-index: 5;
+  }
+</style>
+</head>
+<body>
+  <div class="phone">
+    <div class="notch"></div>
+    <div class="screen"><img id="s" src=""></div>
+  </div>
+  <script>
+    const p = new URLSearchParams(location.search);
+    document.getElementById('s').src = p.get('img') || 'f5-crop.png';
+  </script>
+</body>
+</html>
