@@ -205,6 +205,16 @@
   --aurora-c: rgb(56 189 248 / 0.14);
   --dot-color: rgb(37 99 235 / 0.11);
 
+
+  /* Estáticos — os valores claros da marca, sem adaptação ao tema.
+     Para superfícies permanentemente claras por design: os ecrãs simulados de produto
+     nos heroes (mockups) — verde brilhante de dark mode sobre ecrã branco não tem contraste. */
+  --oos-static-accent: #047857;
+  --oos-static-mint: #10b981;
+  --oos-static-mint-soft: #d1fae5;
+  --oos-static-warning: #a15c00;
+  --oos-static-warning-soft: #fcefd2;
+
   color-scheme: light;
 }
 

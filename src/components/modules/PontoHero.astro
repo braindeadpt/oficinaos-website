@@ -214,6 +214,17 @@ const draftCode = draftMatch ? draftMatch[2] : "";
     color: var(--ph-ink);
   }
 
+
+  /* Os ecrãs simulados são permanentemente claros — afixar os valores light da marca
+     (o tema escuro não se aplica dentro dos mockups). */
+  .ph-surface {
+    --oos-color-accent: var(--oos-static-accent);
+    --oos-mint: var(--oos-static-mint);
+    --oos-mint-soft: var(--oos-static-mint-soft);
+    --oos-color-warning: var(--oos-static-warning);
+    --oos-color-warning-soft: var(--oos-static-warning-soft);
+  }
+
   .ph-inner {
     max-width: 82rem;
     margin: 0 auto;

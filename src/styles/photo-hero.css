@@ -288,6 +288,15 @@
 }
 
 /* ---- portátil: a app (tamanhos em cqi: 100cqi = largura do ecrã) ---- */
+/* Os ecrãs simulados são permanentemente claros — afixar os valores light da marca. */
+.hh-app, .hh-track {
+  --oos-color-accent: var(--oos-static-accent);
+  --oos-mint: var(--oos-static-mint);
+  --oos-mint-soft: var(--oos-static-mint-soft);
+  --oos-color-warning: var(--oos-static-warning);
+  --oos-color-warning-soft: var(--oos-static-warning-soft);
+}
+
 .hh-app {
   display: grid;
   grid-template-columns: 6.5cqi 1fr;
