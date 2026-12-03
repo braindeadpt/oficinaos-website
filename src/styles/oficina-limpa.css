@@ -1,64 +1,26 @@
 /* Direção «Oficina limpa» — corpo das páginas de módulo (Livro de Ponto, Atendimento IA).
    Partilhado: classes .pb-*; o formulário (.pb-wait) e as FAQ (.pb-faq) são componentes comuns. */
 .pb {
-    --pb-bg: #f6f6f3;
-    --pb-bg-2: #ffffff;
-    --pb-ink: #14171a;
-    --pb-ink-2: #5b636b;
-    --pb-ink-3: #646c74;
-    --pb-line: rgb(20 23 26 / 0.09);
-    --pb-line-2: rgb(20 23 26 / 0.16);
-    --pb-ok: #0b8f63;
-    --pb-ok-soft: #dff5ea;
-    --pb-warn: #9a5b00;
-    --pb-warn-soft: #fbefd7;
-    --pb-info: #2f5bd3;
-    --pb-info-soft: #e7edfc;
-    --pb-shadow: 0 1px 1px rgb(20 23 26 / 0.04), 0 10px 30px -10px rgb(20 23 26 / 0.16);
-    --pb-dark: #14171a;
-    --pb-dark-2: #1d2125;
-    --pb-dark-ink: #eef1f3;
-    --pb-dark-ink-2: #a3acb4;
+    --pb-bg: var(--oos-color-bg);
+    --pb-bg-2: var(--oos-color-surface);
+    --pb-ink: var(--oos-color-text);
+    --pb-ink-2: var(--oos-color-text-muted);
+    --pb-ink-3: var(--oos-color-text-subtle);
+    --pb-line: var(--oos-color-border);
+    --pb-line-2: color-mix(in oklab, var(--oos-color-text) 16%, transparent);
+    --pb-ok: var(--oos-color-accent);
+    --pb-ok-soft: var(--oos-mint-soft);
+    --pb-warn: var(--oos-color-warning);
+    --pb-warn-soft: var(--oos-color-warning-soft);
+    --pb-info: var(--oos-color-info);
+    --pb-info-soft: var(--oos-color-info-soft);
+    --pb-shadow: var(--glass-shadow);
+    --pb-dark: #0f172a;
+    --pb-dark-2: #182235;
+    --pb-dark-ink: #eef2f7;
+    --pb-dark-ink-2: #9aa7b8;
     color: var(--pb-ink);
     background: var(--pb-bg);
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) .pb {
-      --pb-bg: #101316;
-      --pb-bg-2: #171b1f;
-      --pb-ink: #eef1f3;
-      --pb-ink-2: #a3acb4;
-      --pb-ink-3: #78828b;
-      --pb-line: rgb(255 255 255 / 0.08);
-      --pb-line-2: rgb(255 255 255 / 0.15);
-      --pb-ok: #3ddc97;
-      --pb-ok-soft: rgb(61 220 151 / 0.14);
-      --pb-warn: #f5b94a;
-      --pb-warn-soft: rgb(245 185 74 / 0.14);
-      --pb-info: #8fb0ff;
-      --pb-info-soft: rgb(143 176 255 / 0.14);
-      --pb-shadow: 0 1px 1px rgb(0 0 0 / 0.3), 0 10px 30px -10px rgb(0 0 0 / 0.5);
-      --pb-dark: #0b0d0f;
-      --pb-dark-2: #171b1f;
-    }
-  }
-  :root[data-theme="dark"] .pb {
-    --pb-bg: #101316;
-    --pb-bg-2: #171b1f;
-    --pb-ink: #eef1f3;
-    --pb-ink-2: #a3acb4;
-    --pb-ink-3: #78828b;
-    --pb-line: rgb(255 255 255 / 0.08);
-    --pb-line-2: rgb(255 255 255 / 0.15);
-    --pb-ok: #3ddc97;
-    --pb-ok-soft: rgb(61 220 151 / 0.14);
-    --pb-warn: #f5b94a;
-    --pb-warn-soft: rgb(245 185 74 / 0.14);
-    --pb-info: #8fb0ff;
-    --pb-info-soft: rgb(143 176 255 / 0.14);
-    --pb-shadow: 0 1px 1px rgb(0 0 0 / 0.3), 0 10px 30px -10px rgb(0 0 0 / 0.5);
-    --pb-dark: #0b0d0f;
-    --pb-dark-2: #171b1f;
   }
 
   /* ---------- estrutura ---------- */
@@ -619,7 +581,7 @@
     color: var(--pb-dark-ink-2);
   }
   .pb-eyebrow-dark span {
-    background: #3ddc97;
+    background: var(--oos-mint);
   }
   .pb-sms-points {
     margin-top: 2.25rem;
@@ -886,7 +848,7 @@
     box-shadow: 0 0 0 1px var(--pb-line);
   }
   .pb-table-wrap:focus-visible {
-    outline: 2px solid var(--pb-ok);
+    outline: 2px solid var(--oos-color-focus);
     outline-offset: 3px;
   }
   .pb-table {
@@ -1028,19 +990,10 @@
     text-decoration-color: currentColor;
   }
 
-  /* Formulário da lista de espera (componente partilhado): só as cores, na linguagem desta página. */
+  /* Formulário da lista de espera (componente partilhado): herda a marca canónica
+     (tokens.css) — sem overrides locais de cor. */
   .pb-wait {
-    --oos-color-primary: #14171a;
-    --color-primary: #14171a;
-    --oos-color-primary-hover: #2a2f34;
-    --color-primary-hover: #2a2f34;
-    --oos-color-on-primary: #ffffff;
-    --color-on-primary: #ffffff;
-    --oos-color-link: #14171a;
-    --color-link: #14171a;
-    --oos-color-focus: #0b8f63;
-    --color-focus: #0b8f63;
-    background: #f6f6f3;
+    background: var(--oos-color-surface-2);
   }
   .pb-wait > section {
     background: transparent;
@@ -1049,38 +1002,10 @@
     border-radius: 999px;
     padding-inline: 1.5rem;
   }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) .pb-wait {
-      --oos-color-primary: #eef1f3;
-      --color-primary: #eef1f3;
-      --oos-color-primary-hover: #ffffff;
-      --color-primary-hover: #ffffff;
-      --oos-color-on-primary: #14171a;
-      --color-on-primary: #14171a;
-      --oos-color-link: #eef1f3;
-      --color-link: #eef1f3;
-      background: #101316;
-    }
-  }
-  :root[data-theme="dark"] .pb-wait {
-    --oos-color-primary: #eef1f3;
-    --color-primary: #eef1f3;
-    --oos-color-primary-hover: #ffffff;
-    --color-primary-hover: #ffffff;
-    --oos-color-on-primary: #14171a;
-    --color-on-primary: #14171a;
-    --oos-color-link: #eef1f3;
-    --color-link: #eef1f3;
-    background: #101316;
-  }
 
-  /* Perguntas frequentes (componente partilhado, <details> nativo): cartões na linguagem desta página. */
+  /* Perguntas frequentes (componente partilhado, <details> nativo): cartões na marca canónica. */
   .pb-faq {
-    background: #ffffff;
-    --oos-color-text: #14171a;
-    --color-text: #14171a;
-    --oos-color-text-muted: #5b636b;
-    --color-text-muted: #5b636b;
+    background: var(--oos-color-surface);
   }
   .pb-faq > section {
     background: transparent;
@@ -1099,13 +1024,15 @@
     border: 0;
     border-radius: 1.125rem;
     padding: 0 1.25rem;
-    background: #f6f6f3;
-    box-shadow: 0 0 0 1px rgb(20 23 26 / 0.07);
+    background: var(--oos-color-bg);
+    box-shadow: 0 0 0 1px color-mix(in oklab, var(--oos-color-text) 7%, transparent);
     transition: box-shadow 0.2s;
   }
   .pb-faq .divide-y > details[open] {
-    background: #ffffff;
-    box-shadow: 0 0 0 1px rgb(20 23 26 / 0.12), 0 10px 30px -12px rgb(20 23 26 / 0.18);
+    background: var(--oos-color-surface);
+    box-shadow:
+      0 0 0 1px color-mix(in oklab, var(--oos-color-text) 12%, transparent),
+      0 10px 30px -12px color-mix(in oklab, var(--oos-color-text) 18%, transparent);
   }
   .pb-faq summary {
     font-size: 1.0625rem;
@@ -1113,43 +1040,13 @@
     padding-block: 1.125rem;
   }
   .pb-faq summary:focus-visible {
-    outline: 2px solid #0b8f63;
+    outline: 2px solid var(--oos-color-focus);
     outline-offset: 4px;
     border-radius: 0.5rem;
   }
   .pb-faq details p {
     padding-bottom: 1.25rem;
     line-height: 1.65;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) .pb-faq {
-      background: #171b1f;
-      --oos-color-text: #eef1f3;
-      --color-text: #eef1f3;
-      --oos-color-text-muted: #a3acb4;
-      --color-text-muted: #a3acb4;
-    }
-    :root:not([data-theme="light"]) .pb-faq .divide-y > details {
-      background: #101316;
-      box-shadow: 0 0 0 1px rgb(255 255 255 / 0.08);
-    }
-    :root:not([data-theme="light"]) .pb-faq .divide-y > details[open] {
-      background: #1d2125;
-    }
-  }
-  :root[data-theme="dark"] .pb-faq {
-    background: #171b1f;
-    --oos-color-text: #eef1f3;
-    --color-text: #eef1f3;
-    --oos-color-text-muted: #a3acb4;
-    --color-text-muted: #a3acb4;
-  }
-  :root[data-theme="dark"] .pb-faq .divide-y > details {
-    background: #101316;
-    box-shadow: 0 0 0 1px rgb(255 255 255 / 0.08);
-  }
-  :root[data-theme="dark"] .pb-faq .divide-y > details[open] {
-    background: #1d2125;
   }
 
   /* entrada suave ao fazer scroll — só onde o browser a suporta; o resto vê tudo de imediato */

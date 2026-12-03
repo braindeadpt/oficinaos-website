@@ -3,51 +3,23 @@
    ecrãs e escala com a caixa (container queries, cqi). A história corre uma vez, em menos de 5 s, em animações CSS;
    um script pequeno (melhoria progressiva) põe-nas em pausa (.hh-wait) até a fotografia entrar no ecrã. */
 .hh {
-  --hh-bg: #f6f6f3;
-  --hh-bg-2: #ffffff;
-  --hh-ink: #14171a;
-  --hh-ink-2: #5b636b;
-  --hh-ink-3: #646c74; /* 4,9:1 em #f6f6f3 */
-  --hh-line: rgb(20 23 26 / 0.09);
-  --hh-line-2: rgb(20 23 26 / 0.16);
-  --hh-ok: #0b8f63;
-  --hh-ok-soft: #dff5ea;
-  --hh-glass: rgb(255 255 255 / 0.8);
-  --hh-shadow: 0 1px 1px rgb(20 23 26 / 0.04), 0 10px 30px -8px rgb(20 23 26 / 0.18), 0 50px 100px -30px rgb(20 23 26 / 0.28);
+  --hh-bg: var(--oos-color-bg);
+  --hh-bg-2: var(--oos-color-surface);
+  --hh-ink: var(--oos-color-text);
+  --hh-ink-2: var(--oos-color-text-muted);
+  --hh-ink-3: var(--oos-color-text-subtle); /* 4,9:1 em #f6f6f3 */
+  --hh-line: var(--oos-color-border);
+  --hh-line-2: color-mix(in oklab, var(--oos-color-text) 16%, transparent);
+  --hh-ok: var(--oos-color-accent);
+  --hh-ok-soft: var(--oos-mint-soft);
+  --hh-glass: var(--glass-bg-strong);
+  --hh-shadow: var(--glass-shadow-lg);
   --hh-ease: cubic-bezier(0.16, 1, 0.3, 1);
   position: relative;
   isolation: isolate;
   overflow-x: clip;
   background: var(--hh-bg);
   color: var(--hh-ink);
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .hh {
-    --hh-bg: #101316;
-    --hh-bg-2: #171b1f;
-    --hh-ink: #eef1f3;
-    --hh-ink-2: #a3acb4;
-    --hh-ink-3: #78828b;
-    --hh-line: rgb(255 255 255 / 0.08);
-    --hh-line-2: rgb(255 255 255 / 0.15);
-    --hh-ok: #3ddc97;
-    --hh-ok-soft: rgb(61 220 151 / 0.14);
-    --hh-glass: rgb(28 32 37 / 0.82);
-    --hh-shadow: 0 1px 1px rgb(0 0 0 / 0.3), 0 10px 30px -8px rgb(0 0 0 / 0.5), 0 50px 100px -30px rgb(0 0 0 / 0.7);
-  }
-}
-:root[data-theme="dark"] .hh {
-  --hh-bg: #101316;
-  --hh-bg-2: #171b1f;
-  --hh-ink: #eef1f3;
-  --hh-ink-2: #a3acb4;
-  --hh-ink-3: #78828b;
-  --hh-line: rgb(255 255 255 / 0.08);
-  --hh-line-2: rgb(255 255 255 / 0.15);
-  --hh-ok: #3ddc97;
-  --hh-ok-soft: rgb(61 220 151 / 0.14);
-  --hh-glass: rgb(28 32 37 / 0.82);
-  --hh-shadow: 0 1px 1px rgb(0 0 0 / 0.3), 0 10px 30px -8px rgb(0 0 0 / 0.5), 0 50px 100px -30px rgb(0 0 0 / 0.7);
 }
 
 .hh-inner {
@@ -134,7 +106,7 @@
     border-color 0.2s;
 }
 .hh-btn:focus-visible {
-  outline: 2px solid var(--hh-ok);
+  outline: 2px solid var(--oos-color-focus);
   outline-offset: 3px;
 }
 .hh-btn-primary {
@@ -179,7 +151,7 @@
   height: 1rem;
   margin-top: 0.15rem;
   fill: none;
-  stroke: #9a5b00;
+  stroke: var(--oos-color-warning);
   stroke-width: 1.6;
   stroke-linejoin: round;
   stroke-linecap: round;
@@ -316,6 +288,15 @@
 }
 
 /* ---- portátil: a app (tamanhos em cqi: 100cqi = largura do ecrã) ---- */
+/* Os ecrãs simulados são permanentemente claros — afixar os valores light da marca. */
+.hh-app, .hh-track {
+  --oos-color-accent: var(--oos-static-accent);
+  --oos-mint: var(--oos-static-mint);
+  --oos-mint-soft: var(--oos-static-mint-soft);
+  --oos-color-warning: var(--oos-static-warning);
+  --oos-color-warning-soft: var(--oos-static-warning-soft);
+}
+
 .hh-app {
   display: grid;
   grid-template-columns: 6.5cqi 1fr;
@@ -347,7 +328,7 @@
   background: rgb(255 255 255 / 0.18);
 }
 .hh-side i.is-on {
-  background: #3ddc97;
+  background: var(--oos-mint);
 }
 .hh-main {
   position: relative;
@@ -452,8 +433,8 @@
   white-space: nowrap;
 }
 .hh-chip-ok {
-  background: #dff5ea;
-  color: #0b7a55;
+  background: var(--oos-mint-soft);
+  color: var(--oos-color-accent);
 }
 .hh-chip-work {
   background: #e7edfc;
@@ -494,7 +475,7 @@
   width: 3cqi;
   height: 3cqi;
   border-radius: 50%;
-  background: #3ddc97;
+  background: var(--oos-mint);
 }
 .hh-ok svg {
   width: 2cqi;
@@ -559,7 +540,7 @@
   white-space: nowrap;
 }
 .hh-steps li.is-done {
-  border-top-color: #0b8f63;
+  border-top-color: var(--oos-color-accent);
   color: #14171a;
 }
 .hh-state {
@@ -583,8 +564,8 @@
   gap: 1.5cqi;
   padding: 4.5cqi 5cqi;
   border-radius: 5cqi;
-  background: #dff5ea;
-  color: #0b7a55;
+  background: var(--oos-mint-soft);
+  color: var(--oos-color-accent);
 }
 .hh-state-to b {
   font-size: 7cqi;
@@ -710,7 +691,7 @@
     color: #8a929a;
   }
   to {
-    border-top-color: #0b8f63;
+    border-top-color: var(--oos-color-accent);
     color: #14171a;
   }
 }

@@ -31,9 +31,7 @@
   descent-override: 29.4%;
   line-gap-override: 0%;
 }
-:root {
-  --oos-font-display: "Manrope Variable", "Manrope Fallback", "Manrope", "Inter Variable", "Inter", system-ui, sans-serif;
-}
+/* A pilha --oos-font-display (com «Manrope Fallback») está canonizada em design-system/tokens.css. */
 
 /* ───────────── 2 · Descarregar por SO ─────────────
    data-os vem do script do <head> (Base.astro). Sem JS: rótulo Windows (o produto é Windows)

@@ -184,17 +184,17 @@ const initials = (n: string) =>
 
 <style>
   .ah {
-    --ah-bg: #f6f6f3;
-    --ah-bg-2: #ffffff;
-    --ah-ink: #14171a;
-    --ah-ink-2: #5b636b;
-    --ah-ink-3: #646c74;
-    --ah-line: rgb(20 23 26 / 0.09);
-    --ah-line-2: rgb(20 23 26 / 0.16);
-    --ah-ok: #0b8f63;
-    --ah-ok-soft: #dff5ea;
-    --ah-glass: rgb(255 255 255 / 0.8);
-    --ah-shadow: 0 1px 1px rgb(20 23 26 / 0.04), 0 10px 30px -8px rgb(20 23 26 / 0.18), 0 50px 100px -30px rgb(20 23 26 / 0.28);
+    --ah-bg: var(--oos-color-bg);
+    --ah-bg-2: var(--oos-color-surface);
+    --ah-ink: var(--oos-color-text);
+    --ah-ink-2: var(--oos-color-text-muted);
+    --ah-ink-3: var(--oos-color-text-subtle);
+    --ah-line: var(--oos-color-border);
+    --ah-line-2: color-mix(in oklab, var(--oos-color-text) 16%, transparent);
+    --ah-ok: var(--oos-color-accent);
+    --ah-ok-soft: var(--oos-mint-soft);
+    --ah-glass: var(--glass-bg-strong);
+    --ah-shadow: var(--glass-shadow-lg);
     --ah-ease: cubic-bezier(0.16, 1, 0.3, 1);
     position: relative;
     isolation: isolate;
@@ -202,33 +202,16 @@ const initials = (n: string) =>
     background: var(--ah-bg);
     color: var(--ah-ink);
   }
-  @media (prefers-color-scheme: dark) {
-    :global(:root:not([data-theme="light"])) .ah {
-      --ah-bg: #101316;
-      --ah-bg-2: #171b1f;
-      --ah-ink: #eef1f3;
-      --ah-ink-2: #a3acb4;
-      --ah-ink-3: #78828b;
-      --ah-line: rgb(255 255 255 / 0.08);
-      --ah-line-2: rgb(255 255 255 / 0.15);
-      --ah-ok: #3ddc97;
-      --ah-ok-soft: rgb(61 220 151 / 0.14);
-      --ah-glass: rgb(28 32 37 / 0.82);
-      --ah-shadow: 0 1px 1px rgb(0 0 0 / 0.3), 0 10px 30px -8px rgb(0 0 0 / 0.5), 0 50px 100px -30px rgb(0 0 0 / 0.7);
-    }
-  }
-  :global(:root[data-theme="dark"]) .ah {
-    --ah-bg: #101316;
-    --ah-bg-2: #171b1f;
-    --ah-ink: #eef1f3;
-    --ah-ink-2: #a3acb4;
-    --ah-ink-3: #78828b;
-    --ah-line: rgb(255 255 255 / 0.08);
-    --ah-line-2: rgb(255 255 255 / 0.15);
-    --ah-ok: #3ddc97;
-    --ah-ok-soft: rgb(61 220 151 / 0.14);
-    --ah-glass: rgb(28 32 37 / 0.82);
-    --ah-shadow: 0 1px 1px rgb(0 0 0 / 0.3), 0 10px 30px -8px rgb(0 0 0 / 0.5), 0 50px 100px -30px rgb(0 0 0 / 0.7);
+
+
+  /* Os ecrãs simulados são permanentemente claros — afixar os valores light da marca
+     (o tema escuro não se aplica dentro dos mockups). */
+  .ah-surface {
+    --oos-color-accent: var(--oos-static-accent);
+    --oos-mint: var(--oos-static-mint);
+    --oos-mint-soft: var(--oos-static-mint-soft);
+    --oos-color-warning: var(--oos-static-warning);
+    --oos-color-warning-soft: var(--oos-static-warning-soft);
   }
 
   .ah-inner {
@@ -320,13 +303,15 @@ const initials = (n: string) =>
       border-color 0.2s;
   }
   .ah-btn:focus-visible {
-    outline: 2px solid var(--ah-ok);
+    outline: 2px solid var(--oos-color-focus);
     outline-offset: 3px;
   }
   .ah-btn-primary {
-    background: var(--ah-ink);
-    color: var(--ah-bg);
-    box-shadow: 0 6px 16px -6px rgb(20 23 26 / 0.45);
+    background: linear-gradient(180deg, var(--oos-color-primary) 0%, var(--oos-color-primary-hover) 100%);
+    color: var(--oos-color-on-primary);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.28),
+      0 10px 26px -8px color-mix(in oklab, var(--oos-color-primary) 55%, transparent);
   }
   .ah-btn-primary:hover {
     transform: translateY(-1px);
@@ -457,8 +442,8 @@ const initials = (n: string) =>
     gap: 6px;
     padding: 3px 9px;
     border-radius: 999px;
-    background: #dff5ea;
-    color: #0b7a55;
+    background: var(--oos-mint-soft);
+    color: var(--oos-color-accent);
     font-weight: 650;
     font-size: 10px;
   }
@@ -466,7 +451,7 @@ const initials = (n: string) =>
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background: #0b8f63;
+    background: var(--oos-color-accent);
   }
   .ah-lap-body {
     flex: 1;
@@ -582,14 +567,14 @@ const initials = (n: string) =>
   }
   .ah-msg-out {
     align-self: flex-end;
-    background: #dff5ea;
+    background: var(--oos-mint-soft);
     border-bottom-right-radius: 3px;
   }
   .ah-msg-who {
     display: block;
     font-size: 8.5px;
     font-weight: 700;
-    color: #0b7a55;
+    color: var(--oos-color-accent);
     margin-bottom: 1px;
   }
   .ah-typing,
@@ -598,7 +583,7 @@ const initials = (n: string) =>
     gap: 3px;
     padding: 7px 9px;
     border-radius: 10px;
-    background: #dff5ea;
+    background: var(--oos-mint-soft);
     align-self: flex-end;
   }
   .ah-typing i,
@@ -606,7 +591,7 @@ const initials = (n: string) =>
     width: 4px;
     height: 4px;
     border-radius: 50%;
-    background: #0b8f63;
+    background: var(--oos-color-accent);
     opacity: 0.6;
   }
   /* rodapé da conversa, no fluxo: o espaço fica reservado mesmo antes de aparecer (opacidade 0),
@@ -630,7 +615,7 @@ const initials = (n: string) =>
     width: 22px;
     height: 22px;
     border-radius: 50%;
-    background: #3ddc97;
+    background: var(--oos-mint);
   }
   .ah-handoff-ico svg {
     width: 11px;

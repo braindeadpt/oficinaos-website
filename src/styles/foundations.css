@@ -1,9 +1,11 @@
 /*
- * Fundações do redesign (fase 1) — extensões do Parafuso só para o site.
- * Não é gerado: tokens.css / tokens.theme.css continuam a vir do design system.
+ * Fundações do site — movimento, utilitários e mapeamento contextual de produto.
+ * NÃO define valores de marca: os acentos por produto (OficinaOS safira · Diag ciano ·
+ * Pro âmbar · Trade lima) e todos os tokens de cor vivem na fonte única
+ * design-system/tokens.css — aqui ficam só o mapeamento contextual e o sistema de movimento.
  *
  *  1. Tokens de movimento (--dur-*, --ease-*)
- *  2. Acento por produto (OficinaOS azul · Diag ciano · Pro âmbar · Trade lima), claro + escuro
+ *  2. Mapeamento contextual data-product → --oos-product*
  *  3. Utilitários: grelha técnica, números tabulares, tabelas/código com scroll horizontal
  *  4. Sistema de movimento: reveal ao fazer scroll, @starting-style, view transitions entre páginas
  *
@@ -30,99 +32,9 @@
 }
 
 /* ───────────────────── 2 · Acento por produto ───────────────────── */
-/* Contraste verificado (WCAG 2.x): acento como texto ≥ 4,5:1 em bg, surface e surface-2;
-   on-* sobre o acento (e sobre o hover) ≥ 4,5:1; on-soft sobre soft ≥ 4,5:1.
-   Tabela completa no PR da fase 1. */
-:root {
-  --oos-product-os: #1d4ed8;
-  --oos-product-os-hover: #1a3fb0;
-  --oos-product-os-on: #ffffff;
-  --oos-product-os-soft: #e6edff;
-  --oos-product-os-on-soft: #1a3daa;
-
-  --oos-product-diag: #0e7490;
-  --oos-product-diag-hover: #155e75;
-  --oos-product-diag-on: #ffffff;
-  --oos-product-diag-soft: #ddf4f8;
-  --oos-product-diag-on-soft: #0b5567;
-
-  --oos-product-pro: #a14e00;
-  --oos-product-pro-hover: #853f00;
-  --oos-product-pro-on: #ffffff;
-  --oos-product-pro-soft: #fcefd9;
-  --oos-product-pro-on-soft: #7a3c00;
-
-  --oos-product-trade: #44700d;
-  --oos-product-trade-hover: #365a0b;
-  --oos-product-trade-on: #ffffff;
-  --oos-product-trade-soft: #e8f5d0;
-  --oos-product-trade-on-soft: #365314;
-
-  /* Linhas da grelha técnica */
-  --oos-grid-minor: rgb(17 24 39 / 0.045);
-  --oos-grid-major: rgb(17 24 39 / 0.07);
-}
-
-/* Escuro: mesmo padrão duplo do tokens.css (sistema + data-theme forçado). */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]):not(.light) {
-    --oos-product-os: #7da0ff;
-    --oos-product-os-hover: #9db7ff;
-    --oos-product-os-on: #0b1120;
-    --oos-product-os-soft: #1a2552;
-    --oos-product-os-on-soft: #b6c8ff;
-
-    --oos-product-diag: #22d3ee;
-    --oos-product-diag-hover: #67e8f9;
-    --oos-product-diag-on: #0b1120;
-    --oos-product-diag-soft: #0c2e38;
-    --oos-product-diag-on-soft: #a5f0fc;
-
-    --oos-product-pro: #fbbf24;
-    --oos-product-pro-hover: #fcd34d;
-    --oos-product-pro-on: #0b1120;
-    --oos-product-pro-soft: #33240a;
-    --oos-product-pro-on-soft: #fddc8a;
-
-    --oos-product-trade: #a3e635;
-    --oos-product-trade-hover: #bef264;
-    --oos-product-trade-on: #0b1120;
-    --oos-product-trade-soft: #1f2d0c;
-    --oos-product-trade-on-soft: #d4f7a0;
-
-    --oos-grid-minor: rgb(232 237 246 / 0.04);
-    --oos-grid-major: rgb(232 237 246 / 0.07);
-  }
-}
-:root[data-theme="dark"],
-:root.dark {
-  --oos-product-os: #7da0ff;
-  --oos-product-os-hover: #9db7ff;
-  --oos-product-os-on: #0b1120;
-  --oos-product-os-soft: #1a2552;
-  --oos-product-os-on-soft: #b6c8ff;
-
-  --oos-product-diag: #22d3ee;
-  --oos-product-diag-hover: #67e8f9;
-  --oos-product-diag-on: #0b1120;
-  --oos-product-diag-soft: #0c2e38;
-  --oos-product-diag-on-soft: #a5f0fc;
-
-  --oos-product-pro: #fbbf24;
-  --oos-product-pro-hover: #fcd34d;
-  --oos-product-pro-on: #0b1120;
-  --oos-product-pro-soft: #33240a;
-  --oos-product-pro-on-soft: #fddc8a;
-
-  --oos-product-trade: #a3e635;
-  --oos-product-trade-hover: #bef264;
-  --oos-product-trade-on: #0b1120;
-  --oos-product-trade-soft: #1f2d0c;
-  --oos-product-trade-on-soft: #d4f7a0;
-
-  --oos-grid-minor: rgb(232 237 246 / 0.04);
-  --oos-grid-major: rgb(232 237 246 / 0.07);
-}
+/* Os valores dos acentos vivem em design-system/tokens.css (fonte única).
+   Contraste verificado (WCAG 2.x): acento como texto ≥ 4,5:1 em bg, surface e surface-2;
+   on-* sobre o acento (e sobre o hover) ≥ 4,5:1; on-soft sobre soft ≥ 4,5:1. */
 
 /* Acento contextual: data-product="os|diag|pro|trade" em qualquer contentor.
    Fora de um contentor vale o da OficinaOS. Em Tailwind: bg-product, text-product,
