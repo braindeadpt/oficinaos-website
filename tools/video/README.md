@@ -40,8 +40,11 @@ com os frames capturados. Num rebrand futuro, regeneram-se dos templates
    garantir que `EXTRA_TRUSTED_ORIGINS` inclui a origem usada. O login de
    captura é `demo` / `demo-mode-oficinaos-2026`.
 3. **Capturar**: `python tools/video/capture.py http://localhost:4001 <pasta-trabalho>`
-4. **Montar**: copia `tools/video/assets/*.png` para a pasta de trabalho e corre
-   `python build.py` lá (precisa dos 8 PNG + os 3 frames capturados; ffmpeg no PATH)
+4. **Montar**: copia `tools/video/assets/*.png` para a pasta de trabalho e, **dentro
+   dela**, invoca o script pelo caminho absoluto do repo — os inputs são lidos do
+   diretório corrente, não da pasta do script:
+   `python C:/Users/<tu>/Documents/oficinaos-website/tools/video/build.py`
+   (precisa dos 8 PNG + os 3 frames capturados na pasta; ffmpeg no PATH)
 5. **Posters**: frame representativo (t=6, painel) em 640/1280 → webp + avif
    ```bash
    for w in 640 1280; do
