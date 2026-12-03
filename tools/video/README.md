@@ -16,13 +16,16 @@ visível** (ver checklist de rebrand em `reparilo/docs/ecosystem.md`).
 | `ROTEIRO.md` | Narrativa e estrutura de cenas |
 
 Os cards (`c1..c6`) e frames de telemóvel (`phone-pending`, `phone-approved`)
-são PNG gerados dos templates e **não são versionados** — guardar a pasta de
-trabalho entre gravações ou regenerar dos templates.
+estão **versionados em `tools/video/assets/`** — são artefactos de marca,
+só mudam num rebrand. Para montar, copia-os para a pasta de trabalho junto
+com os frames capturados. Num rebrand futuro, regeneram-se dos templates
+(`card.html`, `phone.html`) e substituem-se aqui.
 
 ## Como regravar (posto completo, ~30 min)
 
-1. **Base de dados demo** (repo `reparilo`): o seed exige DB com `_demo_` no
-   nome e ambiente sem segredos reais. Com Docker:
+1. **Base de dados demo** (repo `reparilo`): o seed só corre se o nome da DB
+   contiver «demo» delimitado (regex `/(^|_)demo(_|$)/i` — `reparilo_demo`
+   serve) e com ambiente sem segredos reais. Com Docker:
    ```bash
    docker compose up -d db                      # postgres interno
    docker compose exec db psql -U reparilo -d reparilo -c "CREATE DATABASE reparilo_demo"
@@ -37,8 +40,8 @@ trabalho entre gravações ou regenerar dos templates.
    garantir que `EXTRA_TRUSTED_ORIGINS` inclui a origem usada. O login de
    captura é `demo` / `demo-mode-oficinaos-2026`.
 3. **Capturar**: `python tools/video/capture.py http://localhost:4001 <pasta-trabalho>`
-4. **Montar**: `python tools/video/build.py` na pasta de trabalho (precisa dos
-   cards c1-c6 + phone-*.png presentes; ffmpeg >= 6 no PATH)
+4. **Montar**: copia `tools/video/assets/*.png` para a pasta de trabalho e corre
+   `python build.py` lá (precisa dos 8 PNG + os 3 frames capturados; ffmpeg no PATH)
 5. **Posters**: frame representativo (t=6, painel) em 640/1280 → webp + avif
    ```bash
    for w in 640 1280; do

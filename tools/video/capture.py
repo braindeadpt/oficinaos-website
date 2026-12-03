@@ -68,11 +68,10 @@ def main():
         pg.goto(f"{BASE}/jobs/{QUOTE_JOB}", wait_until="domcontentloaded")
         pg.wait_for_timeout(5000)
         pg.add_style_tag(content=HIDE_SCROLL)
-        try:
-            pg.get_by_text("Orçamentos").first.scroll_into_view_if_needed()
-            pg.evaluate("window.scrollBy(0, -140)")
-        except Exception:
-            pass
+        # falha ruidosa de propósito: um frame errado no vídeo é pior que
+        # a captura rebentar — o operador vê o problema na hora
+        pg.get_by_text("Orçamentos").first.scroll_into_view_if_needed()
+        pg.evaluate("window.scrollBy(0, -140)")
         pg.wait_for_timeout(1200)
         pg.screenshot(path=f"{OUT}/f3-quote.png")
         print("f3-quote")

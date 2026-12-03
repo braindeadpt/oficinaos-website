@@ -65,4 +65,7 @@ cmd = (
 )
 print("expected duration:", round(length, 1), "s")
 r = subprocess.run(cmd, capture_output=True, text=True)
-print(r.stderr[-2000:] if r.returncode else "OK")
+if r.returncode:
+    print(r.stderr[-2000:])
+    raise SystemExit(r.returncode)
+print("OK")
