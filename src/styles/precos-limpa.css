@@ -220,13 +220,15 @@
   translate: 0 -1px;
 }
 .pc-btn:focus-visible {
-  outline: 2px solid var(--pb-ok);
+  outline: 2px solid var(--oos-color-focus);
   outline-offset: 3px;
 }
 .pc-btn-ink {
-  background: var(--pb-ink);
-  color: var(--pb-bg);
-  box-shadow: 0 6px 16px -6px rgb(20 23 26 / 0.45);
+  background: linear-gradient(180deg, var(--oos-color-primary) 0%, var(--oos-color-primary-hover) 100%);
+  color: var(--oos-color-on-primary);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.28),
+    0 10px 26px -8px color-mix(in oklab, var(--oos-color-primary) 55%, transparent);
 }
 .pc-btn-ghost {
   color: var(--pb-ink);
@@ -419,7 +421,7 @@
 .pc-select select:focus-visible,
 .pc-choice:has(input:focus-visible),
 .pc-check:has(input:focus-visible) {
-  outline: 2px solid var(--pb-ok);
+  outline: 2px solid var(--oos-color-focus);
   outline-offset: 2px;
 }
 .pc-total {

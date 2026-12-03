@@ -1,64 +1,26 @@
 /* Direção «Oficina limpa» — corpo das páginas de módulo (Livro de Ponto, Atendimento IA).
    Partilhado: classes .pb-*; o formulário (.pb-wait) e as FAQ (.pb-faq) são componentes comuns. */
 .pb {
-    --pb-bg: #f6f6f3;
-    --pb-bg-2: #ffffff;
-    --pb-ink: #14171a;
-    --pb-ink-2: #5b636b;
-    --pb-ink-3: #646c74;
-    --pb-line: rgb(20 23 26 / 0.09);
-    --pb-line-2: rgb(20 23 26 / 0.16);
-    --pb-ok: #0b8f63;
-    --pb-ok-soft: #dff5ea;
-    --pb-warn: #9a5b00;
-    --pb-warn-soft: #fbefd7;
-    --pb-info: #2f5bd3;
-    --pb-info-soft: #e7edfc;
-    --pb-shadow: 0 1px 1px rgb(20 23 26 / 0.04), 0 10px 30px -10px rgb(20 23 26 / 0.16);
-    --pb-dark: #14171a;
-    --pb-dark-2: #1d2125;
-    --pb-dark-ink: #eef1f3;
-    --pb-dark-ink-2: #a3acb4;
+    --pb-bg: var(--oos-color-bg);
+    --pb-bg-2: var(--oos-color-surface);
+    --pb-ink: var(--oos-color-text);
+    --pb-ink-2: var(--oos-color-text-muted);
+    --pb-ink-3: var(--oos-color-text-subtle);
+    --pb-line: var(--oos-color-border);
+    --pb-line-2: color-mix(in oklab, var(--oos-color-text) 16%, transparent);
+    --pb-ok: var(--oos-color-accent);
+    --pb-ok-soft: var(--oos-mint-soft);
+    --pb-warn: var(--oos-color-warning);
+    --pb-warn-soft: var(--oos-color-warning-soft);
+    --pb-info: var(--oos-color-info);
+    --pb-info-soft: var(--oos-color-info-soft);
+    --pb-shadow: var(--glass-shadow);
+    --pb-dark: #0f172a;
+    --pb-dark-2: #182235;
+    --pb-dark-ink: #eef2f7;
+    --pb-dark-ink-2: #9aa7b8;
     color: var(--pb-ink);
     background: var(--pb-bg);
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) .pb {
-      --pb-bg: #101316;
-      --pb-bg-2: #171b1f;
-      --pb-ink: #eef1f3;
-      --pb-ink-2: #a3acb4;
-      --pb-ink-3: #78828b;
-      --pb-line: rgb(255 255 255 / 0.08);
-      --pb-line-2: rgb(255 255 255 / 0.15);
-      --pb-ok: #3ddc97;
-      --pb-ok-soft: rgb(61 220 151 / 0.14);
-      --pb-warn: #f5b94a;
-      --pb-warn-soft: rgb(245 185 74 / 0.14);
-      --pb-info: #8fb0ff;
-      --pb-info-soft: rgb(143 176 255 / 0.14);
-      --pb-shadow: 0 1px 1px rgb(0 0 0 / 0.3), 0 10px 30px -10px rgb(0 0 0 / 0.5);
-      --pb-dark: #0b0d0f;
-      --pb-dark-2: #171b1f;
-    }
-  }
-  :root[data-theme="dark"] .pb {
-    --pb-bg: #101316;
-    --pb-bg-2: #171b1f;
-    --pb-ink: #eef1f3;
-    --pb-ink-2: #a3acb4;
-    --pb-ink-3: #78828b;
-    --pb-line: rgb(255 255 255 / 0.08);
-    --pb-line-2: rgb(255 255 255 / 0.15);
-    --pb-ok: #3ddc97;
-    --pb-ok-soft: rgb(61 220 151 / 0.14);
-    --pb-warn: #f5b94a;
-    --pb-warn-soft: rgb(245 185 74 / 0.14);
-    --pb-info: #8fb0ff;
-    --pb-info-soft: rgb(143 176 255 / 0.14);
-    --pb-shadow: 0 1px 1px rgb(0 0 0 / 0.3), 0 10px 30px -10px rgb(0 0 0 / 0.5);
-    --pb-dark: #0b0d0f;
-    --pb-dark-2: #171b1f;
   }
 
   /* ---------- estrutura ---------- */
@@ -619,7 +581,7 @@
     color: var(--pb-dark-ink-2);
   }
   .pb-eyebrow-dark span {
-    background: #3ddc97;
+    background: var(--oos-mint);
   }
   .pb-sms-points {
     margin-top: 2.25rem;
@@ -886,7 +848,7 @@
     box-shadow: 0 0 0 1px var(--pb-line);
   }
   .pb-table-wrap:focus-visible {
-    outline: 2px solid var(--pb-ok);
+    outline: 2px solid var(--oos-color-focus);
     outline-offset: 3px;
   }
   .pb-table {

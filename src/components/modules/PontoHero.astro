@@ -193,57 +193,25 @@ const draftCode = draftMatch ? draftMatch[2] : "";
 <style>
   /* Direção «Oficina limpa»: branco quente, tinta grafite, um verde de "aprovado" como único acento. */
   .ph {
-    --ph-bg: #f6f6f3;
-    --ph-bg-2: #ffffff;
-    --ph-ink: #14171a;
-    --ph-ink-2: #5b636b;
-    --ph-ink-3: #646c74;
-    --ph-line: rgb(20 23 26 / 0.09);
-    --ph-line-2: rgb(20 23 26 / 0.16);
-    --ph-ok: #0b8f63;
-    --ph-ok-soft: #dff5ea;
-    --ph-warn: #9a5b00;
-    --ph-warn-soft: #fbefd7;
-    --ph-glass: rgb(255 255 255 / 0.78);
-    --ph-shadow: 0 1px 1px rgb(20 23 26 / 0.04), 0 10px 30px -8px rgb(20 23 26 / 0.18), 0 50px 100px -30px rgb(20 23 26 / 0.28);
+    --ph-bg: var(--oos-color-bg);
+    --ph-bg-2: var(--oos-color-surface);
+    --ph-ink: var(--oos-color-text);
+    --ph-ink-2: var(--oos-color-text-muted);
+    --ph-ink-3: var(--oos-color-text-subtle);
+    --ph-line: var(--oos-color-border);
+    --ph-line-2: color-mix(in oklab, var(--oos-color-text) 16%, transparent);
+    --ph-ok: var(--oos-color-accent);
+    --ph-ok-soft: var(--oos-mint-soft);
+    --ph-warn: var(--oos-color-warning);
+    --ph-warn-soft: var(--oos-color-warning-soft);
+    --ph-glass: var(--glass-bg-strong);
+    --ph-shadow: var(--glass-shadow-lg);
     --ph-ease: cubic-bezier(0.16, 1, 0.3, 1);
     position: relative;
     isolation: isolate;
     overflow-x: clip;
     background: var(--ph-bg);
     color: var(--ph-ink);
-  }
-  @media (prefers-color-scheme: dark) {
-    :global(:root:not([data-theme="light"])) .ph {
-      --ph-bg: #101316;
-      --ph-bg-2: #171b1f;
-      --ph-ink: #eef1f3;
-      --ph-ink-2: #a3acb4;
-      --ph-ink-3: #78828b;
-      --ph-line: rgb(255 255 255 / 0.08);
-      --ph-line-2: rgb(255 255 255 / 0.15);
-      --ph-ok: #3ddc97;
-      --ph-ok-soft: rgb(61 220 151 / 0.14);
-      --ph-warn: #f5b94a;
-      --ph-warn-soft: rgb(245 185 74 / 0.14);
-      --ph-glass: rgb(28 32 37 / 0.8);
-      --ph-shadow: 0 1px 1px rgb(0 0 0 / 0.3), 0 10px 30px -8px rgb(0 0 0 / 0.5), 0 50px 100px -30px rgb(0 0 0 / 0.7);
-    }
-  }
-  :global(:root[data-theme="dark"]) .ph {
-    --ph-bg: #101316;
-    --ph-bg-2: #171b1f;
-    --ph-ink: #eef1f3;
-    --ph-ink-2: #a3acb4;
-    --ph-ink-3: #78828b;
-    --ph-line: rgb(255 255 255 / 0.08);
-    --ph-line-2: rgb(255 255 255 / 0.15);
-    --ph-ok: #3ddc97;
-    --ph-ok-soft: rgb(61 220 151 / 0.14);
-    --ph-warn: #f5b94a;
-    --ph-warn-soft: rgb(245 185 74 / 0.14);
-    --ph-glass: rgb(28 32 37 / 0.8);
-    --ph-shadow: 0 1px 1px rgb(0 0 0 / 0.3), 0 10px 30px -8px rgb(0 0 0 / 0.5), 0 50px 100px -30px rgb(0 0 0 / 0.7);
   }
 
   .ph-inner {
@@ -335,13 +303,15 @@ const draftCode = draftMatch ? draftMatch[2] : "";
       border-color 0.2s;
   }
   .ph-btn:focus-visible {
-    outline: 2px solid var(--ph-ok);
+    outline: 2px solid var(--oos-color-focus);
     outline-offset: 3px;
   }
   .ph-btn-primary {
-    background: var(--ph-ink);
-    color: var(--ph-bg);
-    box-shadow: 0 6px 16px -6px rgb(20 23 26 / 0.45);
+    background: linear-gradient(180deg, var(--oos-color-primary) 0%, var(--oos-color-primary-hover) 100%);
+    color: var(--oos-color-on-primary);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.28),
+      0 10px 26px -8px color-mix(in oklab, var(--oos-color-primary) 55%, transparent);
   }
   .ph-btn-primary:hover {
     transform: translateY(-1px);
@@ -507,7 +477,7 @@ const draftCode = draftMatch ? draftMatch[2] : "";
     stroke: rgb(20 23 26 / 0.08);
   }
   .ph-ring-prog {
-    stroke: #0b8f63;
+    stroke: var(--oos-color-accent);
     stroke-linecap: round;
     stroke-dasharray: 100;
     stroke-dashoffset: 0;
@@ -573,7 +543,7 @@ const draftCode = draftMatch ? draftMatch[2] : "";
     width: 18px;
     height: 18px;
     border-radius: 50%;
-    background: #0b8f63;
+    background: var(--oos-color-accent);
   }
   .ph-toast-ok svg {
     width: 11px;
@@ -662,7 +632,7 @@ const draftCode = draftMatch ? draftMatch[2] : "";
     transition: border-color 0.25s;
   }
   .ph-reticle.is-locked i {
-    border-color: #3ddc97;
+    border-color: var(--oos-mint);
   }
   .ph-reticle i:nth-child(1) {
     top: 0;
@@ -766,7 +736,7 @@ const draftCode = draftMatch ? draftMatch[2] : "";
     width: 24px;
     height: 24px;
     border-radius: 50%;
-    background: #0b8f63;
+    background: var(--oos-color-accent);
   }
   .ph-send svg {
     width: 11px;
@@ -808,7 +778,7 @@ const draftCode = draftMatch ? draftMatch[2] : "";
     stroke-linejoin: round;
   }
   .ph-meta.is-read svg {
-    stroke: #0b8f63;
+    stroke: var(--oos-color-accent);
   }
   .ph-in {
     align-self: flex-start;
@@ -819,7 +789,7 @@ const draftCode = draftMatch ? draftMatch[2] : "";
     gap: 2px;
   }
   .ph-in b {
-    color: #0b8f63;
+    color: var(--oos-color-accent);
   }
   .ph-in span {
     color: #5b636b;

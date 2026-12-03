@@ -18,37 +18,6 @@
   fill: var(--oos-logo-mark);
 }
 
-/* Sincroniza os blocos «Oficina limpa» (.hh e .pb) com a nova paleta luminosa.
-   Usa :root para ganhar em especificidade sobre photo-hero.css / oficina-limpa.css
-   importados por página/componente. */
-:root .hh,
-:root:not([data-theme="light"]) .hh,
-:root[data-theme="dark"] .hh {
-  --hh-bg: var(--oos-color-bg);
-  --hh-bg-2: var(--oos-color-surface);
-  --hh-ink: var(--oos-color-text);
-  --hh-ink-2: var(--oos-color-text-muted);
-  --hh-ink-3: var(--oos-color-text-subtle);
-  --hh-line: var(--oos-color-border);
-  --hh-line-2: var(--oos-color-border-strong);
-  --hh-ok: var(--oos-color-accent);
-  --hh-glass: var(--glass-bg-strong);
-  --hh-shadow: var(--glass-shadow-lg);
-}
-
-:root .pb,
-:root:not([data-theme="light"]) .pb,
-:root[data-theme="dark"] .pb {
-  --pb-bg: var(--oos-color-bg);
-  --pb-bg-2: var(--oos-color-surface);
-  --pb-ink: var(--oos-color-text);
-  --pb-ink-2: var(--oos-color-text-muted);
-  --pb-ink-3: var(--oos-color-text-subtle);
-  --pb-line: var(--oos-color-border);
-  --pb-line-2: var(--oos-color-border-strong);
-  --pb-ok: var(--oos-color-accent);
-  --pb-shadow: var(--glass-shadow);
-}
 
 /* ───────────────────── 2 · Luz Ambiente & Micro-pontos ───────────────────── */
 /* Substitui a grelha milimétrica pesada por uma matriz de micro-pontos subtil (Nothing). */
