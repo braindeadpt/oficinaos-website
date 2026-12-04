@@ -3271,7 +3271,7 @@ export const t: Copy = {
     faq: {
       title: "Preguntas sobre precios",
       items: [
-        { q: "¿Los precios incluyen IVA?", a: "No. Todos los precios son sin IVA. Las cuotas mensuales son por cuenta (no por tienda); los servicios (instalación, importación, horas) se pagan una vez o por hora." },
+        { q: "¿Los precios incluyen IVA?", a: "La cuota mensual Pro es sin IVA. Los servicios (instalación, importación, horas) son precios finales, sin IVA añadido, porque el prestador está exento por el artículo 53 del CIVA portugués; se pagan una vez o por hora." },
         { q: "¿Hay permanencia?", a: "No. Cancelas cuando quieras. En el plan anual eliges una oferta: la configuración hecha por nosotros o dos meses gratis." },
         { q: "¿Cómo pago?", a: "Durante el lanzamiento, activamos Pro contigo y te enviamos la factura. Los 14 días gratis no piden tarjeta." },
         { q: "¿Y si necesito algo diferente?", a: "Más tiendas, más conversaciones, otra IA o instalación en tu ordenador: escríbenos y te hacemos una propuesta a medida." },

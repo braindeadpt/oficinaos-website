@@ -65,9 +65,9 @@ const profiles = c.profiles.items.map((p) => {
   return { ...p, installPrice: hours ? priceHours(hours) : null, trainingHours: training, trainingPrice: training ? priceHours(training) : null };
 });
 const whereRows = [
-  [c.where.rows.existingPc[0], zero, zero, zero, c.where.rows.existingPc[4], c.where.rows.existingPc[5]],
-  [c.where.rows.existingServer[0], zero, zero, zero, c.where.rows.existingServer[4], c.where.rows.existingServer[5]],
-  [c.where.rows.existingNas[0], zero, zero, zero, c.where.rows.existingNas[4], c.where.rows.existingNas[5]],
+  [c.where.rows.existingPc[0], zero, moneyRange(hardware.energy.miniPcMonthly[0], hardware.energy.miniPcMonthly[1], c.perMonth), moneyRange(energy3Min, energy3Max), c.where.rows.existingPc[4], c.where.rows.existingPc[5]],
+  [c.where.rows.existingServer[0], zero, moneyRange(hardware.energy.miniPcMonthly[0], hardware.energy.miniPcMonthly[1], c.perMonth), moneyRange(energy3Min, energy3Max), c.where.rows.existingServer[4], c.where.rows.existingServer[5]],
+  [c.where.rows.existingNas[0], zero, moneyRange(hardware.energy.nasMonthly[0], hardware.energy.nasMonthly[1], c.perMonth), moneyRange(nasEnergy3Min, nasEnergy3Max), c.where.rows.existingNas[4], c.where.rows.existingNas[5]],
   [c.where.rows.refurbished[0], range(hardware.refurbishedMiniPc8th), moneyRange(hardware.energy.miniPcMonthly[0], hardware.energy.miniPcMonthly[1], c.perMonth), moneyRange(hardware.refurbishedMiniPc8th.min + energy3Min, hardware.refurbishedMiniPc8th.max + energy3Max), c.where.rows.refurbished[4], c.where.rows.refurbished[5]],
   [c.where.rows.newMini[0], range(hardware.newMiniPcN100), moneyRange(hardware.energy.miniPcMonthly[0], hardware.energy.miniPcMonthly[1], c.perMonth), moneyRange(hardware.newMiniPcN100.min + energy3Min, hardware.newMiniPcN100.max + energy3Max), c.where.rows.newMini[4], c.where.rows.newMini[5]],
   [c.where.rows.newNas[0], moneyRange(hardware.nas2bay.min + nasDiskMin, hardware.nas2bay.max + nasDiskMax), moneyRange(hardware.energy.nasMonthly[0], hardware.energy.nasMonthly[1], c.perMonth), moneyRange(hardware.nas2bay.min + nasDiskMin + nasEnergy3Min, hardware.nas2bay.max + nasDiskMax + nasEnergy3Max), c.where.rows.newNas[4], c.where.rows.newNas[5]],
@@ -173,7 +173,7 @@ const card = "rounded-xl border border-border bg-surface p-5 shadow-sm";
   </section>
 
   <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-    <Faq title={c.faq.title} items={c.faq.items.map((x, i) => ({ q: txt(x.q), a: txt(x.a), link: i === 1 ? { href: installHref, text: c.faq.downloadLink } : i === 3 ? { href: localeUrl(locale, "/docs/#docker"), text: c.faq.dockerGuideLink } : undefined }))} />
+    <Faq title={c.faq.title} items={c.faq.items.map((x, i) => ({ q: txt(x.q), a: txt(x.a), link: i === 1 ? { href: installHref, text: c.faq.downloadLink } : i === 3 ? { href: `${localeUrl(locale, "/download/")}#docker`, text: c.faq.dockerGuideLink } : undefined }))} />
   </div>
   <p class="mx-auto max-w-6xl px-4 pb-12 text-sm text-text-muted sm:px-6">{fill(c.updated, { updated: updatedLabel })}</p>
 </main>

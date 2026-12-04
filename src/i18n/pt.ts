@@ -3297,7 +3297,7 @@ export const t = {
     faq: {
       title: "Perguntas sobre preços",
       items: [
-        { q: "Os preços incluem IVA?", a: "Não. Todos os preços são sem IVA. As mensalidades são por conta (não por loja); os serviços (instalação, importação, horas) pagam-se uma vez ou à hora." },
+        { q: "Os preços incluem IVA?", a: "A mensalidade Pro é sem IVA. Os serviços (instalação, importação, horas) são preços finais, sem IVA acrescentado, porque o prestador está isento ao abrigo do artigo 53.º do CIVA; pagam-se uma vez ou à hora." },
         { q: "Há fidelização?", a: "Não. Cancela quando quiser. No plano anual escolhe uma oferta: a configuração feita por nós ou dois meses grátis." },
         { q: "Como pago?", a: "Durante o lançamento, ativamos o Pro consigo e enviamos a fatura. Os 14 dias grátis não pedem cartão." },
         { q: "E se precisar de algo diferente?", a: "Mais lojas, mais conversas, outra IA ou instalação no seu computador: fale connosco e fazemos uma proposta à medida." },

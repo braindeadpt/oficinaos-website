@@ -3266,7 +3266,7 @@ export const t: Copy = {
     faq: {
       title: "Pricing questions",
       items: [
-        { q: "Do prices include VAT?", a: "No. All prices exclude VAT. Monthly fees are per account (not per shop); services (installation, data import, hours) are paid once or by the hour." },
+        { q: "Do prices include VAT?", a: "The Pro monthly fee excludes VAT. Services (installation, data import, hours) are final prices with no VAT added, because the provider is exempt under article 53 of the Portuguese VAT Code; they are paid once or by the hour." },
         { q: "Is there a minimum term?", a: "No. Cancel whenever you like. On the annual plan you choose one offer: setup done by us or two months free." },
         { q: "How do I pay?", a: "During the launch, we activate Pro with you and send you the invoice. The 14 free days don't require a card." },
         { q: "What if I need something different?", a: "More shops, more conversations, a different AI or installation on your own computer: get in touch and we'll put together a tailored proposal." },
