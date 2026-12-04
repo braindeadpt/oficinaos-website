@@ -82,9 +82,9 @@ Os 8 PNG de `assets/` só se refazem quando a marca muda. Procedimento exato:
 5. **Posters**: frame representativo (t=6, painel) em 640/1280 → webp + avif
    ```bash
    for w in 640 1280; do
-     ffmpeg -ss 6 -i oficinaos-demo.mp4 -frames:v 1 -vf scale=$w:-2 p.png
-     ffmpeg -i p.png -c:v libwebp -quality 82 oficinaos-demo-poster-$w.webp
-     ffmpeg -i p.png -c:v libaom-av1 -crf 34 oficinaos-demo-poster-$w.avif
+     ffmpeg -y -ss 6 -i oficinaos-demo.mp4 -frames:v 1 -vf scale=$w:-2 p.png &&
+     ffmpeg -y -i p.png -c:v libwebp -quality 82 oficinaos-demo-poster-$w.webp &&
+     ffmpeg -y -i p.png -c:v libaom-av1 -crf 34 oficinaos-demo-poster-$w.avif
    done
    ```
 6. Copiar mp4 + posters para `public/video/`, abrir PR. O `<video>` na
