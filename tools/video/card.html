@@ -1,0 +1,43 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  * { margin: 0; box-sizing: border-box; }
+  body {
+    width: 1920px; height: 863px; overflow: hidden;
+    background: radial-gradient(1200px 700px at 50% 35%, #16213e 0%, #0a0f1d 60%, #05070e 100%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-family: "Segoe UI", system-ui, sans-serif; color: #eaf0ff;
+    text-align: center; gap: 26px; padding: 0 200px;
+  }
+  .logo { font-size: 30px; font-weight: 700; letter-spacing: .5px; color: #5b8cff; }
+  .logo span { color: #eaf0ff; }
+  h1 { font-size: 84px; font-weight: 800; line-height: 1.12; }
+  h1 .accent { color: #5b8cff; }
+  .sub { font-size: 34px; color: #9fb0d8; font-weight: 400; max-width: 1200px; }
+  .badge {
+    font-size: 24px; color: #bcd0ff; border: 1.5px solid #3b5bdb;
+    padding: 12px 30px; border-radius: 999px; background: rgba(37,99,235,.12);
+  }
+  .step {
+    font-size: 26px; font-weight: 700; color: #5b8cff; letter-spacing: 4px;
+    text-transform: uppercase;
+  }
+</style>
+</head>
+<body>
+  <script>
+    const p = new URLSearchParams(location.search);
+    const logo = p.get('logo');
+    if (logo) document.body.insertAdjacentHTML('afterbegin',
+      `<div class="logo">${logo.replace(/OS$/, '<span>OS</span>')}</div>`);
+    const step = p.get('step');
+    if (step) document.body.insertAdjacentHTML('beforeend', `<div class="step">${step}</div>`);
+    document.body.insertAdjacentHTML('beforeend',
+      `<h1>${(p.get('t')||'').replace(/\*([^*]+)\*/g, '<span class="accent">$1</span>')}</h1>`);
+    const s = p.get('s'); if (s) document.body.insertAdjacentHTML('beforeend', `<div class="sub">${s}</div>`);
+    const b = p.get('b'); if (b) document.body.insertAdjacentHTML('beforeend', `<div class="badge">${b}</div>`);
+  </script>
+</body>
+</html>
