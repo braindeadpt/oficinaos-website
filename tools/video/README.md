@@ -84,7 +84,8 @@ Os 8 PNG de `assets/` só se refazem quando a marca muda. Procedimento exato:
    for w in 640 1280; do
      ffmpeg -y -ss 6 -i oficinaos-demo.mp4 -frames:v 1 -vf scale=$w:-2 p.png &&
      ffmpeg -y -i p.png -c:v libwebp -quality 82 oficinaos-demo-poster-$w.webp &&
-     ffmpeg -y -i p.png -c:v libaom-av1 -crf 34 oficinaos-demo-poster-$w.avif
+     ffmpeg -y -i p.png -c:v libaom-av1 -crf 34 oficinaos-demo-poster-$w.avif ||
+     { echo "poster $w falhou — parar aqui e NÃO copiar outputs"; break; }
    done
    ```
 6. Copiar mp4 + posters para `public/video/`, abrir PR. O `<video>` na
