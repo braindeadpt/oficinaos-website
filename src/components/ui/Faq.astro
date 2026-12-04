@@ -7,7 +7,7 @@ import Heading from "./Heading.astro";
 interface Props {
   id?: string;
   title: string;
-  items: { q: string; a: string }[];
+  items: { q: string; a: string; link?: { href: string; text: string } }[];
   product?: "os" | "diag" | "pro" | "trade";
 }
 const { id = "faq", title, items, product } = Astro.props;
@@ -35,7 +35,7 @@ const { id = "faq", title, items, product } = Astro.props;
               <path d="M5 12h14" />
             </svg>
           </summary>
-          <p class="max-w-prose pb-6 text-pretty text-base text-text-muted">{it.a}</p>
+          <p class="max-w-prose pb-6 text-pretty text-base text-text-muted">{it.a}{it.link && <>{" "}<a class="font-semibold text-link underline" href={it.link.href}>{it.link.text}</a></>}</p>
         </details>
       ))
     }

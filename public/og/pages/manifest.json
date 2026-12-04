@@ -305,6 +305,11 @@
   "hash": "e15d965f53",
   "title": "Your data stays in the shop."
  },
+ "en-que-computador-preciso": {
+  "file": "en-que-computador-preciso-7ad308bb4c.jpg",
+  "hash": "7ad308bb4c",
+  "title": "What computer do you need for OficinaOS?"
+ },
  "en-rastrear-reparacao-cliente": {
   "file": "en-rastrear-reparacao-cliente-004d90a054.jpg",
   "hash": "004d90a054",
@@ -465,6 +470,11 @@
   "hash": "d11a776bb1",
   "title": "Los datos se quedan en la tienda."
  },
+ "es-que-computador-preciso": {
+  "file": "es-que-computador-preciso-445c20bf64.jpg",
+  "hash": "445c20bf64",
+  "title": "¿Qué ordenador necesita para OficinaOS?"
+ },
  "es-rastrear-reparacao-cliente": {
   "file": "es-rastrear-reparacao-cliente-08522237f9.jpg",
   "hash": "08522237f9",
@@ -524,6 +534,11 @@
   "file": "privacy-8ddf38897b.jpg",
   "hash": "8ddf38897b",
   "title": "Os dados ficam na loja."
+ },
+ "que-computador-preciso": {
+  "file": "que-computador-preciso-df49ffbac9.jpg",
+  "hash": "df49ffbac9",
+  "title": "Que computador preciso para o OficinaOS?"
  },
  "rastrear-reparacao-cliente": {
   "file": "rastrear-reparacao-cliente-6e2d7aa5bc.jpg",

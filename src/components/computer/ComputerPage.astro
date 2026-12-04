@@ -1,0 +1,183 @@
+---
+import type { Copy } from "../../i18n/pt";
+import type { Locale } from "../../i18n/utils";
+import { CONTACT_EMAIL, localeUrl } from "../../i18n/utils";
+import { hardware } from "../../data/hardware";
+import { requirements } from "../../data/requirements";
+import { euro, fill, pricing } from "../../lib/pricing";
+import Footer from "../Footer.astro";
+import Icon from "../Icon.astro";
+import Nav from "../Nav.astro";
+import DataTable from "../ui/DataTable.astro";
+import Faq from "../ui/Faq.astro";
+
+interface Props { t: Copy; locale: Locale }
+const { t, locale } = Astro.props;
+const c = t.computerPage;
+const eur = (v: number) => euro(locale, v);
+const range = (v: { min: number; max: number }, suffix = "") => `${eur(v.min)}–${eur(v.max)}${suffix}`;
+const moneyRange = (min: number, max: number, suffix = "") => `${eur(min)}–${eur(max)}${suffix}`;
+const zero = eur(hardware.reused.cost);
+const hourly = eur(pricing.services.hourly);
+const installHref = localeUrl(locale, "/download/");
+const contactHref = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(c.contactSubject)}`;
+const updatedDate = new Date(`${hardware.updatedAt}-01T00:00:00Z`);
+const updatedLabel = new Intl.DateTimeFormat(locale === "pt" ? "pt-PT" : locale === "es" ? "es-ES" : "en-GB", { month: "long", year: "numeric" }).format(updatedDate);
+const pkg = pricing.services.installPackages;
+const priceHours = (h: number) => eur(h * pricing.services.hourly);
+const largeInstallHours = pkg.grande.surveyHours + pkg.grande.exampleShops * pkg.grande.perShopHours;
+const largeExamplePrice = priceHours(largeInstallHours + pkg.grande.exampleTrainingHours);
+const monthlyVpsMin = hardware.vpsEu.monthlyMin * (1 + hardware.vpsEu.backupPercent / 100);
+const monthlyVpsMax = hardware.vpsEu.monthlyMax * (1 + hardware.vpsEu.backupPercent / 100);
+const vps3Min = Math.round(monthlyVpsMin * 36);
+const vps3Max = Math.round(monthlyVpsMax * 36);
+const energy3Min = Math.round(hardware.energy.miniPcMonthly[0] * 36);
+const energy3Max = Math.round(hardware.energy.miniPcMonthly[1] * 36);
+const desktopEnergy3Min = Math.round(hardware.energy.desktopPcMonthly[0] * 36);
+const desktopEnergy3Max = Math.round(hardware.energy.desktopPcMonthly[1] * 36);
+const nasEnergy3Min = hardware.energy.nasMonthly[0] * 36;
+const nasEnergy3Max = hardware.energy.nasMonthly[1] * 36;
+const nasDiskMin = 2 * hardware.nasDisk2tb.min;
+const nasDiskMax = 2 * hardware.nasDisk2tb.max;
+const vars = {
+  zero,
+  hourly,
+  installation: priceHours(pkg.tecnico.installHours),
+  importFrom: eur(pricing.services.dataImportFrom),
+  questions: pricing.services.includedQuestionsMinutes,
+  days: pricing.services.includedQuestionsDays,
+  minimum: pricing.services.minimumMinutes,
+  block: pricing.services.blockMinutes,
+  onSiteFrom: eur(pricing.services.onSite.zones[0].price),
+  updated: updatedLabel,
+  refurbished8: range(hardware.refurbishedMiniPc8th),
+  olderMini: range(hardware.refurbishedMiniPcOlder),
+  newMini: range(hardware.newMiniPcN100),
+  nas2bay: range(hardware.nas2bay),
+  ups: range(hardware.ups),
+  backupDisk: range(hardware.externalBackupDisk),
+  replacementSsd: range(hardware.replacementSsd),
+  nasRam: requirements.published.nas.ramGb,
+  minimumHours: pricing.services.onSite.minimumHours,
+};
+const txt = (x: string) => fill(x, vars);
+const profiles = c.profiles.items.map((p) => {
+  const hours = p.id === "tecnico" ? pkg.tecnico.installHours : p.id === "pequena" ? pkg.pequena.installHours : p.id === "media" ? pkg.media.installHours : 0;
+  const training = p.id === "tecnico" ? pkg.tecnico.trainingHours : p.id === "pequena" ? pkg.pequena.trainingHours : p.id === "media" ? pkg.media.trainingHours : 0;
+  return { ...p, installPrice: hours ? priceHours(hours) : null, trainingHours: training, trainingPrice: training ? priceHours(training) : null };
+});
+const whereRows = [
+  [c.where.rows.existingPc[0], zero, moneyRange(hardware.energy.desktopPcMonthly[0], hardware.energy.desktopPcMonthly[1], c.perMonth), moneyRange(desktopEnergy3Min, desktopEnergy3Max), c.where.rows.existingPc[4], c.where.rows.existingPc[5]],
+  [c.where.rows.existingServer[0], zero, moneyRange(hardware.energy.desktopPcMonthly[0], hardware.energy.desktopPcMonthly[1], c.perMonth), moneyRange(desktopEnergy3Min, desktopEnergy3Max), c.where.rows.existingServer[4], c.where.rows.existingServer[5]],
+  [c.where.rows.existingNas[0], zero, moneyRange(hardware.energy.nasMonthly[0], hardware.energy.nasMonthly[1], c.perMonth), moneyRange(nasEnergy3Min, nasEnergy3Max), c.where.rows.existingNas[4], c.where.rows.existingNas[5]],
+  [c.where.rows.refurbished[0], range(hardware.refurbishedMiniPc8th), moneyRange(hardware.energy.miniPcMonthly[0], hardware.energy.miniPcMonthly[1], c.perMonth), moneyRange(hardware.refurbishedMiniPc8th.min + energy3Min, hardware.refurbishedMiniPc8th.max + energy3Max), c.where.rows.refurbished[4], c.where.rows.refurbished[5]],
+  [c.where.rows.newMini[0], range(hardware.newMiniPcN100), moneyRange(hardware.energy.miniPcMonthly[0], hardware.energy.miniPcMonthly[1], c.perMonth), moneyRange(hardware.newMiniPcN100.min + energy3Min, hardware.newMiniPcN100.max + energy3Max), c.where.rows.newMini[4], c.where.rows.newMini[5]],
+  [c.where.rows.newNas[0], moneyRange(hardware.nas2bay.min + nasDiskMin, hardware.nas2bay.max + nasDiskMax), moneyRange(hardware.energy.nasMonthly[0], hardware.energy.nasMonthly[1], c.perMonth), moneyRange(hardware.nas2bay.min + nasDiskMin + nasEnergy3Min, hardware.nas2bay.max + nasDiskMax + nasEnergy3Max), c.where.rows.newNas[4], c.where.rows.newNas[5]],
+  [c.where.rows.vps[0], zero, moneyRange(monthlyVpsMin, monthlyVpsMax, c.perMonth), moneyRange(vps3Min, vps3Max), c.where.rows.vps[4], c.where.rows.vps[5]],
+];
+const serviceRows = profiles.filter((p) => p.installPrice).map((p) => [
+  p.title,
+  `${p.installPrice}${p.trainingHours ? ` · ${fill(c.services.trainingSuffix, { hours: p.trainingHours, trainingPrice: p.trainingPrice ?? "" })}` : ""}`,
+  p.serviceText,
+]);
+serviceRows.push([c.services.customRow, c.services.quote, fill(c.services.largeExample, { shops: pkg.grande.exampleShops, hours: largeInstallHours + pkg.grande.exampleTrainingHours, price: largeExamplePrice })]);
+const onSiteRows = pricing.services.onSite.zones.map((z, i) => {
+  const prev = i === 0 ? 0 : pricing.services.onSite.zones[i - 1].upToKm;
+  return [z.zone, i === 0 ? fill(c.onSite.upTo, { km: z.upToKm }) : fill(c.onSite.between, { from: prev, to: z.upToKm }), eur(z.price)];
+});
+const section = "mx-auto max-w-6xl px-4 py-12 sm:px-6";
+const h2 = "font-display text-2xl font-extrabold tracking-[-0.02em] text-text sm:text-3xl";
+const lead = "mt-3 max-w-3xl text-lg text-text-muted";
+const card = "rounded-xl border border-border bg-surface p-5 shadow-sm";
+---
+
+<Nav t={t} locale={locale} />
+<main id="main" tabindex="-1">
+  <section class="border-b border-border bg-surface-2" aria-labelledby="computer-title">
+    <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-18">
+      <p class="text-sm font-semibold text-primary">{c.hero.eyebrow}</p>
+      <h1 id="computer-title" class="mt-3 max-w-4xl text-4xl font-extrabold tracking-[-0.03em] text-text sm:text-5xl">{c.hero.title}</h1>
+      <p class="mt-5 max-w-3xl text-xl font-semibold text-text">{txt(c.hero.zeroLead)}</p>
+      <p class="mt-3 max-w-3xl text-lg text-text-muted">{c.hero.lead}</p>
+      <div class="mt-7 flex flex-col gap-3 sm:flex-row">
+        <a href={installHref} class="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-primary px-6 font-semibold text-on-primary hover:bg-primary-hover"><Icon name="download" class="h-4 w-4" />{c.hero.install}</a>
+        <a href={contactHref} class="inline-flex h-12 items-center justify-center rounded-full border border-border-strong px-6 font-semibold text-text hover:bg-surface">{c.hero.ask}</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="use-o-que-ja-tem" class={section} aria-labelledby="reuse-title">
+    <h2 id="reuse-title" class={h2}>{c.reuse.title}</h2>
+    <p class={lead}>{txt(c.reuse.lead)}</p>
+    <div class="mt-7 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+      {c.reuse.items.map((item) => <div class={card}><h3 class="font-bold text-text">{item.title}</h3><p class="mt-2 text-sm text-text-muted">{txt(item.text)}</p></div>)}
+    </div>
+    <div class="mt-6 rounded-xl border border-primary-soft bg-primary-soft p-5">
+      <h3 class="font-bold text-text">{c.reuse.checkTitle}</h3>
+      <ul class="mt-3 grid gap-2 text-sm text-text-muted sm:grid-cols-2" role="list">{c.reuse.checks.map((x) => <li>✓ {x}</li>)}</ul>
+      <p class="mt-4 text-sm font-medium text-text">{c.reuse.note} <a class="underline" href="#requisitos">{c.reuse.requirementsLink}</a></p>
+    </div>
+  </section>
+
+  <section id="perfis" class="border-t border-border bg-surface-2 py-12" aria-labelledby="profiles-title">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <h2 id="profiles-title" class={h2}>{c.profiles.title}</h2>
+      <p class={lead}>{txt(c.profiles.lead)}</p>
+      <div class="mt-7 grid gap-5 lg:grid-cols-2">
+        {profiles.map((p) => <article id={p.id} class={card}>
+          <h3 class="text-xl font-extrabold text-text">{p.title}</h3>
+          <p class="mt-1 text-sm text-text-muted">{p.who}</p>
+          <div class="mt-5 space-y-4">
+            <div><p class="font-bold text-text">{fill(c.profiles.diy, { zero })}</p><p class="mt-1 text-sm text-text-muted">{txt(p.diy)}</p><a class="mt-2 inline-flex text-sm font-semibold text-link underline" href={installHref}>{c.profiles.installLink}</a></div>
+            <div><p class="font-bold text-text">{c.profiles.buy}</p><p class="mt-1 text-sm text-text-muted">{txt(p.buy)}</p></div>
+            <div><p class="font-bold text-text">{c.profiles.service}</p><p class="mt-1 text-sm text-text-muted">{p.installPrice ? fill(c.profiles.servicePrice, { price: p.installPrice, hours: p.trainingHours, trainingPrice: p.trainingPrice ?? "" }) : c.profiles.serviceQuote}</p>{p.id === "grande" && <p class="mt-1 text-sm text-text-muted">{c.profiles.multiNote}</p>}</div>
+          </div>
+          <a class="mt-5 inline-flex font-semibold text-link underline" href={contactHref}>{c.profiles.cta}</a>
+        </article>)}
+      </div>
+    </div>
+  </section>
+
+  <section id="onde-corre" class={section} aria-labelledby="where-title">
+    <h2 id="where-title" class={h2}>{c.where.title}</h2>
+    <p class={lead}>{txt(c.where.lead)}</p>
+    <div class="mt-7"><DataTable caption={c.where.caption} label={c.where.caption} head={c.where.head} rows={whereRows} stack /></div>
+    <p class="mt-3 text-sm text-text-muted">{c.where.priceNote}</p>
+    <p class="mt-2 text-sm text-text-muted">{c.where.energyNote}</p>
+  </section>
+
+  <section id="requisitos" class="border-t border-border bg-surface-2 py-12" aria-labelledby="req-title">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <h2 id="req-title" class={h2}>{c.requirements.title}</h2>
+      <p class={lead}>{fill(c.requirements.lead, { measuredAt: requirements.measuredAt, version: requirements.appVersion })}</p>
+      <div class="mt-7 grid gap-4 md:grid-cols-3">
+        {c.requirements.cards.map((r) => <div class={card}><h3 class="font-bold text-text">{r.title}</h3><ul class="mt-3 space-y-2 text-sm text-text-muted" role="list">{r.items.map((x) => <li>{fill(x, { ram: requirements.published.computer.ramGb, recRam: requirements.published.recommendedComputer.ramGb, disk: requirements.published.computer.diskGb, recDisk: requirements.published.recommendedComputer.diskGb, nasRam: requirements.published.nas.ramGb, minVcpu: requirements.published.vps.minimum.vcpu, recVcpu: requirements.published.vps.recommended.vcpu, minVpsRam: requirements.published.vps.minimum.ramGb, recVpsRam: requirements.published.vps.recommended.ramGb, minVpsDisk: requirements.published.vps.minimum.diskGb, recVpsDisk: requirements.published.vps.recommended.diskGb })}</li>)}</ul></div>)}
+      </div>
+      <ul class="mt-6 space-y-2 text-sm font-medium text-text" role="list">{c.requirements.warnings.map((x) => <li class="rounded-lg border border-border bg-surface p-3">{x}</li>)}</ul>
+    </div>
+  </section>
+
+  <section id="instalacao" class={section} aria-labelledby="services-title">
+    <h2 id="services-title" class={h2}>{c.services.title}</h2>
+    <p class={lead}>{txt(c.services.lead)}</p>
+    <p class="mt-3 text-sm font-semibold text-text">{c.services.provider}</p>
+    <div class="mt-7"><DataTable caption={c.services.caption} label={c.services.caption} head={c.services.head} rows={serviceRows} stack /></div>
+    <ul class="mt-5 space-y-2 text-sm text-text-muted" role="list">{c.services.notes.map((x) => <li>{txt(x)}</li>)}</ul>
+    <p class="mt-4 text-sm font-semibold text-text">{t.services.priceLabel}</p>
+  </section>
+
+  <section id="presencial" class="border-t border-border bg-surface-2 py-12" aria-labelledby="onsite-title">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <h2 id="onsite-title" class={h2}>{c.onSite.title}</h2>
+      <p class={lead}>{txt(c.onSite.lead)}</p>
+      <div class="mt-7"><DataTable caption={c.onSite.caption} label={c.onSite.caption} head={c.onSite.head} rows={onSiteRows} stack /></div>
+      <ul class="mt-5 space-y-2 text-sm text-text-muted" role="list">{c.onSite.notes.map((x) => <li>{txt(x)}</li>)}</ul>
+    </div>
+  </section>
+
+  <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+    <Faq title={c.faq.title} items={c.faq.items.map((x, i) => ({ q: txt(x.q), a: txt(x.a), link: i === 1 ? { href: installHref, text: c.faq.downloadLink } : i === 3 ? { href: `${localeUrl(locale, "/download/")}#docker`, text: c.faq.dockerGuideLink } : undefined }))} />
+  </div>
+  <p class="mx-auto max-w-6xl px-4 pb-12 text-sm text-text-muted sm:px-6">{fill(c.updated, { updated: updatedLabel })}</p>
+</main>
+<Footer t={t} locale={locale} />

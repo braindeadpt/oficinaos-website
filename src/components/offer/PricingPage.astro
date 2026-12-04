@@ -6,7 +6,7 @@
 // data-prices e escreve o total. Sem JS, a página continua completa (cartões e tabelas).
 import type { Copy } from "../../i18n/pt";
 import type { Locale } from "../../i18n/utils";
-import { localeUrl } from "../../i18n/utils";
+import { CONTACT_EMAIL, localeUrl } from "../../i18n/utils";
 import { euro, fill, num, pricing } from "../../lib/pricing";
 import Footer from "../Footer.astro";
 import Icon from "../Icon.astro";
@@ -71,19 +71,25 @@ const extrasRows = pr.extras.rows.map((r) =>
     }),
   ),
 );
-const serviceRows = svc.rows.map((r) =>
+const computerUrl = localeUrl(locale, "/que-computador-preciso/");
+const serviceRows = svc.rows.map((r, rowIndex) =>
   r.map((x) =>
     fill(x, {
-      installation: eur(S.installation),
-      supportHours: S.installationSupportHours,
-      supportDays: S.installationSupportDays,
+      installation: eur(pricing.services.installPackages.tecnico.installHours * S.hourly),
+      questions: S.includedQuestionsMinutes,
+      days: S.includedQuestionsDays,
       importFrom: eur(S.dataImportFrom),
       hourly: eur(S.hourly),
       block: S.blockMinutes,
       minimum: S.minimumMinutes,
-      hosting: fill(svc.hostingPrice, { withPro: eur(S.hostingMonthly.withPro), withoutPro: eur(S.hostingMonthly.withoutPro) }),
+      onSiteFrom: eur(S.onSite.zones[0].price),
+      hosting: svc.hostingSoon,
     }),
-  ),
+  ).map((x, colIndex) => {
+    if ((rowIndex === 0 || rowIndex === 3) && colIndex === 0) return { text: x, href: computerUrl };
+    if (rowIndex === 4 && colIndex === 2) return { text: svc.hostingWaitlistCta, href: `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(svc.hostingWaitlistCta)}` };
+    return x;
+  }),
 );
 
 // Dados para a calculadora (só números e rótulos; o script formata no idioma da página).
@@ -333,6 +339,7 @@ const check = '<path d="m3.5 8.5 3 3 6-7"/>';
       </header>
       <DataTable class="pc-table" caption={svc.caption} label={`${svc.title} — ${svc.scrollLabel}`} head={svc.head} rows={serviceRows} stack />
       <p class="pb-note">{svc.note}</p>
+      <p class="pb-note">{t.services.priceLabel}</p>
     </div>
   </section>
 

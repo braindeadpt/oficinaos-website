@@ -5,7 +5,7 @@
 // Números: só de src/lib/pricing.ts (decisões em reparilo/docs/internal/plano-oferta-comercial.md).
 import type { Copy } from "../../i18n/pt";
 import type { Locale } from "../../i18n/utils";
-import { cloudLoginUrl, localeUrl } from "../../i18n/utils";
+import { cloudLoginUrl, CONTACT_EMAIL, localeUrl } from "../../i18n/utils";
 import { euro, fill, num, pricing } from "../../lib/pricing";
 import Footer from "../Footer.astro";
 import Icon from "../Icon.astro";
@@ -103,19 +103,25 @@ const bundleVars = {
   pontoUpTo: A.bundleComplete.pontoUpTo,
 };
 const svc = p.services;
-const serviceRows = svc.rows.map((r) =>
+const computerUrl = localeUrl(locale, "/que-computador-preciso/");
+const serviceRows = svc.rows.map((r, rowIndex) =>
   r.map((c) =>
     fill(c, {
-      installation: eur(S.installation),
-      supportHours: S.installationSupportHours,
-      supportDays: S.installationSupportDays,
+      installation: eur(pricing.services.installPackages.tecnico.installHours * S.hourly),
+      questions: S.includedQuestionsMinutes,
+      days: S.includedQuestionsDays,
       importFrom: eur(S.dataImportFrom),
       hourly: eur(S.hourly),
       block: S.blockMinutes,
       minimum: S.minimumMinutes,
-      hosting: fill(svc.hostingPrice, { withPro: eur(S.hostingMonthly.withPro), withoutPro: eur(S.hostingMonthly.withoutPro) }),
+      onSiteFrom: eur(S.onSite.zones[0].price),
+      hosting: svc.hostingSoon,
     }),
-  ),
+  ).map((x, colIndex) => {
+    if ((rowIndex === 0 || rowIndex === 3) && colIndex === 0) return { text: x, href: computerUrl };
+    if (rowIndex === 4 && colIndex === 2) return { text: svc.hostingWaitlistCta, href: `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(svc.hostingWaitlistCta)}` };
+    return x;
+  }),
 );
 const options = [
   { ...pr.optionAi, price: P.monthlyAiIncluded, featured: true },
@@ -454,6 +460,7 @@ const benefitIcons = ["message", "clipboard", "bell", "activity", "badge", "glob
       <Fragment slot="lead">{svc.lead}</Fragment>
     </Heading>
     <DataTable class="mt-8" caption={svc.caption} label={`${svc.title} — ${svc.scrollLabel}`} head={svc.head} rows={serviceRows} stack />
+    <p class="mt-4 text-sm font-semibold text-text">{t.services.priceLabel}</p>
     <p class="mt-4 text-sm text-text-muted">{svc.note}</p>
   </Section>
 
