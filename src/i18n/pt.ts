@@ -3180,6 +3180,7 @@ export const t = {
       title: "Onde corre o programa",
       lead: "A tabela começa pelas opções de {zero}. Os valores de compra são indicativos e arredondados.",
       priceNote: "Preços de hardware indicativos em lojas portuguesas, com IVA. O VPS é pago à empresa de alojamento conforme o tarifário escolhido.",
+      energyNote: "Se o PC já fica ligado todo o dia, o custo extra é quase zero; se não, um mini-PC gasta muito menos.",
       caption: "Comparação de onde instalar o OficinaOS",
       head: ["Onde", "Custo inicial", "Custo mensal", "Custo em 3 anos", "Para quem", "Cuidados"],
       rows: {
@@ -3198,7 +3199,7 @@ export const t = {
       cards: [
         { title: "Computador", items: ["CPU 64 bits, 2 núcleos", "{ram} GB RAM mínimo · {recRam} GB recomendado", "SSD com {disk} GB livres · {recDisk} GB recomendado", "Windows 11 ou Linux com Docker"] },
         { title: "NAS", items: ["64 bits", "Docker/Container Manager", "{nasRam} GB RAM ou mais", "Discos para NAS e backup externo"] },
-        { title: "VPS da loja", items: ["{vcpu} vCPU", "{vpsRam} GB RAM", "{vpsDisk} GB disco SSD/NVMe", "HTTPS e backups ativos"] },
+        { title: "VPS da loja", items: ["{minVcpu} vCPU mínimo · {recVcpu} vCPU recomendado", "{minVpsRam} GB RAM mínimo · {recVpsRam} GB recomendado", "{minVpsDisk} GB disco SSD/NVMe mínimo · {recVpsDisk} GB recomendado", "HTTPS e backups ativos"] },
       ],
       warnings: ["Windows 10 sem atualizações de segurança desde outubro de 2025: use Windows 11 (processadores de 8.ª geração ou mais recentes) ou Linux com Docker.", "SSD obrigatório: um disco rígido mecânico torna a app lenta.", "Backup automático — disco externo ou nuvem — em todos os perfis."],
     },

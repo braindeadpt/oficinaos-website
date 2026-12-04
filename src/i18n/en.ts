@@ -3149,6 +3149,7 @@ export const t: Copy = {
       title: "Where the app runs",
       lead: "The table starts with the {zero} options. Purchase values are indicative and rounded.",
       priceNote: "Indicative hardware prices from Portuguese shops, including VAT. The VPS is paid to the hosting company under the chosen plan.",
+      energyNote: "If the PC is already on all day, the extra cost is almost zero; if not, a mini-PC uses much less power.",
       caption: "Comparison of where to install OficinaOS",
       head: ["Where", "Initial cost", "Monthly cost", "3-year cost", "Who it suits", "Care"],
       rows: {
@@ -3167,7 +3168,7 @@ export const t: Copy = {
       cards: [
         { title: "Computer", items: ["64-bit CPU, 2 cores", "{ram} GB RAM minimum · {recRam} GB recommended", "SSD with {disk} GB free · {recDisk} GB recommended", "Windows 11 or Linux with Docker"] },
         { title: "NAS", items: ["64-bit", "Docker/Container Manager", "{nasRam} GB RAM or more", "NAS-rated disks and external backup"] },
-        { title: "The shop's VPS", items: ["{vcpu} vCPU", "{vpsRam} GB RAM", "{vpsDisk} GB SSD/NVMe disk", "HTTPS and backups enabled"] },
+        { title: "The shop's VPS", items: ["{minVcpu} vCPU minimum · {recVcpu} vCPU recommended", "{minVpsRam} GB RAM minimum · {recVpsRam} GB recommended", "{minVpsDisk} GB SSD/NVMe disk minimum · {recVpsDisk} GB recommended", "HTTPS and backups enabled"] },
       ],
       warnings: ["Windows 10 has had no security updates since October 2025: use Windows 11 (8th-generation processors or newer) or Linux with Docker.", "An SSD is mandatory: a mechanical hard drive makes the app slow.", "Automatic backup — external disk or cloud — in every profile."],
     },

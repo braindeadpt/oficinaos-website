@@ -34,6 +34,9 @@ export const requirements = {
     computer: { cpu: "64 bits, 2 núcleos", ramGb: 4, diskGb: 20, system: "Windows 11 ou Linux com Docker" },
     recommendedComputer: { cpu: "64 bits, 4 núcleos", ramGb: 8, diskGb: 40, system: "Windows 11 ou Linux com Docker" },
     nas: { arch: "64 bits", docker: true, ramGb: 2 },
-    vps: { vcpu: 2, ramGb: 4, diskGb: 40 },
+    vps: {
+      minimum: { vcpu: "1–2", ramGb: 2, diskGb: 20 },
+      recommended: { vcpu: 2, ramGb: 4, diskGb: 40 },
+    },
   },
 } as const;

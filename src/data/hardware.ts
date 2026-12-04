@@ -15,6 +15,8 @@ export const hardware = {
   replacementSsd: { min: 60, max: 75 },
   vpsEu: { monthlyMin: 4, monthlyMax: 8, backupPercent: 20 },
   energy: {
+    desktopPcWatts: [30, 60],
+    desktopPcMonthly: [5, 9],
     miniPcWatts: [10, 15],
     miniPcMonthly: [2, 3],
     nasWatts: [15, 25],
