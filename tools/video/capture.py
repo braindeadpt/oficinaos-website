@@ -6,6 +6,7 @@ Pré-requisitos (ver README.md): app a correr em BASE com dados demo semeados
 Uso:  python tools/video/capture.py [base_url] [out_dir]
 """
 import json
+import os
 import sys
 
 from playwright.sync_api import sync_playwright
@@ -46,6 +47,34 @@ def login(ctx, base):
         raise SystemExit(f"login falhou: {r.status} — correste o seed demo?")
 
 
+def assert_demo_seed(pg):
+    """Canário antes de capturar: só uma instância semeada pelo seed demo tem
+    jobs com id `demo-job-*` — uma instância real que aceitasse o login (ex.:
+    operador criou o user à mão) não os teria, e frames com dados reais de
+    clientes podiam acabar num vídeo público. Corre ANTES do primeiro
+    screenshot: o dashboard é o frame mais rico em dados."""
+    pg.goto(f"{BASE}/jobs/{QUOTE_JOB}", wait_until="domcontentloaded")
+    try:
+        pg.get_by_text("Orçamentos").first.wait_for(timeout=10000)
+    except Exception as exc:
+        raise SystemExit(
+            "canário demo falhou: a reparação demo-job-004 não existe nesta "
+            "instância — isto não é o seed demo e capturar aqui podia expor "
+            "dados reais. Corre o seed (README passo 1) e volta a tentar."
+        ) from exc
+
+
+def clean_stale_frames():
+    """Frames de uma corrida interrompida não podem misturar-se com os desta:
+    sem limpeza, a montagem usava frames velhos sem avisar (só se regravam os
+    três f*.png — os cards são assets versionados e não entram aqui)."""
+    for name in ("f1-dashboard.png", "f2-checkin.png", "f3-quote.png"):
+        try:
+            os.remove(os.path.join(OUT, name))
+        except FileNotFoundError:
+            pass
+
+
 def main():
     with sync_playwright() as p:
         b = p.chromium.launch()
@@ -55,6 +84,8 @@ def main():
         login(ctx, BASE)
         pg = ctx.new_page()
         pg.add_init_script("localStorage.setItem('i18nextLng','pt')")
+        assert_demo_seed(pg)
+        clean_stale_frames()
 
         # f1 — painel principal
         pg.goto(f"{BASE}/", wait_until="domcontentloaded")
