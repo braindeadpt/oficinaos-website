@@ -1,6 +1,8 @@
 // Fonte única de preços e limites comerciais do site (/pro, /precos, calculadora, páginas de módulos).
 // Origem das decisões: reparilo/docs/internal/plano-oferta-comercial.md (§2b, §3, §4) — 2026-11-25.
-// Valores em euros, sem IVA. `null` = ainda não decidido pelo dono → o site mostra «a anunciar».
+// Valores do Pro e extras em euros, sem IVA. Os valores de `services` são preços finais
+// (prestador isento de IVA, artigo 53.º do CIVA) — nunca lhes acrescentar IVA nem escrever «IVA incluído».
+// `null` = ainda não decidido pelo dono → o site mostra «a anunciar»/«em breve».
 // Nunca escrever preços diretamente no texto (i18n): ler sempre daqui.
 
 export const pricing = {
@@ -46,17 +48,34 @@ export const pricing = {
     metaFreeServiceMessages: 1000,
   },
   services: {
-    hourly: 49,
-    /** Faturação em blocos de 15 min, mínimo 30 min. */
+    hourly: 50,
+    /** Faturação em blocos de 15 min, mínimo 30 min, sempre com aviso antes de exceder o previsto. */
     blockMinutes: 15,
     minimumMinutes: 30,
-    installation: 99,
-    /** Horas de suporte dedicado incluídas na instalação, a usar em `installationSupportDays` dias. */
-    installationSupportHours: 1,
-    installationSupportDays: 30,
+    /** Minutos de dúvidas oferecidos nos primeiros 30 dias, em todos os pacotes. */
+    includedQuestionsMinutes: 30,
+    includedQuestionsDays: 30,
     dataImportFrom: 50,
-    /** Alojamento na VPS da OficinaOS, com manutenção incluída (por mês, decisão 2026-11-25). */
-    hostingMonthly: { withPro: 20, withoutPro: 30 },
+    /** Pacotes de instalação/formação por perfil; preço = horas × hourly. */
+    installPackages: {
+      tecnico: { installHours: 1, trainingHours: 1, trainingOptional: true },
+      pequena: { installHours: 2, trainingHours: 2 },
+      media: { installHours: 4, trainingHours: 4, trainingSessions: 2 },
+      grande: { surveyHours: 2, perShopHours: 2.5, exampleShops: 5, exampleTrainingHours: 6 },
+    },
+    /** Deslocação presencial a partir do Porto; distância só de ida, por estrada, com volta incluída. */
+    onSite: {
+      minimumHours: 1,
+      base: "Porto",
+      zones: [
+        { zone: "A", upToKm: 15, price: 25 },
+        { zone: "B", upToKm: 40, price: 50 },
+        { zone: "C", upToKm: 80, price: 90 },
+        { zone: "D", upToKm: 150, price: 150 },
+      ],
+    },
+    /** Alojamento na VPS da OficinaOS: ainda não aberto — lista de espera. */
+    hostingMonthly: null,
   },
 } as const;
 

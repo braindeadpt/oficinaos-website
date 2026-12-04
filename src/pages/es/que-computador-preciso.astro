@@ -1,0 +1,8 @@
+---
+import ComputerPage from "../../components/computer/ComputerPage.astro";
+import Base from "../../layouts/Base.astro";
+import { lang, locale, ogLocale, t } from "../../i18n/es";
+---
+<Base t={t} locale={locale} langAttr={lang} ogLocale={ogLocale} title={t.computerPage.metaTitle} description={t.computerPage.metaDesc} preloadDisplayFont>
+  <ComputerPage t={t} locale={locale} />
+</Base>

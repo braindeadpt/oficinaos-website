@@ -9,7 +9,7 @@
 interface Props {
   caption: string;
   head: string[];
-  rows: string[][];
+  rows: (string | { text: string; href: string })[][];
   /** Rótulo da região com scroll (leitores de ecrã). */
   label: string;
   rowHeaders?: boolean;
@@ -61,7 +61,7 @@ const r = (
                   role={r("rowheader")}
                   class="px-4 py-2.5 text-left leading-relaxed font-semibold text-text"
                 >
-                  {cell}
+                  {typeof cell === "string" ? cell : <a class="text-link underline" href={cell.href}>{cell.text}</a>}
                 </th>
               ) : (
                 <td
@@ -69,7 +69,7 @@ const r = (
                   data-label={stack && head[i]?.trim() ? head[i] : undefined}
                   class="px-4 py-2.5 leading-relaxed text-text-muted"
                 >
-                  {cell}
+                  {typeof cell === "string" ? cell : <a class="text-link underline" href={cell.href}>{cell.text}</a>}
                 </td>
               )
             )}
