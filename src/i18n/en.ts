@@ -5,6 +5,7 @@ import {
   DIAG_ZIP_URL,
   DOCS_MOBILE_URL,
   DOCS_REMOTE_URL,
+  FIXED_INSTALLER_VERSION,
   INSTALL_URL,
   PORTABLE_DOCS_URL,
   PORTABLE_ZIP_URL,
@@ -447,6 +448,7 @@ export const t: Copy = {
         heading: "Install — OficinaOS-Setup.exe (once, ~10 minutes)",
         paragraphs: [
           "Download OficinaOS-Setup.exe from the releases page and double-click it. If Windows SmartScreen warns: «More info» → «Run anyway».",
+          "If Microsoft Edge warns while downloading that the file “isn't commonly downloaded”: in the downloads panel, hover the file, click the three dots «…» → «Keep», then in the dialog «Show more» → «Keep anyway». It's a new program, not digitally signed yet, so Windows doesn't know it yet.",
           "It asks for admin once (services, firewall and the backup task) and does everything by itself. At the end the browser opens at http://localhost:4000. On first access the app shows the initial setup screen — you create the admin user and password.",
           "A tray icon stays next to the clock: open the app, check status, stop/start, run a backup. On other shop devices: http://oficinaos.local:4000 — or the QR code on the Help page.",
           "On Linux or macOS there's no installer — Docker is used directly:",
@@ -767,7 +769,9 @@ export const t: Copy = {
         table: {
           head: ["Symptom", "What to do"],
           rows: [
+            ["Edge warns while downloading", "Downloads panel → «…» → «Keep» → «Show more» → «Keep anyway» — it's a new program, not digitally signed yet"],
             ["SmartScreen warns during install", "«More info» → «Run anyway» — it's a new file without reputation, not a virus"],
+            ["Did an update fail?", `If OficinaOS stopped opening after updating to a version between v1.0.23 and v1.0.27, install the latest version (v${FIXED_INSTALLER_VERSION} or later): the installer repairs the permissions and your data stays intact`],
             ["«Virtualization support not detected»", "The installer offers both options: enable in BIOS or use portable mode"],
             ["Windows asks to reboot during install", "Reboot and run INSTALAR.bat again — normal during Docker setup"],
             ["Windows Firewall prompt", "Choose «Allow» on private network"],
@@ -2082,6 +2086,10 @@ export const t: Copy = {
     copied: "Copied",
     stepsTitle: "After downloading",
     steps: [
+      {
+        title: "If Edge says the file «isn't commonly downloaded»",
+        text: "In the downloads panel, hover the file and click the three dots «…» → «Keep». In the dialog, click «Show more» and then «Keep anyway». The warning shows because it's a new program, not digitally signed yet, so Windows doesn't know it yet.",
+      },
       {
         title: "Open OficinaOS-Setup.exe",
         text: "It's in your Downloads folder. Double-click it.",

@@ -4,6 +4,7 @@ import {
   DIAG_ZIP_URL,
   DOCS_MOBILE_URL,
   DOCS_REMOTE_URL,
+  FIXED_INSTALLER_VERSION,
   INSTALL_URL,
   PORTABLE_DOCS_URL,
   PORTABLE_ZIP_URL,
@@ -464,6 +465,7 @@ export const t = {
         heading: "Instalação — OficinaOS-Setup.exe (uma vez, ~10 minutos)",
         paragraphs: [
           "Descarregue o OficinaOS-Setup.exe na página de releases e faça duplo clique. Se o Windows Defender SmartScreen avisar: «Mais informações» → «Executar mesmo assim».",
+          "Se o Microsoft Edge avisar, ainda a descarregar, que o ficheiro «não é transferido com frequência»: no painel de transferências, passe o rato sobre o ficheiro, clique nos três pontos «…» → «Manter» e, na janela, em «Mostrar mais» → «Manter mesmo assim». É um programa novo, ainda sem assinatura digital, por isso o Windows ainda não o conhece.",
           "Pede administrador uma só vez (serviços, firewall e a tarefa de backup) e faz tudo sozinho. No fim o browser abre em http://localhost:4000. No primeiro acesso a app mostra o ecrã de configuração inicial — crias o utilizador administrador e a palavra-passe.",
           "Fica um ícone na bandeja junto ao relógio: abrir a app, ver o estado, parar/arrancar, fazer backup. Noutros aparelhos da loja: http://oficinaos.local:4000 — ou o QR code na página Ajuda.",
           "Em Linux ou macOS não há instalador — usa-se o Docker manualmente:",
@@ -788,7 +790,9 @@ export const t = {
         table: {
           head: ["Sintoma", "O que fazer"],
           rows: [
+            ["Edge avisa ao descarregar", "Painel de transferências → «…» → «Manter» → «Mostrar mais» → «Manter mesmo assim» — é um programa novo, ainda sem assinatura digital"],
             ["SmartScreen avisa ao instalar", "«Mais informações» → «Executar mesmo assim» — é um ficheiro novo sem reputação, não um vírus"],
+            ["A atualização falhou?", `Se o OficinaOS deixou de abrir depois de atualizar para uma versão entre a v1.0.23 e a v1.0.27, instale a versão mais recente (v${FIXED_INSTALLER_VERSION} ou posterior): o instalador repara as permissões e os dados ficam intactos`],
             ["«Virtualization support not detected»", "O instalador oferece as duas opções: ativar na BIOS ou usar o modo portátil"],
             ["O Windows pede para reiniciar durante a instalação", "Reiniciar e correr INSTALAR.bat outra vez — é normal na instalação do Docker"],
             ["Firewall do Windows pergunta", "Escolher «Permitir» em rede privada"],
@@ -2113,6 +2117,10 @@ export const t = {
     copied: "Copiado",
     stepsTitle: "Depois de descarregar",
     steps: [
+      {
+        title: "Se o Edge avisar que o ficheiro não é transferido com frequência",
+        text: "No painel de transferências, passe o rato sobre o ficheiro e clique nos três pontos «…» → «Manter». Na janela que abre, clique em «Mostrar mais» e depois em «Manter mesmo assim». O aviso aparece porque é um programa novo, ainda sem assinatura digital, e o Windows ainda não o conhece.",
+      },
       {
         title: "Abra o OficinaOS-Setup.exe",
         text: "Está na pasta Transferências. Faça duplo clique.",
