@@ -447,8 +447,9 @@ export const t: Copy = {
       {
         heading: "Install — OficinaOS-Setup.exe (once, ~10 minutes)",
         paragraphs: [
-          "Download OficinaOS-Setup.exe from the releases page and double-click it. If Windows SmartScreen warns: «More info» → «Run anyway».",
+          "Download OficinaOS-Setup.exe from the releases page.",
           "If your browser warns while downloading that the file “isn't commonly downloaded”: in Chrome, open downloads (Ctrl+J) and choose the option to keep the file (the button name changes with the Chrome version); in Edge, hover the file in the downloads panel, click the three dots «…» → «Keep», then in the dialog «Show more» → «Keep anyway». It's a new program, not digitally signed yet, so Windows doesn't know it yet. Only do this for the file downloaded from oficinaos.app or the official GitHub releases, and check the SHA-256 before opening it. If the browser says the file is dangerous, don't keep it.",
+          "Then double-click the file. If Windows SmartScreen warns: «More info» → «Run anyway».",
           "It asks for admin once (services, firewall and the backup task) and does everything by itself. At the end the browser opens at http://localhost:4000. On first access the app shows the initial setup screen — you create the admin user and password.",
           "A tray icon stays next to the clock: open the app, check status, stop/start, run a backup. On other shop devices: http://oficinaos.local:4000 — or the QR code on the Help page.",
           "On Linux or macOS there's no installer — Docker is used directly:",
@@ -2080,7 +2081,7 @@ export const t: Copy = {
     winButton: "Download",
     winReq: "Windows 10/11 64-bit · asks for admin once",
     checksumTitle: "Verify the file (SHA-256)",
-    checksumText: "After downloading, compare the output of this PowerShell command with the value below. If they match, the file is exactly the one published on GitHub.",
+    checksumText: "After downloading, compare the output of this PowerShell command with the value below (the command looks for the file in your Downloads folder; if you saved it elsewhere, change the path). If they match, the file is exactly the one published on GitHub.",
     checksumMissing: "We couldn't read this version's checksum when the site was published. The .sha256 files sit next to each release on GitHub.",
     copy: "Copy",
     copied: "Copied",

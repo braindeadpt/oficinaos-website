@@ -33,7 +33,7 @@ const exeUrl = release?.exeUrl ?? SETUP_EXE_URL;
 const size = release ? formatSize(release.exeSize, dateLocale) : null;
 const date = release ? formatDate(release.date, dateLocale) : null;
 const sha = release?.sha256 ?? null;
-const psCmd = "Get-FileHash .\\OficinaOS-Setup.exe -Algorithm SHA256";
+const psCmd = 'Get-FileHash "$env:USERPROFILE\\Downloads\\OficinaOS-Setup.exe" -Algorithm SHA256';
 const linkCls =
   "inline-flex items-center gap-1.5 font-medium text-link underline decoration-border-strong underline-offset-4 transition-colors hover:text-primary-hover";
 ---

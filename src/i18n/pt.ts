@@ -464,8 +464,9 @@ export const t = {
       {
         heading: "Instalação — OficinaOS-Setup.exe (uma vez, ~10 minutos)",
         paragraphs: [
-          "Descarregue o OficinaOS-Setup.exe na página de releases e faça duplo clique. Se o Windows Defender SmartScreen avisar: «Mais informações» → «Executar mesmo assim».",
+          "Descarregue o OficinaOS-Setup.exe na página de releases.",
           "Se o navegador avisar, ainda a descarregar, que o ficheiro «não é transferido com frequência»: no Chrome, abra as transferências (Ctrl+J) e escolha a opção para manter o ficheiro (o nome do botão muda com a versão do Chrome); no Edge, passe o rato sobre o ficheiro no painel de transferências, clique nos três pontos «…» → «Manter» e, na janela, em «Mostrar mais» → «Manter mesmo assim». É um programa novo, ainda sem assinatura digital, por isso o Windows ainda não o conhece. Faça isto só com o ficheiro descarregado de oficinaos.app ou das releases oficiais no GitHub e, antes de o abrir, confirme o SHA-256. Se o navegador disser que o ficheiro é perigoso, não o mantenha.",
+          "Depois, faça duplo clique no ficheiro. Se o Windows Defender SmartScreen avisar: «Mais informações» → «Executar mesmo assim».",
           "Pede administrador uma só vez (serviços, firewall e a tarefa de backup) e faz tudo sozinho. No fim o browser abre em http://localhost:4000. No primeiro acesso a app mostra o ecrã de configuração inicial — crias o utilizador administrador e a palavra-passe.",
           "Fica um ícone na bandeja junto ao relógio: abrir a app, ver o estado, parar/arrancar, fazer backup. Noutros aparelhos da loja: http://oficinaos.local:4000 — ou o QR code na página Ajuda.",
           "Em Linux ou macOS não há instalador — usa-se o Docker manualmente:",
@@ -2111,7 +2112,7 @@ export const t = {
     winButton: "Descarregar",
     winReq: "Windows 10/11 de 64 bits · pede administrador uma vez",
     checksumTitle: "Confirmar o ficheiro (SHA-256)",
-    checksumText: "Depois de descarregar, compare o resultado deste comando no PowerShell com o valor abaixo. Se for igual, o ficheiro é exatamente o publicado no GitHub.",
+    checksumText: "Depois de descarregar, compare o resultado deste comando no PowerShell com o valor abaixo (o comando procura o ficheiro na pasta Transferências; se o guardou noutra pasta, troque o caminho). Se for igual, o ficheiro é exatamente o publicado no GitHub.",
     checksumMissing: "Não foi possível ler o checksum desta versão durante a publicação do site. Os ficheiros .sha256 estão junto de cada versão no GitHub.",
     copy: "Copiar",
     copied: "Copiado",
