@@ -2081,7 +2081,7 @@ export const t: Copy = {
     winButton: "Download",
     winReq: "Windows 10/11 64-bit · asks for admin once",
     checksumTitle: "Verify the file (SHA-256)",
-    checksumText: "After downloading, compare the output of this PowerShell command with the value below (the command looks for the file in your Downloads folder; if you saved it elsewhere, change the path). If they match, the file is exactly the one published on GitHub.",
+    checksumText: "After downloading, open PowerShell, type this command followed by a space, drag the file you are about to open into the window (its path and name are filled in for you) and press Enter. Compare the output with the value below: if they match, the file is exactly the one published on GitHub.",
     checksumMissing: "We couldn't read this version's checksum when the site was published. The .sha256 files sit next to each release on GitHub.",
     copy: "Copy",
     copied: "Copied",

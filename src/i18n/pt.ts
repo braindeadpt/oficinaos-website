@@ -2112,7 +2112,7 @@ export const t = {
     winButton: "Descarregar",
     winReq: "Windows 10/11 de 64 bits · pede administrador uma vez",
     checksumTitle: "Confirmar o ficheiro (SHA-256)",
-    checksumText: "Depois de descarregar, compare o resultado deste comando no PowerShell com o valor abaixo (o comando procura o ficheiro na pasta Transferências; se o guardou noutra pasta, troque o caminho). Se for igual, o ficheiro é exatamente o publicado no GitHub.",
+    checksumText: "Depois de descarregar, abra o PowerShell, escreva este comando seguido de um espaço, arraste para a janela o ficheiro que vai abrir (o caminho e o nome entram sozinhos) e carregue em Enter. Compare o resultado com o valor abaixo: se for igual, o ficheiro é exatamente o publicado no GitHub.",
     checksumMissing: "Não foi possível ler o checksum desta versão durante a publicação do site. Os ficheiros .sha256 estão junto de cada versão no GitHub.",
     copy: "Copiar",
     copied: "Copiado",
