@@ -448,7 +448,7 @@ export const t: Copy = {
         heading: "Instalación — OficinaOS-Setup.exe (una vez, ~10 minutos)",
         paragraphs: [
           "Descarga OficinaOS-Setup.exe en la página de releases y haz doble clic. Si Windows Defender SmartScreen avisa: «Más información» → «Ejecutar de todas formas».",
-          "Si Microsoft Edge avisa, al descargar, de que el archivo no se descarga habitualmente: en el panel de descargas, pasa el ratón sobre el archivo, haz clic en los tres puntos «…» → «Conservar» y, en la ventana, en «Mostrar más» → «Conservar de todos modos». Es un programa nuevo, todavía sin firma digital, por eso Windows aún no lo conoce. Hazlo solo con el archivo descargado de oficinaos.app o de las releases oficiales en GitHub y comprueba el SHA-256 antes de abrirlo. Si Edge dice que el archivo es peligroso, no lo conserves.",
+          "Si el navegador avisa, al descargar, de que el archivo no se descarga habitualmente: en Chrome, abre las descargas (Ctrl+J) y elige la opción para conservar el archivo (el nombre del botón cambia según la versión de Chrome); en Edge, pasa el ratón sobre el archivo en el panel de descargas, haz clic en los tres puntos «…» → «Conservar» y, en la ventana, en «Mostrar más» → «Conservar de todos modos». Es un programa nuevo, todavía sin firma digital, por eso Windows aún no lo conoce. Hazlo solo con el archivo descargado de oficinaos.app o de las releases oficiales en GitHub y comprueba el SHA-256 antes de abrirlo. Si el navegador dice que el archivo es peligroso, no lo conserves.",
           "Pide administrador una sola vez (servicios, firewall y la tarea de copias) y lo hace todo solo. Al final el navegador se abre en http://localhost:4000. En el primer acceso la app muestra la pantalla de configuración inicial — creas el usuario administrador y la contraseña.",
           "Queda un icono en la bandeja junto al reloj: abrir la app, ver el estado, parar/arrancar, hacer una copia. En otros aparatos de la tienda: http://oficinaos.local:4000 — o el código QR en la página Ayuda.",
           "En Linux o macOS no hay instalador — se usa Docker directamente:",
@@ -773,7 +773,7 @@ export const t: Copy = {
         table: {
           head: ["Síntoma", "Qué hacer"],
           rows: [
-            ["Edge avisa al descargar", "Solo si el aviso dice que el archivo no se descarga habitualmente y OficinaOS-Setup.exe viene de oficinaos.app o de las releases oficiales en GitHub, con el SHA-256 comprobado: panel de descargas → «…» → «Conservar» → «Mostrar más» → «Conservar de todos modos». Si Edge dice que el archivo es peligroso, bórralo."],
+            ["Chrome o Edge avisan al descargar", "Solo si el aviso dice que el archivo no se descarga habitualmente y OficinaOS-Setup.exe viene de oficinaos.app o de las releases oficiales en GitHub, con el SHA-256 comprobado. Chrome: Ctrl+J → opción para conservar el archivo. Edge: panel de descargas → «…» → «Conservar» → «Mostrar más» → «Conservar de todos modos». Si el navegador dice que el archivo es peligroso, bórralo."],
             ["SmartScreen avisa al instalar", "«Más información» → «Ejecutar de todas formas» — es un archivo nuevo sin reputación, no un virus"],
             ["¿Falló una actualización?", `Si OficinaOS dejó de abrir tras actualizar a una versión entre la v1.0.23 y la v1.0.27, instala la versión más reciente (v${FIXED_INSTALLER_VERSION} o posterior): el instalador repara los permisos y los datos quedan intactos`],
             ["«Virtualization support not detected»", "El instalador ofrece las dos opciones: activar en BIOS o usar el modo portátil"],
@@ -2092,8 +2092,8 @@ export const t: Copy = {
     stepsTitle: "Después de descargar",
     steps: [
       {
-        title: "Si Edge avisa de que el archivo no se descarga habitualmente",
-        text: "En el panel de descargas, pasa el ratón sobre el archivo y haz clic en los tres puntos «…» → «Conservar». En la ventana que se abre, haz clic en «Mostrar más» y después en «Conservar de todos modos». El aviso aparece porque es un programa nuevo, todavía sin firma digital, y Windows aún no lo conoce. Hazlo solo con el archivo descargado de esta página y comprueba el SHA-256 más abajo antes de abrirlo; si Edge dice que el archivo es peligroso, no lo conserves.",
+        title: "Si el navegador avisa de que el archivo no se descarga habitualmente",
+        text: "En Chrome, abre las descargas (Ctrl+J) y, en OficinaOS-Setup.exe, elige la opción para conservar el archivo (el nombre del botón cambia según la versión de Chrome). En Edge, pasa el ratón sobre el archivo en el panel de descargas, haz clic en los tres puntos «…» → «Conservar» y, en la ventana, en «Mostrar más» → «Conservar de todos modos». El aviso aparece porque es un programa nuevo, todavía sin firma digital. Hazlo solo con el archivo descargado de esta página y comprueba el SHA-256 más abajo antes de abrirlo; si el navegador dice que el archivo es peligroso, no lo conserves.",
       },
       {
         title: "Abre OficinaOS-Setup.exe",
