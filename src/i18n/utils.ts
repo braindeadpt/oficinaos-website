@@ -33,6 +33,8 @@ export function currentPagePath(pathname: string, locale: Locale): string {
 export const REPO_URL = "https://github.com/braindeadpt/OficinaOS";
 export const INSTALL_URL = `${REPO_URL}/blob/main/INSTALL.md`;
 export const RELEASES_URL = `${REPO_URL}/releases`;
+/** Primeira versão do instalador que repara sozinho a base de dados deixada ilegível pelas v1.0.23–v1.0.27. */
+export const FIXED_INSTALLER_VERSION = "1.0.29";
 export const SETUP_EXE_URL = `${REPO_URL}/releases/latest/download/OficinaOS-Setup.exe`;
 export const PORTABLE_ZIP_URL = `${REPO_URL}/releases/latest/download/oficinaos-portable.zip`;
 export const PORTABLE_DOCS_URL = `${REPO_URL}/blob/main/scripts/portable/README.md`;

@@ -4,6 +4,7 @@ import {
   DIAG_ZIP_URL,
   DOCS_MOBILE_URL,
   DOCS_REMOTE_URL,
+  FIXED_INSTALLER_VERSION,
   INSTALL_URL,
   PORTABLE_DOCS_URL,
   PORTABLE_ZIP_URL,
@@ -463,7 +464,9 @@ export const t = {
       {
         heading: "Instalação — OficinaOS-Setup.exe (uma vez, ~10 minutos)",
         paragraphs: [
-          "Descarregue o OficinaOS-Setup.exe na página de releases e faça duplo clique. Se o Windows Defender SmartScreen avisar: «Mais informações» → «Executar mesmo assim».",
+          "Descarregue o OficinaOS-Setup.exe na página de releases.",
+          "Se o navegador avisar, ainda a descarregar, que o ficheiro «não é transferido com frequência»: no Chrome, abra as transferências (Ctrl+J) e escolha a opção para manter o ficheiro (o nome do botão muda com a versão do Chrome); no Edge, passe o rato sobre o ficheiro no painel de transferências, clique nos três pontos «…» → «Manter» e, na janela, em «Mostrar mais» → «Manter mesmo assim». É um programa novo, ainda sem assinatura digital, por isso o Windows ainda não o conhece. Faça isto só com o ficheiro descarregado de oficinaos.app ou das releases oficiais no GitHub e, antes de o abrir, confirme o SHA-256. Se o navegador disser que o ficheiro é perigoso, não o mantenha.",
+          "Depois, faça duplo clique no ficheiro. Se o Windows Defender SmartScreen avisar: «Mais informações» → «Executar mesmo assim».",
           "Pede administrador uma só vez (serviços, firewall e a tarefa de backup) e faz tudo sozinho. No fim o browser abre em http://localhost:4000. No primeiro acesso a app mostra o ecrã de configuração inicial — crias o utilizador administrador e a palavra-passe.",
           "Fica um ícone na bandeja junto ao relógio: abrir a app, ver o estado, parar/arrancar, fazer backup. Noutros aparelhos da loja: http://oficinaos.local:4000 — ou o QR code na página Ajuda.",
           "Em Linux ou macOS não há instalador — usa-se o Docker manualmente:",
@@ -788,7 +791,9 @@ export const t = {
         table: {
           head: ["Sintoma", "O que fazer"],
           rows: [
+            ["Chrome ou Edge avisam ao descarregar", "Só se o aviso for «não é transferido com frequência» e o OficinaOS-Setup.exe vier de oficinaos.app ou das releases oficiais no GitHub, com o SHA-256 confirmado. Chrome: Ctrl+J → opção para manter o ficheiro. Edge: painel de transferências → «…» → «Manter» → «Mostrar mais» → «Manter mesmo assim». Se o navegador disser que o ficheiro é perigoso, apague-o."],
             ["SmartScreen avisa ao instalar", "«Mais informações» → «Executar mesmo assim» — é um ficheiro novo sem reputação, não um vírus"],
+            ["A atualização falhou?", `Se o OficinaOS deixou de abrir depois de atualizar para uma versão entre a v1.0.23 e a v1.0.27, instale a versão mais recente (v${FIXED_INSTALLER_VERSION} ou posterior): o instalador repara as permissões e os dados ficam intactos`],
             ["«Virtualization support not detected»", "O instalador oferece as duas opções: ativar na BIOS ou usar o modo portátil"],
             ["O Windows pede para reiniciar durante a instalação", "Reiniciar e correr INSTALAR.bat outra vez — é normal na instalação do Docker"],
             ["Firewall do Windows pergunta", "Escolher «Permitir» em rede privada"],
@@ -2107,12 +2112,16 @@ export const t = {
     winButton: "Descarregar",
     winReq: "Windows 10/11 de 64 bits · pede administrador uma vez",
     checksumTitle: "Confirmar o ficheiro (SHA-256)",
-    checksumText: "Depois de descarregar, compare o resultado deste comando no PowerShell com o valor abaixo. Se for igual, o ficheiro é exatamente o publicado no GitHub.",
+    checksumText: "Depois de descarregar, abra o PowerShell, escreva este comando seguido de um espaço, arraste para a janela o ficheiro que vai abrir (o caminho e o nome entram sozinhos) e carregue em Enter. Compare o resultado com o valor abaixo: se for igual, o ficheiro é exatamente o publicado no GitHub.",
     checksumMissing: "Não foi possível ler o checksum desta versão durante a publicação do site. Os ficheiros .sha256 estão junto de cada versão no GitHub.",
     copy: "Copiar",
     copied: "Copiado",
     stepsTitle: "Depois de descarregar",
     steps: [
+      {
+        title: "Se o navegador avisar que o ficheiro não é transferido com frequência",
+        text: "No Chrome, abra as transferências (Ctrl+J) e, no OficinaOS-Setup.exe, escolha a opção para manter o ficheiro (o nome do botão muda com a versão do Chrome). No Edge, passe o rato sobre o ficheiro no painel de transferências, clique nos três pontos «…» → «Manter» e, na janela, em «Mostrar mais» → «Manter mesmo assim». O aviso aparece porque é um programa novo, ainda sem assinatura digital. Faça isto só com o ficheiro descarregado desta página e confirme o SHA-256 em baixo antes de o abrir; se o navegador disser que o ficheiro é perigoso, não o mantenha.",
+      },
       {
         title: "Abra o OficinaOS-Setup.exe",
         text: "Está na pasta Transferências. Faça duplo clique.",
