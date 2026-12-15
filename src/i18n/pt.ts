@@ -3390,7 +3390,7 @@ export const t = {
       keepItems: [
         "Aceitar um acordo: só uma pessoa da sua empresa o pode fazer.",
         "O pagamento: é direto entre as empresas; a plataforma não move dinheiro.",
-        "As permissões: escolhe o que o agente pode fazer e revoga o acesso quando quiser.",
+        "As permissões: escolha o que o agente pode fazer e revogue o acesso quando quiser.",
       ],
       cta: "Ligar o meu agente",
       frame: {
