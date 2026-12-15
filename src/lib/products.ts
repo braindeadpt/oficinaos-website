@@ -10,6 +10,8 @@ export const TRADE_URL = "https://trade.oficinaos.app/";
 export const TRADE_APPLY_URL = `${TRADE_URL}admissao`;
 export const TRADE_MARKET_URL = `${TRADE_URL}mercado`;
 export const TRADE_SIGNIN_URL = `${TRADE_URL}entrar`;
+/** Liga o agente de IA (MCP): com sessão vai para as apps da conta, sem sessão para a entrada. */
+export const TRADE_MCP_URL = `${TRADE_URL}mcp`;
 
 /** Destino de cada produto. Diag e Pro têm página própria desde a fase 3 e o Trade desde a
  *  fase 4 (a documentação do Diag continua em /docs/diag/; a app do Trade é TRADE_URL).
