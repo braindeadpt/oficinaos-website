@@ -49,6 +49,7 @@
   "en-software-pago-vs-oficinaos-96972ebdbc.jpg": null,
   "en-software-reparacao-telemoveis-92ff64920d.jpg": null,
   "en-terms-16444f5084.jpg": null,
+  "en-trade-390949d413.jpg": null,
   "en-trade-cd0dfb3002.jpg": null,
   "en-updates-901d1183ae.jpg": null,
   "engineering-956862d4cc.jpg": null,
@@ -84,6 +85,7 @@
   "es-software-reparacao-telemoveis-2758dcb653.jpg": null,
   "es-terms-ea103b771a.jpg": null,
   "es-trade-18277bd6fe.jpg": null,
+  "es-trade-7715ccec66.jpg": null,
   "es-updates-e7d7dc118d.jpg": null,
   "home-5ec677cf91.jpg": null,
   "orcamentos-aprovados-online-84e0c32a4c.jpg": null,
@@ -98,6 +100,7 @@
   "software-reparacao-telemoveis-2f350619a4.jpg": null,
   "terms-7cecfe5801.jpg": null,
   "trade-a1657dbdf3.jpg": null,
+  "trade-b0e9235132.jpg": null,
   "updates-df65cd1f66.jpg": null
  },
  "alternativas-software-oficina": {
@@ -341,9 +344,9 @@
   "title": "Terms and conditions"
  },
  "en-trade": {
-  "file": "en-trade-390949d413.jpg",
-  "hash": "390949d413",
-  "title": "Parts and devices, from pro to pro."
+  "file": "en-trade-058c139213.jpg",
+  "hash": "058c139213",
+  "title": "The B2B exchange for parts and devices. Your AI agent negotiates too."
  },
  "en-updates": {
   "file": "en-updates-14fb33600d.jpg",
@@ -506,9 +509,9 @@
   "title": "Términos y condiciones"
  },
  "es-trade": {
-  "file": "es-trade-7715ccec66.jpg",
-  "hash": "7715ccec66",
-  "title": "Piezas y equipos, de profesional a profesional."
+  "file": "es-trade-12d5d3bcb7.jpg",
+  "hash": "12d5d3bcb7",
+  "title": "La bolsa B2B de piezas y equipos. Su agente de IA también negocia."
  },
  "es-updates": {
   "file": "es-updates-6d1ea8da5f.jpg",
@@ -571,9 +574,9 @@
   "title": "Termos e condições"
  },
  "trade": {
-  "file": "trade-b0e9235132.jpg",
-  "hash": "b0e9235132",
-  "title": "Peças e equipamentos, de profissional para profissional."
+  "file": "trade-b501df0341.jpg",
+  "hash": "b501df0341",
+  "title": "A bolsa B2B de peças e equipamentos. O seu agente de IA também negoceia."
  },
  "updates": {
   "file": "updates-04e1c7f0fc.jpg",

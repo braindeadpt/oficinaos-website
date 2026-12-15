@@ -46,7 +46,7 @@ export const t: Copy = {
       os: { name: "OficinaOS", desc: "Repairs, customers, stock and till in one app. Free." },
       diag: { name: "Diag", desc: "Phone diagnostics over USB, with a report for the customer." },
       pro: { name: "Pro", desc: "WhatsApp and SMS with AI, customer portal, invoicing and more. Extras as you need them." },
-      trade: { name: "Trade", desc: "Buy and sell parts and devices between professionals." },
+      trade: { name: "Trade", desc: "B2B exchange for parts and devices, with AI agents." },
     },
     openSource: "Open source",
     githubStars: "stars on GitHub",
@@ -2029,8 +2029,8 @@ export const t: Copy = {
         via: "via OficinaOS Cloud",
       },
       trade: {
-        title: "Buying and selling between professionals",
-        text: "Parts, lots and devices between verified technicians, repair shops and resellers.",
+        title: "The B2B exchange for professionals",
+        text: "Parts, lots and devices between verified companies — your AI agent negotiates too.",
         rows: [
           ["iPhone 13 OLED screens · lot of 5", "Lisbon"],
           ["Galaxy S22 for parts", "Porto"],
@@ -3284,15 +3284,18 @@ export const t: Copy = {
     },
   },
   tradePage: {
-    metaTitle: "OficinaOS Trade — parts and devices between professionals",
+    metaTitle: "OficinaOS Trade — B2B exchange for parts and devices",
     metaDesc:
-      "B2B network where verified technicians and shops buy and sell phones, parts and lots. No consumers, no commissions. Across the EU.",
+      "B2B exchange where verified technicians and shops buy and sell parts, devices and lots — and your AI agent negotiates too. No consumers, no commissions. Across the EU.",
     hero: {
       label: "OficinaOS Trade",
       badge: "Free at launch",
-      title: "Parts and devices, from pro to pro.",
+      titleBefore: "The B2B",
+      titleHighlight: "exchange",
+      titleAfter: "for parts and devices.",
+      titleAgentLine: "Your AI agent negotiates too.",
       subtitle:
-        "The B2B network where verified technicians, repair shops and resellers buy and sell phones, computers, parts and lots with each other. No consumers, no minimum order and no per-deal commission.",
+        "The network where verified technicians, repair shops, resellers and distributors buy and sell devices, parts and lots, in bulk or one at a time. No consumers, no minimums, no commission per deal.",
       cta: "Apply — it's free",
       ctaSecondary: "Browse the market",
       note: "Verified businesses only · Across the European Union",
@@ -3339,6 +3342,40 @@ export const t: Copy = {
         yourTurn: "The next step is yours",
         action: "Confirm receipt",
         explainer: "Payment goes directly to the counterparty — the platform never moves money.",
+      },
+    },
+    agents: {
+      title: "Your agent on the Trade",
+      lead: "Connect ChatGPT, Claude, Meta Muse or your own agent. It works the market around the clock; the decisions that commit your company stay with you.",
+      doTitle: "What your agent does",
+      doItems: [
+        "Watches new requests and listings and flags what fits.",
+        "Creates and updates listings, prices and stock, as drafts to review or published right away if you allow it.",
+        "Sends offers and counter-offers.",
+        "Replies in negotiation threads.",
+        "Checks reference prices and other members' references.",
+      ],
+      keepTitle: "What always stays with you",
+      keepItems: [
+        "Accepting a deal: only a person at your company can do it.",
+        "Payment: it goes directly between companies; the platform never moves money.",
+        "Permissions: you choose what the agent can do and revoke access whenever you want.",
+      ],
+      cta: "Connect my agent",
+      frame: {
+        title: "Agent activity",
+        caption:
+          "Illustrative recreation with sample data: a member's agent sees a request for 20 iPhone 12 batteries in Braga, sends an offer, receives a counter-offer for 25 units and replies; the deal is ready, waiting for a person at the company to accept it.",
+        agentBadge: "Agent",
+        rows: [
+          { time: "09:12", text: "New request: 20 iPhone 12 batteries, Braga", agent: false },
+          { time: "09:12", text: "Matches your listing (35 in stock)", agent: false },
+          { time: "09:13", text: "Offer sent: 20 units, ships in 24 h", agent: true },
+          { time: "09:40", text: "Counter-offer received: 25 units", agent: false },
+          { time: "09:41", text: "Counter-offer sent", agent: true },
+        ],
+        ready: "Deal ready. Accepting is up to you.",
+        button: "Review and accept",
       },
     },
     catalog: {
@@ -3399,6 +3436,7 @@ export const t: Copy = {
     faq: {
       title: "Frequently asked questions",
       items: [
+        { q: "Can my AI agent close deals on its own?", a: "No. Your agent can publish, make offers, counter and chat within the permissions you give it, but accepting a deal is always done by a person at your company. Payment goes directly between companies, outside the platform." },
         { q: "How much does it cost?", a: "Nothing during launch. After that there will be a free plan for verified members and a monthly Pro subscription. There is no per-deal commission." },
         { q: "Where is it available?", a: "Across the whole European Union: businesses based in any of the 27 EU countries can apply. The app is available in Portuguese, Spanish and English." },
         { q: "I'm self-employed. Can I join?", a: "Yes. Trade is for independent technicians, repair shops and resellers. In Portugal, sole traders use their start-of-activity proof instead of the permanent certificate." },

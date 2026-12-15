@@ -1,12 +1,13 @@
 ---
 // /trade (fase 4): hero (pesquisa em linguagem natural → filtros → anúncios) → como funciona (com
-// um acordo real recriado) → o que se negoceia (taxonomia v2 do Trade) → confiança (só o que
+// um acordo real recriado) → o seu agente no Trade (o agente negoceia; aceitar e pagar ficam com a
+// pessoa) → o que se negoceia (taxonomia v2 do Trade) → confiança (só o que
 // existe no oficinaos-market e é visível ao membro) → ferramentas para volume (com o formulário
 // rápido + IA) → FAQ → entrar na rede. A app vive em trade.oficinaos.app; aqui só se apresenta.
 // Sem secção «ligação à OficinaOS»: o lado OficinaOS da integração ainda não existe na app.
 import type { Copy } from "../../i18n/pt";
 import type { Locale } from "../../i18n/utils";
-import { TRADE_APPLY_URL, TRADE_MARKET_URL, TRADE_SIGNIN_URL } from "../../lib/products";
+import { TRADE_APPLY_URL, TRADE_MARKET_URL, TRADE_MCP_URL, TRADE_SIGNIN_URL } from "../../lib/products";
 import Footer from "../Footer.astro";
 import Icon from "../Icon.astro";
 import Nav from "../Nav.astro";
@@ -24,6 +25,8 @@ const { t, locale } = Astro.props;
 const d = t.tradePage;
 const ag = d.how.frame;
 const as = d.tools.frame;
+const ab = d.agents;
+const af = ab.frame;
 // Acordo de exemplo: aceite, pago e enviado já feitos; a seguir, «Recebido».
 const DONE = 3;
 const check = '<path d="m5 13 4 4L19 7"/>';
@@ -87,6 +90,74 @@ const check = '<path d="m5 13 4 4L19 7"/>';
               <span class="mt-2 inline-flex h-8 items-center rounded-md bg-product px-3 text-xs font-semibold text-on-product">{ag.action}</span>
             </div>
             <p class="mt-3 text-xs text-text-muted">{ag.explainer}</p>
+          </div>
+        </UiFrame>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="agentes" product="trade" labelledby="agentes-title" class="scroll-mt-16 border-t border-border">
+    <div class="grid gap-12 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:items-start">
+      <div class="min-w-0">
+        <Heading id="agentes-title">
+          {ab.title}
+          <Fragment slot="lead">{ab.lead}</Fragment>
+        </Heading>
+        <h3 class="mt-8 font-display text-lg font-bold text-text">{ab.doTitle}</h3>
+        <ul role="list" class="mt-3 space-y-2.5">
+          {
+            ab.doItems.map((it) => (
+              <li class="flex items-start gap-3 text-base text-text-muted">
+                <svg class="mt-1 h-4 w-4 shrink-0 text-product" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={check} />
+                <span>{it}</span>
+              </li>
+            ))
+          }
+        </ul>
+        <div class="mt-8 rounded-xl border-2 border-product bg-product-soft p-4 text-on-product-soft sm:p-5">
+          <h3 class="flex items-center gap-2 font-display text-lg font-bold">
+            <Icon name="shield" class="h-5 w-5 shrink-0" />
+            {ab.keepTitle}
+          </h3>
+          <ul role="list" class="mt-3 space-y-2.5">
+            {
+              ab.keepItems.map((it) => (
+                <li class="flex items-start gap-3 text-base font-medium">
+                  <svg class="mt-1 h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={check} />
+                  <span>{it}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <a
+          href={TRADE_MCP_URL}
+          class="mt-8 inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-md bg-product px-5 text-md font-semibold text-on-product shadow-sm transition-colors hover:bg-product-hover"
+        >
+          {ab.cta}
+          <Icon name="arrow" class="h-4 w-4" />
+        </a>
+      </div>
+      <div class="reveal min-w-0">
+        <UiFrame appName="OficinaOS Trade" title={af.title} product="trade" caption={af.caption} class="mx-auto max-w-lg">
+          <div class="p-4 text-sm sm:p-5" aria-hidden="true">
+            <ol role="list" class="divide-y divide-border rounded-lg border border-border">
+              {
+                af.rows.map((r) => (
+                  <li class="grid grid-cols-[3rem_minmax(0,1fr)] items-start gap-x-3 px-3 py-2.5">
+                    <span class="num text-xs text-text-muted">{r.time}</span>
+                    <span class="min-w-0 text-text">
+                      {r.text}
+                      {r.agent && <span class="ml-2 inline-block rounded-full bg-product-soft px-2 py-0.5 align-middle text-[0.6875rem] font-semibold text-on-product-soft">{af.agentBadge}</span>}
+                    </span>
+                  </li>
+                ))
+              }
+            </ol>
+            <div class="mt-4 rounded-lg border border-product bg-product-soft p-3.5 text-on-product-soft">
+              <p class="text-xs font-semibold">{af.ready}</p>
+              <span class="mt-2 inline-flex h-8 items-center rounded-md bg-product px-3 text-xs font-semibold text-on-product">{af.button}</span>
+            </div>
           </div>
         </UiFrame>
       </div>

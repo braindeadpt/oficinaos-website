@@ -46,7 +46,7 @@ export const t: Copy = {
       os: { name: "OficinaOS", desc: "Reparaciones, clientes, stock y caja en un solo programa. Gratis." },
       diag: { name: "Diag", desc: "Diagnóstico de móviles por cable, con informe para el cliente." },
       pro: { name: "Pro", desc: "WhatsApp y SMS con IA, portal del cliente, facturación y más. Extras a tu medida." },
-      trade: { name: "Trade", desc: "Compraventa de piezas y equipos entre profesionales." },
+      trade: { name: "Trade", desc: "Bolsa B2B de piezas y equipos, con agentes de IA." },
     },
     openSource: "Código abierto",
     githubStars: "estrellas en GitHub",
@@ -2034,8 +2034,8 @@ export const t: Copy = {
         via: "vía OficinaOS Cloud",
       },
       trade: {
-        title: "Compraventa entre profesionales",
-        text: "Piezas, lotes y equipos entre técnicos, talleres y revendedores verificados.",
+        title: "La bolsa B2B de los profesionales",
+        text: "Piezas, lotes y equipos entre empresas verificadas — su agente de IA también negocia.",
         rows: [
           ["Pantallas OLED iPhone 13 · lote de 5", "Madrid"],
           ["Galaxy S22 para piezas", "Oporto"],
@@ -3289,15 +3289,18 @@ export const t: Copy = {
     },
   },
   tradePage: {
-    metaTitle: "OficinaOS Trade — piezas y equipos entre profesionales",
+    metaTitle: "OficinaOS Trade — bolsa B2B de piezas y equipos",
     metaDesc:
-      "Red B2B donde técnicos y talleres verificados compran y venden móviles, piezas y lotes. Sin particulares ni comisiones. En toda la UE.",
+      "Bolsa B2B donde técnicos y talleres verificados compran y venden piezas, equipos y lotes — y su agente de IA también negocia. Sin particulares ni comisiones. En toda la UE.",
     hero: {
       label: "OficinaOS Trade",
       badge: "Gratis en el lanzamiento",
-      title: "Piezas y equipos, de profesional a profesional.",
+      titleBefore: "La",
+      titleHighlight: "bolsa",
+      titleAfter: "B2B de piezas y equipos.",
+      titleAgentLine: "Su agente de IA también negocia.",
       subtitle:
-        "La red B2B donde técnicos, talleres y revendedores verificados compran y venden móviles, ordenadores, piezas y lotes entre sí. Sin particulares, sin mínimo de compra y sin comisión por operación.",
+        "La red donde técnicos, talleres, revendedores y distribuidores verificados compran y venden equipos, piezas y lotes, por volumen o por unidad. Sin particulares, sin mínimos, sin comisión por operación.",
       cta: "Solicitar acceso — es gratis",
       ctaSecondary: "Ver el mercado",
       note: "Solo empresas verificadas · Toda la Unión Europea",
@@ -3344,6 +3347,40 @@ export const t: Copy = {
         yourTurn: "El siguiente paso es suyo",
         action: "Confirmar recepción",
         explainer: "El pago va directo a la contraparte — la plataforma no mueve dinero.",
+      },
+    },
+    agents: {
+      title: "Su agente en el Trade",
+      lead: "Conecte ChatGPT, Claude, Meta Muse o su propio agente. Trabaja en el mercado a todas horas; las decisiones que comprometen a su empresa siguen siendo suyas.",
+      doTitle: "Lo que hace su agente",
+      doItems: [
+        "Vigila búsquedas y anuncios nuevos y avisa cuando algo encaja.",
+        "Crea y actualiza anuncios, precios y stock, como borradores para revisar o publicados al momento, si usted lo permite.",
+        "Envía propuestas y contrapropuestas.",
+        "Responde en las conversaciones de negociación.",
+        "Consulta precios de referencia y las referencias de otros miembros.",
+      ],
+      keepTitle: "Lo que siempre queda en sus manos",
+      keepItems: [
+        "Aceptar un acuerdo: solo una persona de su empresa puede hacerlo.",
+        "El pago: es directo entre las empresas; la plataforma no mueve dinero.",
+        "Los permisos: usted elige lo que puede hacer el agente y revoca el acceso cuando quiera.",
+      ],
+      cta: "Conectar mi agente",
+      frame: {
+        title: "Actividad del agente",
+        caption:
+          "Recreación ilustrativa con datos de ejemplo: el agente de un miembro ve una búsqueda de 20 baterías iPhone 12 en Braga, envía una propuesta, recibe una contrapropuesta de 25 unidades y responde; el acuerdo queda listo a la espera de que una persona de la empresa lo acepte.",
+        agentBadge: "Agente",
+        rows: [
+          { time: "09:12", text: "Búsqueda nueva: 20 baterías iPhone 12, Braga", agent: false },
+          { time: "09:12", text: "Encaja con su anuncio (stock 35)", agent: false },
+          { time: "09:13", text: "Propuesta enviada: 20 unidades, envío en 24 h", agent: true },
+          { time: "09:40", text: "Contrapropuesta recibida: 25 unidades", agent: false },
+          { time: "09:41", text: "Contrapropuesta enviada", agent: true },
+        ],
+        ready: "Acuerdo listo. Aceptarlo le corresponde a usted.",
+        button: "Revisar y aceptar",
       },
     },
     catalog: {
@@ -3404,6 +3441,7 @@ export const t: Copy = {
     faq: {
       title: "Preguntas frecuentes",
       items: [
+        { q: "¿Puede mi agente de IA cerrar operaciones por su cuenta?", a: "No. Su agente puede publicar, proponer, contraproponer y conversar dentro de los permisos que usted le dé, pero aceptar un acuerdo siempre lo hace una persona de su empresa. El pago es directo entre las empresas, fuera de la plataforma." },
         { q: "¿Cuánto cuesta?", a: "Nada durante el lanzamiento. Después habrá un plan gratis para miembros verificados y un Pro por suscripción mensual. No hay comisión por operación." },
         { q: "¿Dónde está disponible?", a: "En toda la Unión Europea: pueden solicitarlo empresas de cualquiera de los 27 países de la UE. La app está en portugués, español e inglés." },
         { q: "Trabajo por cuenta propia. ¿Puedo entrar?", a: "Sí. Trade es para técnicos independientes, talleres y revendedores. En Portugal, quien trabaja como empresario individual usa el alta de actividad en lugar de la certidão permanente." },
