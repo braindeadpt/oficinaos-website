@@ -1,0 +1,56 @@
+name: Impeccable (design)
+
+# Detetor determinístico de padrões de «interface feita por IA» e de qualidade
+# (contraste, texto pequeno, margens apertadas…). Ver verificacao-web-obrigatoria.md.
+# Num PR verifica só os ficheiros de interface alterados e falha se houver achados:
+# corrige-se, ou justifica-se no próprio ficheiro com
+#   <!-- impeccable-disable <regra>: motivo -->   (ou /* impeccable-disable … */)
+# Manual (workflow_dispatch) analisa tudo e só informa.
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: impeccable-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  IMPECCABLE_VERSION: "4.13.16"   # versão fixa: atualizar de propósito, nunca «latest»
+  UI_PATHS: "src"
+
+jobs:
+  detect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Escolher ficheiros
+        env:
+          BASE_REF: ${{ github.base_ref }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT" = "pull_request" ]; then
+            git diff --name-only --diff-filter=ACMR "origin/$BASE_REF...HEAD" -- $UI_PATHS \
+              | grep -E '\.(html|css|astro|tsx|jsx|vue|svelte)$' > files.txt || true
+          else
+            printf '%s\n' $UI_PATHS > files.txt
+          fi
+          echo "Ficheiros a analisar:"; cat files.txt
+      - name: Detetar
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          if [ ! -s files.txt ]; then echo "Sem ficheiros de interface alterados."; exit 0; fi
+          set +e
+          xargs -d '\n' npx --yes "impeccable@$IMPECCABLE_VERSION" detect --github < files.txt
+          code=$?
+          set -e
+          if [ $code -eq 2 ] && [ "$EVENT" != "pull_request" ]; then echo "Achados (só informativo)."; exit 0; fi
+          if [ $code -eq 2 ]; then echo "::error::Achados do Impeccable nos ficheiros alterados: corrige ou justifica com impeccable-disable."; fi
+          exit $code
