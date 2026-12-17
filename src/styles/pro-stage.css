@@ -78,7 +78,7 @@
 }
 
 .hh-pro .st-ios-notice {
-  animation: hh-rise 0.7s var(--ease-spring) 3.1s both;
+  animation: hh-rise 0.7s var(--ease-decelerate) 3.1s both;
 }
 
 @media (prefers-reduced-motion: reduce) {

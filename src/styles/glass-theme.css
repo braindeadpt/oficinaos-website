@@ -137,7 +137,7 @@
   transition:
     color var(--dur-1) var(--ease-fluid),
     background-color var(--dur-1) var(--ease-fluid),
-    transform var(--dur-1) var(--ease-spring);
+    transform var(--dur-1) var(--ease-decelerate);
 }
 
 .site-header .nav-link:hover {
@@ -157,7 +157,7 @@
   transition:
     color var(--dur-1) var(--ease-fluid),
     background-color var(--dur-1) var(--ease-fluid),
-    transform var(--dur-1) var(--ease-spring);
+    transform var(--dur-1) var(--ease-decelerate);
 }
 
 .site-header .nav-icon-btn:hover {
@@ -177,7 +177,7 @@
     0 6px 18px -5px rgb(37 99 235 / 0.55);
   transition:
     background-color var(--dur-1) var(--ease-fluid),
-    transform var(--dur-2) var(--ease-spring),
+    transform var(--dur-2) var(--ease-decelerate),
     box-shadow var(--dur-2) var(--ease-fluid);
 }
 
@@ -228,7 +228,7 @@
 .oos-popover {
   transition:
     opacity var(--dur-2) var(--ease-fluid),
-    transform var(--dur-2) var(--ease-spring),
+    transform var(--dur-2) var(--ease-decelerate),
     overlay var(--dur-2) allow-discrete,
     display var(--dur-2) allow-discrete;
 }
@@ -249,7 +249,7 @@
   border-radius: 0.875rem;
   transition:
     background-color var(--dur-1) var(--ease-fluid),
-    transform var(--dur-1) var(--ease-spring);
+    transform var(--dur-1) var(--ease-decelerate);
 }
 
 .nav-product:hover {
@@ -337,7 +337,7 @@
     inset 0 1px 0 rgb(255 255 255 / 0.28),
     0 10px 26px -8px rgb(37 99 235 / 0.55);
   transition:
-    transform var(--dur-2) var(--ease-spring),
+    transform var(--dur-2) var(--ease-decelerate),
     box-shadow var(--dur-2) var(--ease-fluid),
     background-color var(--dur-1) var(--ease-fluid);
 }
@@ -371,7 +371,7 @@
   -webkit-backdrop-filter: var(--glass-blur-sm);
   box-shadow: var(--glass-specular), 0 2px 8px -2px rgb(15 23 42 / 0.06);
   transition:
-    transform var(--dur-2) var(--ease-spring),
+    transform var(--dur-2) var(--ease-decelerate),
     border-color var(--dur-1) var(--ease-fluid),
     background-color var(--dur-1) var(--ease-fluid);
 }
@@ -401,7 +401,7 @@
   border-radius: 1.375rem;
   box-shadow: var(--glass-specular), var(--glass-shadow), 0 0 0 1px var(--glass-rim);
   transition:
-    transform var(--dur-2) var(--ease-spring),
+    transform var(--dur-2) var(--ease-decelerate),
     box-shadow var(--dur-2) var(--ease-fluid),
     border-color var(--dur-1) var(--ease-fluid);
 }
