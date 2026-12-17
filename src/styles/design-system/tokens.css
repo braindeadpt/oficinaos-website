@@ -175,10 +175,6 @@
   --oos-product-trade-soft: #e8f5d0;
   --oos-product-trade-on-soft: #365314;
 
-  /* Grelha técnica (legado — o utilitário bg-tech-grid é hoje a matriz de micro-pontos) */
-  --oos-grid-minor: rgb(20 23 26 / 0.035);
-  --oos-grid-major: rgb(20 23 26 / 0.055);
-
   /* Liquid Glass — claro */
   --glass-bg: rgb(255 255 255 / 0.74);
   --glass-bg-strong: rgb(255 255 255 / 0.88);
@@ -312,9 +308,6 @@
     --oos-product-trade-soft: #1f2d0c;
     --oos-product-trade-on-soft: #d4f7a0;
 
-    --oos-grid-minor: rgb(255 255 255 / 0.03);
-    --oos-grid-major: rgb(255 255 255 / 0.05);
-
     --glass-bg: rgb(17 24 39 / 0.74);
     --glass-bg-strong: rgb(17 24 39 / 0.88);
     --glass-bg-subtle: rgb(17 24 39 / 0.56);
@@ -433,9 +426,6 @@
   --oos-product-trade-on: #0b1120;
   --oos-product-trade-soft: #1f2d0c;
   --oos-product-trade-on-soft: #d4f7a0;
-
-  --oos-grid-minor: rgb(255 255 255 / 0.03);
-  --oos-grid-major: rgb(255 255 255 / 0.05);
 
   --glass-bg: rgb(17 24 39 / 0.74);
   --glass-bg-strong: rgb(17 24 39 / 0.88);
