@@ -101,34 +101,7 @@
 }
 
 .eng-title-b {
-  color: var(--oos-color-text-muted);
-}
-
-@supports (background-clip: text) or (-webkit-background-clip: text) {
-  .eng-title-b {
-    padding-top: 0.04em;
-    margin-top: -0.04em;
-    padding-bottom: 0.16em;
-    margin-bottom: -0.16em;
-    background: linear-gradient(110deg, #475569 0%, #334155 45%, #1d4ed8 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-  :root[data-theme="dark"] .eng-title-b {
-    background: linear-gradient(110deg, #cbd5e1 0%, #94a3b8 50%, #60a5fa 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) .eng-title-b {
-      background: linear-gradient(110deg, #cbd5e1 0%, #94a3b8 50%, #60a5fa 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-  }
+  color: var(--oos-color-primary);
 }
 
 .eng-lead {
@@ -239,7 +212,7 @@
   -webkit-backdrop-filter: var(--glass-blur-sm);
   box-shadow: var(--glass-specular), var(--glass-shadow), 0 0 0 1px var(--glass-rim);
   transition:
-    transform var(--dur-2) var(--ease-spring),
+    transform var(--dur-2) var(--ease-decelerate),
     box-shadow var(--dur-2) var(--ease-fluid);
 }
 
@@ -421,7 +394,7 @@
   backdrop-filter: var(--glass-blur-sm);
   -webkit-backdrop-filter: var(--glass-blur-sm);
   box-shadow: var(--glass-specular), var(--glass-shadow), 0 0 0 1px var(--glass-rim);
-  transition: transform var(--dur-2) var(--ease-spring), box-shadow var(--dur-2) var(--ease-fluid);
+  transition: transform var(--dur-2) var(--ease-decelerate), box-shadow var(--dur-2) var(--ease-fluid);
 }
 
 .eng-dec:hover {
@@ -586,7 +559,7 @@
   font-weight: 650;
   text-decoration: none;
   transition:
-    transform var(--dur-2) var(--ease-spring),
+    transform var(--dur-2) var(--ease-decelerate),
     background-color var(--dur-1) var(--ease-fluid),
     box-shadow var(--dur-2) var(--ease-fluid);
 }

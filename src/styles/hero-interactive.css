@@ -59,35 +59,7 @@
 
 /* Subtítulo da segunda linha do H1 com nuance subtil azulada (Mercury/Linear). */
 .hh-home .hh-title-b {
-  color: var(--oos-color-text-muted);
-}
-
-@supports (background-clip: text) or (-webkit-background-clip: text) {
-  .hh-home .hh-title-b {
-    /* Margem negativa + padding expande a caixa pintada do gradient para não cortar descendentes (g, p, q, y) nem acentos. */
-    padding-top: 0.04em;
-    margin-top: -0.04em;
-    padding-bottom: 0.16em;
-    margin-bottom: -0.16em;
-    background: linear-gradient(110deg, #475569 0%, #334155 48%, #1d4ed8 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-  :root[data-theme="dark"] .hh-home .hh-title-b {
-    background: linear-gradient(110deg, #cbd5e1 0%, #94a3b8 50%, #60a5fa 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) .hh-home .hh-title-b {
-      background: linear-gradient(110deg, #cbd5e1 0%, #94a3b8 50%, #60a5fa 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-  }
+  color: var(--oos-color-primary);
 }
 
 /* ─────────────── 2 · Dock interativo Liquid Glass ─────────────── */
@@ -169,7 +141,7 @@
   transition:
     background-color var(--dur-2) var(--ease-fluid),
     color var(--dur-2) var(--ease-fluid),
-    transform var(--dur-1) var(--ease-spring),
+    transform var(--dur-1) var(--ease-decelerate),
     box-shadow var(--dur-2) var(--ease-fluid);
 }
 
@@ -349,7 +321,7 @@
   animation: none;
   transition:
     opacity 0.34s var(--ease-fluid),
-    transform 0.38s var(--ease-spring),
+    transform 0.38s var(--ease-decelerate),
     border-top-color 0.3s var(--ease-fluid),
     color 0.3s var(--ease-fluid),
     background-color 0.3s var(--ease-fluid);

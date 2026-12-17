@@ -41,7 +41,7 @@
     0 10px 24px -8px color-mix(in oklab, var(--oos-product) 50%, rgb(15 23 42 / 0.35));
   transition:
     background-color var(--dur-1) var(--ease-fluid),
-    transform var(--dur-2) var(--ease-spring),
+    transform var(--dur-2) var(--ease-decelerate),
     box-shadow var(--dur-2) var(--ease-fluid);
 }
 
@@ -93,7 +93,7 @@
     color var(--dur-1) var(--ease-fluid),
     border-color var(--dur-1) var(--ease-fluid),
     box-shadow var(--dur-2) var(--ease-fluid),
-    transform var(--dur-1) var(--ease-spring);
+    transform var(--dur-1) var(--ease-decelerate);
 }
 
 .docs-search-btn:hover {
@@ -119,7 +119,7 @@
   .docs-search[open] {
     transition:
       opacity var(--dur-2) var(--ease-fluid),
-      transform var(--dur-2) var(--ease-spring);
+      transform var(--dur-2) var(--ease-decelerate);
   }
   @starting-style {
     .docs-search[open] {
@@ -150,7 +150,7 @@
 .docs-result:hover,
 .docs-result[aria-selected="true"] {
   background-color: var(--oos-product-soft);
-  box-shadow: inset 3px 0 0 var(--oos-product);
+  box-shadow: inset 0 0 0 1px var(--oos-product);
 }
 
 /* ─────────────── 3 · Rodapé translúcido ─────────────── */
