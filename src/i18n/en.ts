@@ -224,13 +224,23 @@ export const t: Copy = {
       },
       {
         name: "AI reports (Pro)",
-        to: "The Cloud's AI provider",
+        to: "The Cloud's AI provider — currently Marin (USA), during the Christmas campaign, until 16/01/2027",
         what: "The diagnostic data and notes the report is generated from",
+      },
+      {
+        name: "AI customer service",
+        to: "OficinaOS Cloud → the Cloud's AI provider",
+        what: "The recent conversation and the public fields of the business profile — conversations are stored in the Cloud and deleted 90 days after the last activity",
       },
       {
         name: "Diag log upload",
         to: "OficinaOS servers (Oracle Cloud, Japan — transfer covered by EU adequacy decision 2019/419)",
         what: "Only when you press “Send log”: the tail of the diag.log file",
+      },
+      {
+        name: "Coruja / TV Bela installs (via Diag)",
+        to: "OficinaOS servers (Oracle Cloud, Japan — transfer covered by EU adequacy decision 2019/419)",
+        what: "Model, Android version, a derived device identifier (never serial number or IMEI), shop, voucher and versions",
       },
       {
         name: "WhatsApp notifications & bot",

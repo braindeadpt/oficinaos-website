@@ -241,13 +241,23 @@ export const t = {
       },
       {
         name: "Relatórios IA (Pro)",
-        to: "Fornecedor de IA da Cloud",
+        to: "Fornecedor de IA da Cloud — atualmente Marin (EUA), durante a campanha de Natal, até 16/01/2027",
         what: "Os dados do diagnóstico e as notas que pedem o relatório",
+      },
+      {
+        name: "Atendimento IA",
+        to: "OficinaOS Cloud → fornecedor de IA da Cloud",
+        what: "A conversa recente e os dados públicos da ficha da empresa — as conversas ficam guardadas na Cloud e são apagadas 90 dias após a última atividade",
       },
       {
         name: "Envio de log do Diag",
         to: "Servidores OficinaOS (Oracle Cloud, Japão — transferência ao abrigo da decisão de adequação da UE 2019/419)",
         what: "Só quando se carrega em «Enviar log»: o fim do ficheiro diag.log",
+      },
+      {
+        name: "Instalações Coruja / TV Bela (pelo Diag)",
+        to: "Servidores OficinaOS (Oracle Cloud, Japão — transferência ao abrigo da decisão de adequação da UE 2019/419)",
+        what: "Modelo, versão do Android, um identificador derivado do aparelho (nunca número de série nem IMEI), loja, vale e versões",
       },
       {
         name: "Notificações e bot WhatsApp",
