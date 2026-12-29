@@ -245,7 +245,7 @@ export const t: Copy = {
       {
         name: "Updates and files Diag downloads",
         to: "GitHub, OficinaOS Cloud, Samsung and BRouter (OpenStreetMap maps)",
-        what: "The file request and the IP address; for a Samsung system, also the model and region; for maps, only the wide area, never the address",
+        what: "The file request and the IP address; for a Samsung system, also the model and region; for maps, only the wide area. If you agree to look the home up on Google Maps, the address goes to Google",
       },
       {
         name: "Diag log upload",
@@ -2351,7 +2351,7 @@ export const t: Copy = {
         },
         {
           title: "Say who the family is",
-          text: "During the conversation you give the contacts, the home address and who may receive the location. Numbers and the address stay in the app and on the phone: they are not sent to the AI.",
+          text: "During the conversation you give the contacts, the home address and who may receive the location. The AI gets the names, but not the numbers or the address. To find the home on the map, the app asks before opening Google Maps with the address.",
         },
         {
           title: "Try it before handing it over",
@@ -2374,7 +2374,7 @@ export const t: Copy = {
         },
         {
           q: "Does the family's data go anywhere?",
-          a: "Contacts, photos and the address stay on the phone. The location only leaves by SMS, to the contacts the family has authorised.",
+          a: "Photos, numbers and the address stay on the phone. During installation, contacts' names and what you type in the conversation go to the AI provider. If you agree to look the home up on the map, the address goes to Google. Once installed, the location only leaves by SMS, to the contacts the family has authorised.",
         },
         {
           q: "Does the phone lose its screen lock?",
@@ -3284,7 +3284,7 @@ export const t: Copy = {
         title: "Your customers' data",
         items: [
           "The AI only sees the business profile and the conversation with that customer.",
-          "Conversations aren't used to train AI models.",
+          "Conversations aren't used to train AI models. A customer's feedback is only used to improve the service if they agree.",
           "Data kept separate for each business, with encrypted backups.",
           "You can review every conversation in the dashboard and take over any of them.",
         ],

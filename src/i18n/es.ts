@@ -245,7 +245,7 @@ export const t: Copy = {
       {
         name: "Actualizaciones y archivos que descarga el Diag",
         to: "GitHub, OficinaOS Cloud, Samsung y BRouter (mapas de OpenStreetMap)",
-        what: "La petición del archivo y la dirección IP; en el sistema de un Samsung, también el modelo y la región; en los mapas, solo la zona amplia, nunca la dirección",
+        what: "La petición del archivo y la dirección IP; en el sistema de un Samsung, también el modelo y la región; en los mapas, solo la zona amplia. Si aceptas buscar la casa en Google Maps, la dirección va a Google",
       },
       {
         name: "Envío de log del Diag",
@@ -2356,7 +2356,7 @@ export const t: Copy = {
         },
         {
           title: "Di quién es la familia",
-          text: "Durante la conversación indicas los contactos, la dirección de casa y quién puede recibir la ubicación. Los números y la dirección se quedan en el programa y en el móvil: no se envían a la IA.",
+          text: "Durante la conversación indicas los contactos, la dirección de casa y quién puede recibir la ubicación. La IA recibe los nombres, pero no los números ni la dirección. Para encontrar la casa en el mapa, el programa pregunta antes de abrir Google Maps con la dirección.",
         },
         {
           title: "Pruébalo antes de entregarlo",
@@ -2379,7 +2379,7 @@ export const t: Copy = {
         },
         {
           q: "¿Los datos de la familia van a algún sitio?",
-          a: "Los contactos, las fotos y la dirección se quedan en el móvil. La ubicación solo sale por SMS, para los contactos que la familia ha autorizado.",
+          a: "Las fotos, los números y la dirección se quedan en el móvil. Durante la instalación, los nombres de los contactos y lo que escribas en la conversación van al proveedor de IA. Si aceptas buscar la casa en el mapa, la dirección va a Google. Una vez instalada, la ubicación solo sale por SMS, para los contactos que la familia ha autorizado.",
         },
         {
           q: "¿El móvil se queda sin bloqueo de pantalla?",
@@ -3289,7 +3289,7 @@ export const t: Copy = {
         title: "Los datos de tus clientes",
         items: [
           "La IA solo ve la ficha de la empresa y la conversación con ese cliente.",
-          "Las conversaciones no se usan para entrenar modelos de IA.",
+          "Las conversaciones no se usan para entrenar modelos de IA. Los comentarios de un cliente solo sirven para mejorar el servicio si él acepta.",
           "Datos separados por empresa, con copias de seguridad cifradas.",
           "Puedes revisar todas las conversaciones en el panel y tomar el control de cualquiera.",
         ],

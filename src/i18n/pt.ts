@@ -262,7 +262,7 @@ export const t = {
       {
         name: "Atualizações e ficheiros que o Diag descarrega",
         to: "GitHub, OficinaOS Cloud, Samsung e BRouter (mapas OpenStreetMap)",
-        what: "O pedido do ficheiro e o endereço IP; no sistema de um Samsung, também o modelo e a região; nos mapas, só a zona larga, nunca a morada",
+        what: "O pedido do ficheiro e o endereço IP; no sistema de um Samsung, também o modelo e a região; nos mapas, só a zona larga. Se aceitar procurar a casa no Google Maps, a morada segue para a Google",
       },
       {
         name: "Envio de log do Diag",
@@ -2382,7 +2382,7 @@ export const t = {
         },
         {
           title: "Diga quem é a família",
-          text: "Durante a conversa indica os contactos, a morada de casa e quem pode receber a localização. Os números e a morada ficam no programa e no telemóvel: não são enviados à IA.",
+          text: "Durante a conversa indica os contactos, a morada de casa e quem pode receber a localização. A IA recebe os nomes, mas não os números nem a morada. Para encontrar a casa no mapa, o programa pergunta antes de abrir o Google Maps com a morada.",
         },
         {
           title: "Experimente antes de entregar",
@@ -2405,7 +2405,7 @@ export const t = {
         },
         {
           q: "Os dados da família vão para algum lado?",
-          a: "Os contactos, as fotografias e a morada ficam no telemóvel. A localização só sai por SMS, para os contactos a quem a família deu autorização.",
+          a: "As fotografias, os números e a morada ficam no telemóvel. Durante a instalação, os nomes dos contactos e o que escrever na conversa vão para o fornecedor de IA. Se aceitar procurar a casa no mapa, a morada segue para a Google. Depois de instalada, a localização só sai por SMS, para os contactos a quem a família deu autorização.",
         },
         {
           q: "O telemóvel fica sem bloqueio de ecrã?",
@@ -3315,7 +3315,7 @@ export const t = {
         title: "Os dados dos seus clientes",
         items: [
           "A IA só vê a ficha da empresa e a conversa com aquele cliente.",
-          "As conversas não são usadas para treinar modelos de IA.",
+          "As conversas não são usadas para treinar modelos de IA. O feedback de um cliente só serve para melhorar o serviço se ele aceitar.",
           "Dados separados por empresa, com cópias de segurança cifradas.",
           "Pode rever todas as conversas no painel e assumir qualquer uma.",
         ],
