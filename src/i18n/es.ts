@@ -1045,6 +1045,7 @@ export const t: Copy = {
         },
         {
           heading: "Perfiles, idiomas y temas",
+          id: "idioma-y-temas",
           paragraphs: [
             "En el primer uso eliges el idioma (portugués, inglés, español o francés) y el perfil: Personal, para tu móvil; Mostrador, para atender; Técnico, que abre el Banco técnico. Todo se cambia después en los ajustes.",
             "El tema puede ser claro, oscuro o igual al de Windows.",
@@ -1132,6 +1133,7 @@ export const t: Copy = {
         },
         {
           heading: "Análisis completo con IA",
+          id: "informe-ia-modulo-ai-reports",
           paragraphs: [
             "Los datos técnicos se convierten en un informe en lenguaje sencillo para el cliente. Es un módulo Pro. En la oferta de Navidad son 3 análisis al día en cada ordenador, sin cuenta, hasta el 16/01/2027 o hasta agotar la oferta.",
             "El análisis se hace en el servidor OficinaOS y con un proveedor externo de IA. Los registros de fallos pueden contener nombres de usuario y de carpetas, por eso el programa avisa y pide confirmación antes de enviar.",

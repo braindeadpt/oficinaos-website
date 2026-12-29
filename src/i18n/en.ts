@@ -1041,6 +1041,7 @@ export const t: Copy = {
         },
         {
           heading: "Profiles, languages and themes",
+          id: "language-and-themes",
           paragraphs: [
             "On first use you choose the language (Portuguese, English, Spanish or French) and the profile: Personal, for your own phone; Counter, for serving customers; Technician, which opens the Workbench. You can change it all later in Settings.",
             "The theme can be light, dark or the same as Windows.",
@@ -1128,6 +1129,7 @@ export const t: Copy = {
         },
         {
           heading: "Full AI analysis",
+          id: "ai-report-ai-reports-module",
           paragraphs: [
             "The technical data becomes a plain-language report for the customer. It is a Pro module. The Christmas offer gives 3 analyses a day per computer, no account, until 16/01/2027 or until the offer runs out.",
             "The analysis runs on the OficinaOS server and with an external AI provider. Crash logs may contain user and folder names, so the app tells you and asks for confirmation before sending.",

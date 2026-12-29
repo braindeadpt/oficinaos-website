@@ -1062,6 +1062,7 @@ export const t = {
         },
         {
           heading: "Perfis, línguas e temas",
+          id: "idioma-e-temas",
           paragraphs: [
             "Na primeira utilização escolhes a língua (português, inglês, espanhol ou francês) e o perfil: Particular, para o teu telemóvel; Balcão, para o atendimento; Técnico, que abre a Bancada. Muda-se tudo depois, nas Definições.",
             "O tema pode ser claro, escuro ou igual ao do Windows.",
@@ -1149,6 +1150,7 @@ export const t = {
         },
         {
           heading: "Análise completa com IA",
+          id: "relatorio-ia-modulo-ai-reports",
           paragraphs: [
             "Os dados técnicos transformam-se num relatório em linguagem simples para o cliente. É um módulo Pro. Na oferta de Natal são 3 análises por dia em cada computador, sem conta, até 16/01/2027 ou até a oferta esgotar.",
             "A análise é feita no servidor OficinaOS e num fornecedor externo de IA. Os registos de falhas podem ter nomes de utilizador e de pastas, por isso o programa avisa e pede confirmação antes de enviar.",
