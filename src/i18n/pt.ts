@@ -225,7 +225,7 @@ export const t = {
       },
       {
         title: "A Cloud é opcional",
-        desc: "Os módulos Pro, as contas na OficinaOS Cloud e o envio de logs do Diag usam os nossos servidores. Só são usados se a loja (ou o cliente, no Diag) os ligar.",
+        desc: "Os módulos Pro, as contas na OficinaOS Cloud, a IA e os relatos de erros do Diag usam os nossos servidores. Só são usados se a loja (ou quem usa o Diag) os ligar.",
       },
       {
         title: "Extras declarados",
@@ -250,9 +250,24 @@ export const t = {
         what: "A conversa recente e os dados públicos da ficha da empresa — as conversas ficam guardadas na Cloud e são apagadas 90 dias após a última atividade",
       },
       {
+        name: "Assistente IA e análises do Diag",
+        to: "OficinaOS Cloud → fornecedor de IA da Cloud (atualmente Marin, EUA)",
+        what: "Os dados do diagnóstico, os registos de falhas e o que se escreve na conversa, incluindo os nomes dos contactos. Os números de telefone e a morada de casa ficam no programa",
+      },
+      {
+        name: "Relatos de erros do Diag",
+        to: "Servidores OficinaOS (Oracle Cloud, Japão) e GitHub (EUA), num repositório privado",
+        what: "Só com autorização: o erro, a versão do programa e o modelo e sistema do telemóvel. Nunca o IMEI, contas, contactos nem conversas",
+      },
+      {
+        name: "Atualizações e ficheiros que o Diag descarrega",
+        to: "GitHub, OficinaOS Cloud, Samsung e BRouter (mapas OpenStreetMap)",
+        what: "O pedido do ficheiro e o endereço IP; no sistema de um Samsung, também o modelo e a região; nos mapas, só a zona larga, nunca a morada",
+      },
+      {
         name: "Envio de log do Diag",
         to: "Servidores OficinaOS (Oracle Cloud, Japão — transferência ao abrigo da decisão de adequação da UE 2019/419)",
-        what: "Só quando se carrega em «Enviar log»: o fim do ficheiro diag.log",
+        what: "Só quando se carrega em «Enviar o registo ao apoio»: o fim do ficheiro diag.log",
       },
       {
         name: "Instalações Coruja / TV Bela (pelo Diag)",
@@ -1031,13 +1046,14 @@ export const t = {
     diag: {
       title: "OficinaOS Diag",
       subtitle:
-        "A ferramenta Windows gratuita que lê qualquer Android ou iPhone por cabo — scan local sempre grátis; envio à loja e relatórios IA são módulos Pro.",
+        "A ferramenta Windows gratuita que lê Android e iPhone por cabo. A leitura é sempre grátis; a IA, a Coruja e o envio à loja são opcionais.",
       sections: [
         {
           heading: "Instalar",
           paragraphs: [
-            "O Diag distribui-se como ZIP portátil no GitHub, grátis. Ainda não está na Microsoft Store: a submissão aguarda aprovação da Microsoft.",
-            "Descarrega o zip, extrai a pasta inteira (o exe precisa dos ficheiros ao lado) e corre OficinaDiag.exe — o Windows pode mostrar o aviso SmartScreen na primeira execução: «Mais informações» → «Executar mesmo assim».",
+            "O Diag distribui-se como ZIP portátil, grátis.",
+            "Descarrega o zip, extrai a pasta inteira (o programa precisa dos ficheiros ao lado) e abre o OficinaDiag.exe. O Windows pode mostrar o aviso SmartScreen na primeira vez: «Mais informações» → «Executar mesmo assim».",
+            "Tens a v0.4.0? Descarrega o zip novo e extrai-o para uma pasta nova: o botão «Atualizar» dessa versão tem um erro. A partir da v0.5.0, o programa avisa no Início quando há versão nova.",
           ],
           links: [
             { label: "ZIP portátil (GitHub)", href: DIAG_ZIP_URL },
@@ -1045,17 +1061,17 @@ export const t = {
           ],
         },
         {
-          heading: "Idioma e temas",
+          heading: "Perfis, línguas e temas",
           paragraphs: [
-            "O Diag fala português e inglês — nas Opções (⚙) escolhe-se o idioma, guardado junto ao exe.",
-            "Três temas ao gosto do utilizador: Terminal (o visual retro original), Windows 95 e Moderno. A escolha fica guardada e aplica-se em tempo real.",
+            "Na primeira utilização escolhes a língua (português, inglês, espanhol ou francês) e o perfil: Particular, para o teu telemóvel; Balcão, para o atendimento; Técnico, que abre a Bancada. Muda-se tudo depois, nas Definições.",
+            "O tema pode ser claro, escuro ou igual ao do Windows.",
           ],
           links: [],
         },
         {
           heading: "O que o scan lê — grátis",
           paragraphs: [
-            "Liga o telemóvel por cabo USB e o scan corre 100% no PC — nada é enviado a lado nenhum:",
+            "Liga o telemóvel por cabo USB. A leitura corre no PC e, por si só, não envia nada para fora dele:",
           ],
           table: {
             head: ["Dados", "Android", "iPhone/iPad"],
@@ -1080,10 +1096,33 @@ export const t = {
           links: [],
         },
         {
+          heading: "Verificar espionagem (Android)",
+          paragraphs: [
+            "O programa procura apps espiãs conhecidas sem precisar de internet, também pela assinatura de quem as fez. As apps de localização e de controlo parental aparecem à parte.",
+            "Se encontrar alguma, diz o que fazer a seguir e quem pode ajudar. O resultado fica só no ecrã: não entra em relatórios nem segue para a Cloud. Não encontrar nada não garante que o telemóvel esteja livre de vigilância.",
+          ],
+          links: [],
+        },
+        {
+          heading: "O telemóvel não liga",
+          paragraphs: [
+            "No Início, o programa ouve o cabo e diz se o computador sente o telemóvel, se a ligação falha ou em que modo de serviço está. Traz guias para Samsung Download, iPhone em recuperação e em DFU e Android em Fastboot. Não envia nada ao telemóvel.",
+          ],
+          links: [],
+        },
+        {
+          heading: "Assistente IA e Coruja",
+          paragraphs: [
+            "Escreve o que precisas, por exemplo «instala a Coruja» ou «a bateria acaba depressa». O assistente lê o telemóvel, explica o que encontrou e faz os passos contigo. Pede autorização antes de alterar o telemóvel, e volta a pedir quando um passo apaga dados.",
+            "A Coruja transforma um telemóvel com Android 9 ou mais recente num aparelho simples para pessoas mais velhas. Para a instalar é preciso um vale ou o Diag ligado a uma loja.",
+          ],
+          links: [],
+        },
+        {
           heading: "Exportar e histórico",
           paragraphs: [
-            "Cada scan pode ser exportado como relatório HTML (visual retro, imprimível → PDF para entregar ao cliente) e como JSON bruto com todos os dados.",
-            "O histórico fica no PC (%APPDATA%\\OficinaDiag) — dá para comparar a saúde da bateria de um equipamento ao longo do tempo, útil em garantias e usados.",
+            "Cada diagnóstico exporta-se como relatório HTML, que se imprime ou guarda em PDF, e como JSON com todos os dados. Há também relatório para a seguradora e etiqueta para o aparelho.",
+            "Em Entregar, o programa compara a leitura atual com a anterior do mesmo telemóvel. O histórico fica no PC (%APPDATA%\\OficinaDiag).",
           ],
           links: [],
         },
@@ -1109,18 +1148,19 @@ export const t = {
           links: [],
         },
         {
-          heading: "Relatório IA — módulo ai-reports",
+          heading: "Análise completa com IA",
           paragraphs: [
-            "Com o módulo ativo, os dados técnicos brutos do scan transformam-se num relatório em linguagem simples para o cliente — «a bateria está a 78% da capacidade original, recomenda-se substituição».",
-            "A geração corre na OficinaOS Cloud com a chave do servidor — nada corre no PC do cliente e os dados não são usados para treino de modelos.",
+            "Os dados técnicos transformam-se num relatório em linguagem simples para o cliente. É um módulo Pro. Na oferta de Natal são 3 análises por dia em cada computador, sem conta, até 16/01/2027 ou até a oferta esgotar.",
+            "A análise é feita no servidor OficinaOS e num fornecedor externo de IA. Os registos de falhas podem ter nomes de utilizador e de pastas, por isso o programa avisa e pede confirmação antes de enviar.",
           ],
           links: [],
         },
         {
           heading: "Privacidade",
           paragraphs: [
-            "O scan é 100% local por defeito — nada sai do PC sem o utilizador escolher «Enviar à loja» ou «Relatório IA». O destino é sempre o servidor OficinaOS, nunca terceiros.",
-            "Em caso de problemas, o botão «Enviar log» envia a cauda do ficheiro diag.log (só linhas técnicas da app) para análise — também opt-in, nada automático.",
+            "A leitura e os testes correm no PC. O programa liga-se à internet para procurar versões novas e para descarregar o que pediste, como a Coruja, mapas ou o sistema de um Samsung.",
+            "Quando usas a IA, os dados do diagnóstico e a conversa seguem para o servidor OficinaOS e para um fornecedor externo de IA. Os nomes que escreveres vão na conversa; os números dos contactos e a morada de casa ficam no programa.",
+            "Na primeira utilização, o programa pergunta se pode enviar relatos de erros: seguem o erro e o modelo do telemóvel, nunca o IMEI, contas, contactos ou conversas. Muda-se nas Definições. O botão «Enviar o registo ao apoio» só envia quando carregas nele.",
           ],
           links: [],
         },
@@ -1133,7 +1173,7 @@ export const t = {
               ["Android não aparece", "«Depuração USB» ativa nas opções de programador? Prompt de autorização aceite no telefone?"],
               ["iPhone não aparece", "«Confiar neste computador» aceite? Driver Apple instalado (iTunes/Apple Devices)? App Fotos fechada?"],
               ["Scan falha a meio", "Ecrã do telefone desbloqueado e acordado durante o scan"],
-              ["Dúvidas persistentes", "Ficheiro %APPDATA%\\OficinaDiag\\diag.log — ou botão «Enviar log» na app"],
+              ["Dúvidas persistentes", "Ficheiro %APPDATA%\\OficinaDiag\\diag.log — ou botão «Enviar o registo ao apoio» na app"],
             ],
           },
           paragraphs: [],
@@ -2059,7 +2099,7 @@ export const t = {
       },
       diag: {
         title: "Diagnóstico por cabo, com relatório",
-        text: "App Windows grátis que lê Android e iPhone por USB: bateria, ecrã, sensores e armazenamento.",
+        text: "App Windows grátis que lê Android e iPhone por cabo, explica os problemas e ajuda a resolver, com um Assistente IA.",
         battery: "Saúde da bateria",
         cycles: "ciclos",
       },
@@ -2204,50 +2244,226 @@ export const t = {
       cancelled: "Cancelado",
     },
   },
+  corujaPage: {
+    metaTitle: "Coruja: o telemóvel simples para os avós",
+    metaDesc: "A Coruja transforma um Android num telemóvel simples para pessoas mais velhas: letras grandes, caras da família, avisos de medicamentos e menu Família.",
+    navLabel: "Coruja, o telemóvel dos avós",
+    hero: {
+      label: "Coruja",
+      title: "Um telemóvel que os avós conseguem usar",
+      subtitle: "A Coruja troca o ecrã de um telemóvel Android por botões grandes, com as caras da família logo no início. Liga-se com um toque, e o telemóvel fala em português.",
+      cta: "Instalar com o Diag",
+      ctaSecondary: "Ver o menu Família",
+      note: "Android 9 ou mais recente. Fala português, espanhol e italiano.",
+    },
+    homeAlt: "Ecrã inicial da Coruja: hora e data em grande, três contactos com cara e os botões Ligar, Fotos, Perguntar, Rádio, Câmara e Mais coisas.",
+    daily: {
+      title: "Para quem o usa no dia a dia",
+      lead: "Cada ecrã faz uma coisa, com letras grandes e um botão para voltar ao início.",
+      items: [
+        {
+          img: "chamada",
+          title: "Ligar e atender",
+          text: "Toca-se na cara da pessoa e a chamada começa. O ecrã mostra com quem se fala e tem um botão grande para desligar.",
+          alt: "Ecrã de chamada da Coruja, com o nome Ana, o altifalante e o botão vermelho Desligar.",
+        },
+        {
+          img: "medicamento",
+          title: "Tomar os medicamentos",
+          text: "À hora certa, o aviso ocupa o ecrã todo e fala. Responde-se «SIM, já está» ou pede-se para avisar mais tarde.",
+          alt: "Aviso de medicamento da Coruja, com os botões «SIM, já está» e «Avise depois».",
+        },
+        {
+          img: "perguntar",
+          title: "Perguntar em voz alta",
+          text: "Que horas são, que dia é, como vai estar o tempo ou o que dizem as notícias. Basta tocar e falar. O tempo e as notícias precisam de internet.",
+          alt: "Ecrã Perguntar da Coruja, com o botão verde «Toque e fale».",
+        },
+        {
+          img: "mais",
+          title: "E mais algumas coisas",
+          text: "Fotografias da família, rádio, câmara, lupa com luz, uma internet simplificada e A MINHA CASA.",
+          alt: "Ecrã Mais coisas da Coruja, com Câmara, Lupa, Internet, A minha casa e YouTube.",
+        },
+      ],
+    },
+    safe: {
+      title: "O que ajuda a proteger",
+      items: [
+        {
+          title: "Emergência",
+          text: "O botão EMERGÊNCIA liga ao contacto de urgência. Antes de ligar conta três segundos, para dar tempo de cancelar um toque sem querer.",
+        },
+        {
+          title: "A minha casa",
+          text: "Mostra a que distância fica a casa e para que lado, e a morada em letras grandes para pedir ajuda na rua. Também avisa a família onde a pessoa está, por SMS.",
+        },
+        {
+          title: "Sites falsos",
+          text: "A internet da Coruja recusa sites conhecidos por imitarem bancos, os CTT ou o Estado. Ajuda, mas não apanha todas as burlas.",
+        },
+        {
+          title: "Difícil de estragar",
+          text: "Ninguém desinstala a aplicação nem muda a língua sem querer. O ecrã volta sempre ao início.",
+        },
+      ],
+      note: "A Coruja é uma ajuda. Não substitui o 112, um dispositivo médico nem a companhia de alguém.",
+    },
+    family: {
+      title: "O menu Família",
+      lead: "É o ecrã onde a família muda os contactos e escolhe o que aparece. Está no próprio telemóvel, sem conta nem internet.",
+      alt: "Menu Família da Coruja, com a proteção ativa, o aviso para pôr o número secreto e a secção Contactos da família.",
+      contactAlt: "Ecrã Alterar contacto da Coruja, com as opções do ecrã inicial, urgência, atender automaticamente, fotos e localização.",
+      steps: [
+        {
+          title: "Abrir",
+          text: "No ecrã inicial, carregue no cartão escuro da hora e mantenha o dedo quatro segundos. O menu abre sozinho.",
+        },
+        {
+          title: "Pôr o número secreto",
+          text: "É a primeira coisa a fazer. Toque em «Pôr o número secreto» e escolha quatro números. Sem ele, qualquer pessoa abre o menu e não se podem mudar os contactos. Guarde-o num sítio seguro: três erros seguidos bloqueiam o menu durante algum tempo.",
+        },
+        {
+          title: "Mudar os contactos",
+          text: "Em «Contactos da família», acrescente uma pessoa com nome, número e fotografia. Os três primeiros são as caras do ecrã inicial.",
+        },
+        {
+          title: "Escolher o que cada um pode fazer",
+          text: "Em cada contacto há botões para ligar ou desligar, explicados na lista abaixo.",
+        },
+        {
+          title: "Escolher os botões do telemóvel",
+          text: "Em «Funções», mostre ou esconda o rádio, o banco, a internet e o YouTube. É aí também que se desliga a voz ao tocar nos botões, se põe o telemóvel em silêncio durante uma hora e se testa o aviso de medicamento.",
+        },
+        {
+          title: "Ligar a uma rede Wi-Fi",
+          text: "Toque em «Abrir as Definições do Android» e escolha a rede. No fim, volte à Coruja.",
+        },
+      ],
+      optsTitle: "As opções de cada contacto",
+      opts: [
+        {
+          title: "Aparece no ecrã inicial",
+          text: "A cara fica no início e liga-se com um toque.",
+        },
+        {
+          title: "É o contacto de urgência",
+          text: "É para esta pessoa que o botão de emergência liga.",
+        },
+        {
+          title: "Atende automaticamente",
+          text: "Quando esta pessoa liga, o telemóvel avisa em voz alta e atende sozinho. Ligue só para quem tem a confiança de quem o usa.",
+        },
+        {
+          title: "As fotos que envia vão para a moldura",
+          text: "As fotos enviadas por MMS aparecem em FOTOS. Depende da operadora, por isso convém testar.",
+        },
+        {
+          title: "Pode pedir a localização",
+          text: "Esta pessoa envia um SMS com a palavra ONDE e recebe a posição do telemóvel.",
+        },
+      ],
+      locTitle: "Antes de ligar a localização",
+      loc: "Fale com a pessoa que vai usar o telemóvel e só a ligue se ela estiver de acordo. Cada resposta é um SMS pago pelo cartão dela, no máximo uma por contacto a cada cinco minutos e dez por dia. Os pedidos ficam visíveis no menu Família durante 30 dias.",
+      outTitle: "Tirar a Coruja",
+      out: "No fundo do menu Família, toque em «Retirar a proteção» e escreva LIBERTAR. O telemóvel volta ao normal e já pode desinstalar a aplicação.",
+    },
+    install: {
+      title: "Como se instala",
+      lead: "A instalação faz-se por cabo, com o OficinaOS Diag num computador Windows. Pode ser em casa ou numa loja.",
+      steps: [
+        {
+          title: "Prepare o telemóvel",
+          text: "Tem de ter Android 9 ou mais recente e estar sem contas, incluindo a da Google. Num telemóvel já usado, isso pode obrigar a repô-lo de fábrica, o que apaga tudo. Guarde antes as fotografias e os contactos.",
+        },
+        {
+          title: "Peça ao Assistente IA",
+          text: "Abra o Diag, ligue o cabo e escreva «instala a Coruja». O assistente vê se o telemóvel serve, propõe o que desligar e instala. Pede sempre autorização antes de alterar o telemóvel.",
+        },
+        {
+          title: "Diga quem é a família",
+          text: "Durante a conversa indica os contactos, a morada de casa e quem pode receber a localização. Os números e a morada ficam no programa e no telemóvel: não são enviados à IA.",
+        },
+        {
+          title: "Experimente antes de entregar",
+          text: "Faça uma chamada, oiça a voz e abra o menu Família para pôr o número secreto.",
+        },
+      ],
+      price: "Para instalar é preciso um vale ou o Diag ligado a uma loja. O preço é combinado com a loja.",
+      cta: "Conhecer o Diag",
+    },
+    faq: {
+      title: "Perguntas frequentes",
+      items: [
+        {
+          q: "Que telemóveis servem?",
+          a: "Telemóveis com Android 9 ou mais recente. Em iPhone não dá. O Diag diz logo se o telemóvel ligado serve.",
+        },
+        {
+          q: "Precisa de internet?",
+          a: "Para chamadas, avisos de medicamentos, fotografias guardadas e lupa, não. O rádio, o tempo, as notícias, a internet e as atualizações precisam.",
+        },
+        {
+          q: "Os dados da família vão para algum lado?",
+          a: "Os contactos, as fotografias e a morada ficam no telemóvel. A localização só sai por SMS, para os contactos a quem a família deu autorização.",
+        },
+        {
+          q: "O telemóvel fica sem bloqueio de ecrã?",
+          a: "Sim. A Coruja tira o código do ecrã, para a pessoa não ficar presa. Por isso, não deixe no telemóvel dados que não queira à vista de quem lhe pegar.",
+        },
+        {
+          q: "E se me esquecer do número secreto?",
+          a: "O menu Família não abre sem ele. Se ninguém o souber, resta repor o telemóvel de fábrica, o que apaga tudo.",
+        },
+      ],
+    },
+    diagLink: "Ver a página da Coruja",
+  },
   diagPage: {
     metaTitle: "OficinaOS Diag — diagnóstico de telemóveis por cabo, grátis",
     metaDesc:
-      "App Windows grátis que lê Android e iPhone por USB: bateria, ecrã, toque e sensores, com relatório HTML/JSON. Sem conta nem internet.",
+      "App Windows grátis que lê Android e iPhone por cabo, explica os problemas em linguagem simples e guarda o antes e o depois. Com Assistente IA.",
     hero: {
       label: "OficinaOS Diag",
       title: "Ligue o cabo. O relatório faz o resto.",
       subtitle:
-        "App Windows grátis que lê qualquer Android ou iPhone por USB: bateria, ecrã e toque, sensores e armazenamento. Tudo corre no PC, sem conta.",
+        "App Windows grátis que lê Android e iPhone por USB, mostra o que está bem e o que precisa de atenção, e ajuda a resolver. A leitura corre no PC, sem conta.",
       cta: "Descarregar para Windows",
       ctaSecondary: "Ver um relatório de exemplo",
       note: "Windows 10/11 · grátis · sem conta · código aberto (MIT)",
-      frameTitle: "Scan USB",
+      frameTitle: "Diagnóstico",
       frameCaption:
-        "Recriação ilustrativa de um scan do OficinaOS Diag com dados de exemplo: um iPhone 13 ligado por USB, os testes a completarem-se e o relatório pronto a exportar.",
-      device: "iPhone 13 · 128 GB",
-      connected: "Ligado por USB",
-      trusted: "«Confiar neste computador» aceite",
-      tests: [
-        ["Identificação", "iOS 18.1 · série lida"],
-        ["Bateria", "87 % da capacidade · 412 ciclos"],
-        ["Armazenamento e RAM", "56,6 de 128 GB usados"],
-        ["Sensores", "4 de 4 a responder"],
-        ["Ecrã e toque", "0 pixeis mortos · 1 zona morta"],
-        ["Ativação e operadora", "Ativado"],
+        "Ecrã de diagnóstico do OficinaOS Diag com dados de exemplo: um Samsung Galaxy S21 com uma zona do ecrã sem resposta, a bateria a 87 % e o Assistente IA ao lado.",
+    },
+    shots: {
+      title: "O programa por dentro",
+      lead: "Ecrãs reais da versão atual, com dados de exemplo.",
+      items: [
+        { img: "coruja", title: "Instalar a Coruja", text: "Transforma um Android num telemóvel simples e seguro para os avós. O Assistente IA prepara, instala e configura; a pessoa confirma os passos importantes.", alt: "Página de instalação da Coruja no OficinaOS Diag, com o ecrã da Coruja à esquerda e o botão para instalar com a IA." },
+        { img: "entregar", title: "Antes e depois da reparação", text: "O Diag volta a medir e compara com a leitura anterior. Só dá por confirmado o que as duas leituras mostram.", alt: "Página Entregar do OficinaOS Diag, com a tabela que compara a leitura anterior com a atual." },
+        { img: "naoliga", title: "O telemóvel não liga", text: "O programa ouve o cabo e diz se o computador sente o telemóvel, em que modo está e o que experimentar, por ordem.", alt: "Página «O telemóvel não liga» do OficinaOS Diag, com o resultado do cabo e os passos a experimentar." },
       ],
-      reportReady: "Relatório pronto",
-      export: "Exportar HTML · JSON",
     },
     caps: {
-      title: "O que o Diag faz — grátis, sempre",
-      lead: "Sem conta e sem servidor: o scan corre 100% no PC. Dois extras opcionais ligam-no a quem repara.",
+      title: "O que o Diag faz",
+      lead: "A leitura e as ferramentas são grátis, sem conta, e correm no PC. A IA e a ligação a quem repara são opcionais.",
       free: [
-        { title: "Scan por USB", text: "Modelo, número de série, versão do sistema, bateria (nível, temperatura, ciclos e capacidade real vs. de origem), armazenamento, RAM e sensores." },
-        { title: "Teste de ecrã e toque", text: "A app serve uma página de teste na rede local — no Android abre sozinha, no iPhone lê-se um QR code. Pixeis mortos e zonas de toque mortas ficam no relatório." },
-        { title: "Relatório HTML e JSON", text: "Cada scan exporta um relatório imprimível (dá para PDF e entregar ao cliente) e o JSON bruto com todos os dados." },
-        { title: "Histórico no PC", text: "Os scans anteriores ficam guardados localmente — compare a saúde da bateria do mesmo equipamento ao longo do tempo, útil em garantias e usados." },
-        { title: "Android e iPhone", text: "Android com o adb já incluído (nada a instalar no PC). iPhone e iPad com o driver USB da Apple." },
-        { title: "Português e inglês, três temas", text: "Terminal (o visual retro original), Windows 95 e Moderno. A escolha fica guardada." },
+        { title: "Leitura por cabo", text: "Bateria, armazenamento, temperatura, segurança, sistema e falhas registadas, parte a parte e em linguagem simples. O que não se conseguiu ler aparece como não lido, nunca como bom." },
+        { title: "Teste de ecrã e toque", text: "O teste corre no próprio telemóvel: no Android abre sozinho, no iPhone lê-se um código QR. Os defeitos ficam no relatório." },
+        { title: "O telemóvel não liga", text: "Diz se o computador sente o telemóvel e em que modo está, com guias para os modos de serviço de Samsung, iPhone e Android." },
+        { title: "Verificar espionagem", text: "Num Android, procura apps espiãs conhecidas sem precisar de internet e diz o que fazer a seguir. O resultado fica só no ecrã." },
+        { title: "Reparar e entregar", text: "Propõe a manutenção que se pode fazer com segurança e volta a medir para comparar o antes e o depois." },
+        { title: "Relatórios e histórico", text: "Relatório para o cliente em HTML, que se imprime ou guarda em PDF, dados em JSON, relatório para a seguradora e etiqueta. O histórico fica no PC." },
+        { title: "Bancada para técnicos", text: "Espelho do ecrã Android, gestor de aplicações, teste de esforço e instalação do sistema oficial em Samsung, a manter os dados ou a apagar tudo." },
+        { title: "Três perfis", text: "Particular, Balcão e Técnico mostram só o que cada um precisa. Dá para mudar a qualquer momento." },
+        { title: "Quatro línguas, claro e escuro", text: "Português, inglês, espanhol e francês, com tema claro, escuro ou igual ao do Windows." },
       ],
-      proTitle: "Com o Pro de quem repara",
+      proTitle: "Com IA e com quem repara",
       pro: [
-        { title: "Enviar a quem repara", text: "O cliente faz o scan em casa, escreve o código que lhe deram e o diagnóstico chega à OficinaOS como pré-check." },
-        { title: "Relatório em linguagem simples", text: "Os dados técnicos viram um texto claro para o cliente — «a bateria está a 78% da capacidade original, recomenda-se substituição»." },
+        { title: "Assistente IA", text: "Escreve-se o que se passa, e o assistente lê o telemóvel, explica o que encontrou e propõe o passo seguinte. Pede autorização antes de alterar o telemóvel." },
+        { title: "Instalar a Coruja", text: "Limpeza, instalação, contactos e morada de casa, tudo numa conversa. É preciso um vale ou a ligação a uma loja." },
+        { title: "Análise completa com IA", text: "Os dados técnicos viram um texto claro para o cliente. Oferta de Natal: 3 análises por dia em cada computador, sem conta, até 16/01/2027 ou até a oferta esgotar." },
+        { title: "Enviar a quem repara", text: "O cliente faz o diagnóstico em casa, escreve o código que lhe deram e ele chega à OficinaOS como pré-check." },
       ],
       proBadge: "Pro",
     },
@@ -2313,7 +2529,7 @@ export const t = {
         },
       ],
       jsonTitle: "JSON bruto (excerto ilustrativo)",
-      exportNote: "No Diag: Exportar → HTML (imprimível) ou JSON.",
+      exportNote: "No Diag: Entregar, Relatório de diagnóstico, Exportar.",
     },
     integration: {
       title: "Do sofá do cliente para a bancada",
@@ -2363,12 +2579,13 @@ export const t = {
     faq: {
       title: "Perguntas frequentes",
       items: [
-        { q: "O Diag é mesmo grátis?", a: "Sim. O scan, o teste de ecrã e toque, a exportação e o histórico são grátis, sem conta e sem limite. O código é aberto (MIT). Só o envio a quem repara e o relatório em linguagem simples são módulos Pro — e são ativados do lado de quem repara, não do cliente." },
-        { q: "Precisa de internet?", a: "Não. O scan corre 100% no PC. Só há ligação à internet se o utilizador escolher «Enviar à loja», «Relatório IA» ou «Enviar log» — e o destino é sempre o servidor OficinaOS." },
+        { q: "O Diag é mesmo grátis?", a: "Sim. A leitura, os testes, a exportação, o histórico e as ferramentas da Bancada são grátis, sem conta e sem limite, e o código é aberto (MIT). O Assistente IA, a instalação da Coruja e o envio a quem repara são opcionais e podem ter custo ou precisar de um vale ou de uma loja. Até 16/01/2027 há uma oferta de análises com IA sem conta." },
+        { q: "Precisa de internet?", a: "A leitura e os testes correm no computador e na rede local. O programa liga-se à internet para procurar versões novas, para usar a IA, para enviar um diagnóstico ou um log, para enviar relatos de erros se autorizar, e para descarregar o que pediu, como a Coruja, o mapa para o caminho de casa ou o sistema de um Samsung." },
         { q: "Funciona em Mac ou Linux?", a: "Não: o Diag é uma app Windows (10 ou 11). O telemóvel pode ser Android, iPhone ou iPad." },
-        { q: "Está na Microsoft Store?", a: "Ainda não. Por agora distribui-se como ZIP portátil no GitHub. Como o executável ainda não tem assinatura de código, o Windows pode mostrar o aviso SmartScreen na primeira vez: «Mais informações» → «Executar mesmo assim»." },
+        { q: "Como se instala?", a: "Descarregue o ZIP desta página, extraia a pasta inteira e abra o OficinaDiag.exe. Como o executável ainda não tem assinatura de código do Windows, pode aparecer o aviso SmartScreen na primeira vez: «Mais informações» → «Executar mesmo assim»." },
+        { q: "Já tenho a v0.4.0. Como atualizo?", a: "Descarregue o ZIP novo e extraia-o para uma pasta nova. O botão «Atualizar» da v0.4.0 tem um erro e volta à versão antiga." },
         { q: "O telemóvel não é detetado. E agora?", a: "Confirme que o cabo é de dados (não só de carga) e experimente outra porta USB. Android: «Depuração USB» ativa e o pedido de autorização aceite no telemóvel. iPhone: «Confiar neste computador» aceite, driver da Apple instalado e app Fotos fechada. Mantenha o ecrã desbloqueado durante o scan." },
-        { q: "Os dados do telemóvel ficam guardados?", a: "Só no seu PC, no histórico local do Diag. Não são enviados a ninguém sem uma ação sua, e a IA (quando usada) não treina modelos com eles." },
+        { q: "Os dados do telemóvel ficam guardados?", a: "O histórico fica no seu PC. Quando usa a IA, os dados do diagnóstico, os registos de falhas e o que escrever vão para o nosso servidor e para um fornecedor externo de IA. Os números de telefone dos contactos e a morada de casa não são enviados à IA. Se autorizar os relatos de erros, seguem o erro e o modelo do telemóvel, nunca o IMEI, contas, contactos ou conversas." },
       ],
     },
     download: {
@@ -2387,7 +2604,7 @@ export const t = {
       ],
       source: "Código-fonte no GitHub",
       docs: "Documentação completa do Diag",
-      store: "Ainda não está na Microsoft Store.",
+      store: "ZIP oficial, com atualizações assinadas.",
     },
     productLink: "Conhecer o OficinaOS Diag",
     docsLink: "Documentação completa",

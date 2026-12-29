@@ -52,12 +52,18 @@ EYEBROW = {
     "precos": {"pt": "Preços", "en": "Pricing", "es": "Precios"},
     "pro": {"pt": "OficinaOS Pro", "en": "OficinaOS Pro", "es": "OficinaOS Pro"},
     "diag": {"pt": "OficinaOS Diag", "en": "OficinaOS Diag", "es": "OficinaOS Diag"},
+    "coruja": {"pt": "Coruja", "en": "Coruja", "es": "Coruja"},
     "trade": {"pt": "OficinaOS Trade", "en": "OficinaOS Trade", "es": "OficinaOS Trade"},
     "download": {"pt": "Descarregar", "en": "Download", "es": "Descargar"},
     "updates": {"pt": "Novidades", "en": "What's new", "es": "Novedades"},
     "privacy": {"pt": "Privacidade", "en": "Privacy", "es": "Privacidad"},
     "terms": {"pt": "Termos", "en": "Terms", "es": "Términos"},
     "engineering": {"pt": "Engenharia", "en": "Engineering", "es": "Ingeniería"},
+}
+# páginas que mostram o produto na imagem de partilha (ecrã real, por língua)
+SHOTS = {
+    "coruja": "coruja/inicio.webp",
+    "diag": "diag/diagnostico-{lang}.webp",
 }
 DEFAULT_EYEBROW = {
     "pt": "Programa para lojas de reparação",
@@ -123,7 +129,33 @@ def page_text(path: Path) -> tuple[str, str]:
     return lang if lang in ("pt", "en", "es") else "pt", title
 
 
-def render(lang: str, eyebrow: str, title: str):
+def shot_path(key: str, lang: str):
+    """Ecrã real da página de produto, ou None (só texto)."""
+    name = SHOTS.get(key.removeprefix(f"{lang}-"))
+    return ROOT / "public" / "screenshots" / name.format(lang=lang) if name else None
+
+
+def paste_shot(img, path: Path) -> int:
+    """Cola o ecrã à direita, com moldura e cantos redondos. Devolve a largura livre para o título."""
+    from PIL import Image, ImageDraw
+
+    shot = Image.open(path).convert("RGB")
+    tall = shot.height > shot.width
+    width = 330 if tall else 860
+    shot = shot.resize((width, round(shot.height * width / shot.width)), Image.LANCZOS)
+    x, y, b, r = (790, 56, 10, 40) if tall else (640, 96, 3, 16)
+    w, h = shot.width + 2 * b, shot.height + 2 * b
+    mask = Image.new("L", (w * 2, h * 2), 0)
+    ImageDraw.Draw(mask).rounded_rectangle((0, 0, w * 2 - 1, h * 2 - 1), r * 2, fill=255)
+    inner = Image.new("L", (shot.width * 2, shot.height * 2), 0)
+    ImageDraw.Draw(inner).rounded_rectangle((0, 0, shot.width * 2 - 1, shot.height * 2 - 1), (r - b) * 2, fill=255)
+    frame = Image.new("RGB", (w, h), (16, 36, 62) if tall else LINE)
+    frame.paste(shot, (b, b), inner.resize(shot.size, Image.LANCZOS))
+    img.paste(frame, (x, y), mask.resize((w, h), Image.LANCZOS))
+    return x - 62 - 40
+
+
+def render(lang: str, eyebrow: str, title: str, shot: Path | None = None):
     from PIL import Image, ImageDraw
 
     img = Image.new("RGB", (W, H), BG)
@@ -142,11 +174,12 @@ def render(lang: str, eyebrow: str, title: str):
     d.ellipse((64, 176, 78, 190), fill=OK)
     d.ellipse((58, 170, 84, 196), outline=OK_SOFT, width=4)
     d.text((98, 183), eyebrow, font=load("inter-latin", 28, 600), fill=INK2, anchor="lm")
+    room = paste_shot(img, shot) if shot else 1000
     # título (encolhe até caber em 4 linhas)
     for size in (68, 62, 56, 50, 46, 42):
         f = load("manrope-latin", size, 800)
-        lines = wrap(d, title, f, 1000)
-        if len(lines) <= 4:
+        lines = wrap(d, title, f, room)
+        if len(lines) <= 4 and all(d.textlength(ln, font=f) <= room for ln in lines):
             break
     lines = lines[:4]
     y = 228
@@ -154,7 +187,7 @@ def render(lang: str, eyebrow: str, title: str):
         d.text((62, y), ln, font=f, fill=INK)
         y += int(size * 1.08)
     # rodapé
-    d.line((64, 548, 1136, 548), fill=LINE, width=2)
+    d.line((64, 548, 62 + room if shot else 1136, 548), fill=LINE, width=2)
     d.text((64, 580), "oficinaos.app", font=load("inter-latin", 26, 600), fill=INK, anchor="lm")
     return img
 
@@ -177,8 +210,11 @@ def pages():
         yield key, lang, EYEBROW.get(section, DEFAULT_EYEBROW)[lang], title
 
 
-def digest(lang: str, eyebrow: str, title: str) -> str:
-    return hashlib.sha256(f"{TEMPLATE_VERSION}|{lang}|{eyebrow}|{title}".encode()).hexdigest()[:10]
+def digest(lang: str, eyebrow: str, title: str, shot: Path | None = None) -> str:
+    h = hashlib.sha256(f"{TEMPLATE_VERSION}|{lang}|{eyebrow}|{title}".encode())
+    if shot:
+        h.update(shot.read_bytes())  # ecrã novo → imagem nova
+    return h.hexdigest()[:10]
 
 
 def built_pages() -> list:
@@ -209,7 +245,7 @@ def main() -> None:
     if "--check" in sys.argv:
         bad = []
         for k, lang, eb, t in found:
-            h = digest(lang, eb, t)
+            h = digest(lang, eb, t, shot_path(k, lang))
             entry = manifest.get(k, {})
             if entry.get("hash") != h or entry.get("file") != f"{k}-{h}.jpg" or not (OUT / f"{k}-{h}.jpg").is_file():
                 bad.append(k)
@@ -232,10 +268,11 @@ def main() -> None:
     retired = dict(manifest.get("_retired", {}))
     new = {}
     for key, lang, eyebrow, title in found:
-        h = digest(lang, eyebrow, title)
+        shot = shot_path(key, lang)
+        h = digest(lang, eyebrow, title, shot)
         name = f"{key}-{h}.jpg"
         if not (OUT / name).exists():
-            render(lang, eyebrow, title).save(OUT / name, quality=86, optimize=True, progressive=True)
+            render(lang, eyebrow, title, shot).save(OUT / name, quality=86, optimize=True, progressive=True)
         new[key] = {"file": name, "hash": h, "title": title}
         retired.pop(name, None)
     live = {v["file"] for v in new.values()}

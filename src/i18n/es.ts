@@ -208,7 +208,7 @@ export const t: Copy = {
       },
       {
         title: "La Cloud es opcional",
-        desc: "Los módulos Pro, las cuentas de OficinaOS Cloud y el envío de logs del Diag usan nuestros servidores. Solo se usan si la tienda (o el cliente, en el Diag) los activa.",
+        desc: "Los módulos Pro, las cuentas en OficinaOS Cloud, la IA y los avisos de errores del Diag usan nuestros servidores. Solo se usan si la tienda (o quien usa el Diag) los activa.",
       },
       {
         title: "Extras declarados",
@@ -233,9 +233,24 @@ export const t: Copy = {
         what: "La conversación reciente y los datos públicos de la ficha de la empresa — las conversaciones quedan guardadas en la Cloud y se borran 90 días después de la última actividad",
       },
       {
+        name: "Asistente IA y análisis del Diag",
+        to: "OficinaOS Cloud → proveedor de IA de la Cloud (actualmente Marin, EE. UU.)",
+        what: "Los datos del diagnóstico, los registros de fallos y lo que se escribe en la conversación, incluidos los nombres de los contactos. Los números de teléfono y la dirección de casa se quedan en el programa",
+      },
+      {
+        name: "Avisos de errores del Diag",
+        to: "Servidores OficinaOS (Oracle Cloud, Japón) y GitHub (EE. UU.), en un repositorio privado",
+        what: "Solo con autorización: el error, la versión del programa y el modelo y sistema del móvil. Nunca el IMEI, cuentas, contactos ni conversaciones",
+      },
+      {
+        name: "Actualizaciones y archivos que descarga el Diag",
+        to: "GitHub, OficinaOS Cloud, Samsung y BRouter (mapas de OpenStreetMap)",
+        what: "La petición del archivo y la dirección IP; en el sistema de un Samsung, también el modelo y la región; en los mapas, solo la zona amplia, nunca la dirección",
+      },
+      {
         name: "Envío de log del Diag",
         to: "Servidores de OficinaOS (Oracle Cloud, Japón — transferencia amparada por la decisión de adecuación de la UE 2019/419)",
-        what: "Solo al pulsar «Enviar log»: el final del archivo diag.log",
+        what: "Solo al pulsar «Enviar el registro al soporte»: el final del archivo diag.log",
       },
       {
         name: "Instalaciones Coruja / TV Bela (por el Diag)",
@@ -1014,13 +1029,14 @@ export const t: Copy = {
     diag: {
       title: "OficinaOS Diag",
       subtitle:
-        "La herramienta Windows gratuita que lee cualquier Android o iPhone por cable — el scan local es siempre gratis; el envío a la tienda y los informes IA son módulos Pro.",
+        "La herramienta Windows gratuita que lee Android e iPhone por cable. La lectura es siempre gratis; la IA, Coruja y el envío a la tienda son opcionales.",
       sections: [
         {
           heading: "Instalación",
           paragraphs: [
-            "El Diag se distribuye como ZIP portátil en GitHub, gratis. Todavía no está en la Microsoft Store: el envío espera la aprobación de Microsoft.",
-            "Descarga el zip, extrae la carpeta entera (el exe necesita los archivos de al lado) y ejecuta OficinaDiag.exe — Windows puede mostrar el aviso SmartScreen en la primera ejecución: «Más información» → «Ejecutar de todas formas».",
+            "El Diag se distribuye como ZIP portátil, gratis.",
+            "Descarga el zip, extrae la carpeta completa (el programa necesita los archivos que vienen al lado) y abre OficinaDiag.exe. Windows puede mostrar el aviso SmartScreen la primera vez: «Más información» → «Ejecutar de todas formas».",
+            "¿Tienes la v0.4.0? Descarga el zip nuevo y extráelo en una carpeta nueva: el botón de actualizar de esa versión tiene un error. A partir de la v0.5.0, el programa avisa en Inicio cuando hay una versión nueva.",
           ],
           links: [
             { label: "ZIP portable (GitHub)", href: DIAG_ZIP_URL },
@@ -1028,17 +1044,17 @@ export const t: Copy = {
           ],
         },
         {
-          heading: "Idioma y temas",
+          heading: "Perfiles, idiomas y temas",
           paragraphs: [
-            "Diag habla portugués e inglés — el idioma se elige en Opciones (⚙) y se guarda junto al exe.",
-            "Tres temas a elegir: Terminal (el estilo retro original), Windows 95 y Moderno. La elección se guarda y se aplica al instante.",
+            "En el primer uso eliges el idioma (portugués, inglés, español o francés) y el perfil: Personal, para tu móvil; Mostrador, para atender; Técnico, que abre el Banco técnico. Todo se cambia después en los ajustes.",
+            "El tema puede ser claro, oscuro o igual al de Windows.",
           ],
           links: [],
         },
         {
           heading: "Lo que lee el scan — gratis",
           paragraphs: [
-            "Conecta el móvil por cable USB y el scan corre 100% en el PC — no se envía nada a ningún lado:",
+            "Conecta el móvil por cable USB. La lectura se hace en el PC y, por sí sola, no envía nada fuera de él:",
           ],
           table: {
             head: ["Datos", "Android", "iPhone/iPad"],
@@ -1063,10 +1079,33 @@ export const t: Copy = {
           links: [],
         },
         {
+          heading: "Comprobar espionaje (Android)",
+          paragraphs: [
+            "El programa busca apps espía conocidas sin necesitar internet, también por la firma de quien las hizo. Las apps de localización y de control parental aparecen aparte.",
+            "Si encuentra alguna, dice qué hacer después y quién puede ayudar. El resultado se queda en la pantalla: no entra en informes ni va a la Cloud. No encontrar nada no garantiza que el móvil esté libre de vigilancia.",
+          ],
+          links: [],
+        },
+        {
+          heading: "El móvil no enciende",
+          paragraphs: [
+            "Desde Inicio, el programa escucha el cable y dice si el ordenador detecta el móvil, si la conexión falla o en qué modo de servicio está. Trae guías para Samsung Download, iPhone en recuperación y en DFU y Android en Fastboot. No envía nada al móvil.",
+          ],
+          links: [],
+        },
+        {
+          heading: "Asistente IA y Coruja",
+          paragraphs: [
+            "Escribe lo que necesitas, por ejemplo «instala Coruja» o «la batería se acaba rápido». El asistente lee el móvil, explica lo que encontró y hace los pasos contigo. Pide autorización antes de cambiar el móvil, y vuelve a pedirla cuando un paso borra datos.",
+            "Coruja convierte un móvil con Android 9 o posterior en un teléfono sencillo para personas mayores. Para instalarla hace falta un vale o el Diag conectado a una tienda.",
+          ],
+          links: [],
+        },
+        {
           heading: "Exportar e historial",
           paragraphs: [
-            "Cada scan puede exportarse como informe HTML (estética retro, imprimible → PDF para entregar al cliente) y como JSON bruto con todos los datos.",
-            "El historial queda en el PC (%APPDATA%\\OficinaDiag) — permite comparar la salud de la batería de un equipo a lo largo del tiempo, útil en garantías y usados.",
+            "Cada diagnóstico se exporta como informe HTML, para imprimir o guardar en PDF, y como JSON con todos los datos. También hay informe para la aseguradora y etiqueta para el aparato.",
+            "En Entregar, el programa compara la lectura actual con la anterior del mismo móvil. El historial se queda en el PC (%APPDATA%\\OficinaDiag).",
           ],
           links: [],
         },
@@ -1092,18 +1131,19 @@ export const t: Copy = {
           links: [],
         },
         {
-          heading: "Informe IA — módulo ai-reports",
+          heading: "Análisis completo con IA",
           paragraphs: [
-            "Con el módulo activo, los datos técnicos brutos del scan se transforman en un informe en lenguaje sencillo para el cliente — «la batería está al 78% de la capacidad original, se recomienda sustituirla».",
-            "La generación corre en OficinaOS Cloud con la clave del servidor — nada corre en el PC del cliente y los datos no se usan para entrenar modelos.",
+            "Los datos técnicos se convierten en un informe en lenguaje sencillo para el cliente. Es un módulo Pro. En la oferta de Navidad son 3 análisis al día en cada ordenador, sin cuenta, hasta el 16/01/2027 o hasta agotar la oferta.",
+            "El análisis se hace en el servidor OficinaOS y con un proveedor externo de IA. Los registros de fallos pueden contener nombres de usuario y de carpetas, por eso el programa avisa y pide confirmación antes de enviar.",
           ],
           links: [],
         },
         {
           heading: "Privacidad",
           paragraphs: [
-            "El scan es 100% local por defecto — nada sale del PC sin que el usuario elija «Enviar a la tienda» o «Informe IA». El destino es siempre el servidor OficinaOS, nunca terceros.",
-            "En caso de problemas, el botón «Enviar log» envía el final del archivo diag.log (solo líneas técnicas de la app) para análisis — también opt-in, nada automático.",
+            "La lectura y las pruebas se hacen en el PC. El programa se conecta a internet para buscar versiones nuevas y para descargar lo que pediste, como Coruja, mapas o el sistema de un Samsung.",
+            "Cuando usas la IA, los datos del diagnóstico y la conversación van al servidor OficinaOS y a un proveedor externo de IA. Los nombres que escribas van en la conversación; los números de los contactos y la dirección de casa se quedan en el programa.",
+            "En el primer uso, el programa pregunta si puede enviar avisos de errores: llevan el error y el modelo del móvil, nunca el IMEI, cuentas, contactos o conversaciones. Se cambia en los ajustes. El botón «Enviar el registro al soporte» solo envía cuando lo pulsas.",
           ],
           links: [],
         },
@@ -1116,7 +1156,7 @@ export const t: Copy = {
               ["Android no aparece", "¿«Depuración USB» activa en opciones de desarrollador? ¿Prompt de autorización aceptado en el móvil?"],
               ["iPhone no aparece", "¿«Confiar en este ordenador» aceptado? ¿Driver Apple instalado (iTunes/Apple Devices)? ¿App Fotos cerrada?"],
               ["El scan falla a medias", "Mantener la pantalla del móvil desbloqueada y despierta durante el scan"],
-              ["Dudas persistentes", "Archivo %APPDATA%\\OficinaDiag\\diag.log — o botón «Enviar log» en la app"],
+              ["Dudas persistentes", "Archivo %APPDATA%\\OficinaDiag\\diag.log — o botón «Enviar el registro al soporte» en la app"],
             ],
           },
           paragraphs: [],
@@ -2033,7 +2073,7 @@ export const t: Copy = {
       },
       diag: {
         title: "Diagnóstico por cable, con informe",
-        text: "App gratis para Windows que lee Android e iPhone por USB: batería, pantalla, sensores y almacenamiento.",
+        text: "App Windows gratuita que lee Android e iPhone por cable, explica los problemas y ayuda a resolverlos, con un Asistente IA.",
         battery: "Salud de la batería",
         cycles: "ciclos",
       },
@@ -2178,50 +2218,226 @@ export const t: Copy = {
       cancelled: "Cancelado",
     },
   },
+  corujaPage: {
+    metaTitle: "Coruja: el móvil sencillo para los abuelos",
+    metaDesc: "Coruja convierte un Android en un móvil sencillo para personas mayores: letras grandes, caras de la familia, avisos de medicinas y menú Familia.",
+    navLabel: "Coruja, el móvil de los abuelos",
+    hero: {
+      label: "Coruja",
+      title: "Un móvil que los abuelos pueden usar",
+      subtitle: "Coruja cambia la pantalla de un móvil Android por botones grandes, con las caras de la familia al principio. Se llama con un toque, y el móvil habla en español.",
+      cta: "Instalar con el Diag",
+      ctaSecondary: "Ver el menú Familia",
+      note: "Android 9 o posterior. Habla español, portugués e italiano.",
+    },
+    homeAlt: "Pantalla inicial de Coruja en portugués: hora y fecha en grande, tres contactos con cara y botones para llamar, fotos, preguntar, radio, cámara y más cosas.",
+    daily: {
+      title: "Para quien lo usa cada día",
+      lead: "Cada pantalla hace una sola cosa, con letras grandes y un botón para volver al inicio. Las imágenes son de la versión en portugués.",
+      items: [
+        {
+          img: "chamada",
+          title: "Llamar y contestar",
+          text: "Se toca la cara de la persona y empieza la llamada. La pantalla muestra con quién se habla y tiene un botón grande para colgar.",
+          alt: "Pantalla de llamada de Coruja, con el nombre Ana, el altavoz y el botón rojo para colgar.",
+        },
+        {
+          img: "medicamento",
+          title: "Tomar las medicinas",
+          text: "A la hora indicada, el aviso ocupa toda la pantalla y habla. Se responde que ya está o se pide que avise más tarde.",
+          alt: "Aviso de medicina de Coruja, con los botones para confirmar o avisar después.",
+        },
+        {
+          img: "perguntar",
+          title: "Preguntar en voz alta",
+          text: "Qué hora es, qué día es, qué tiempo hará o qué dicen las noticias. Basta con tocar y hablar. El tiempo y las noticias necesitan internet.",
+          alt: "Pantalla Preguntar de Coruja, con el botón verde para tocar y hablar.",
+        },
+        {
+          img: "mais",
+          title: "Y algunas cosas más",
+          text: "Fotos de la familia, radio, cámara, lupa con luz, un internet simplificado y MI CASA.",
+          alt: "Segunda página de Coruja, con cámara, lupa, internet, mi casa y YouTube.",
+        },
+      ],
+    },
+    safe: {
+      title: "Lo que ayuda a proteger",
+      items: [
+        {
+          title: "Urgencia",
+          text: "El botón URGENCIA llama al contacto de urgencia. Antes de llamar cuenta tres segundos, para poder cancelar un toque sin querer.",
+        },
+        {
+          title: "Mi casa",
+          text: "Muestra a qué distancia está la casa y hacia dónde, y la dirección en letras grandes para pedir ayuda en la calle. También avisa a la familia de dónde está la persona, por SMS.",
+        },
+        {
+          title: "Webs falsas",
+          text: "El internet de Coruja rechaza webs conocidas por imitar a bancos, correos o la administración. Ayuda, pero no detecta todas las estafas.",
+        },
+        {
+          title: "Difícil de estropear",
+          text: "Nadie desinstala la aplicación ni cambia el idioma sin querer. La pantalla vuelve siempre al inicio.",
+        },
+      ],
+      note: "Coruja es una ayuda. No sustituye al 112, a un dispositivo médico ni a la compañía de alguien.",
+    },
+    family: {
+      title: "El menú Familia",
+      lead: "Es la pantalla donde la familia cambia los contactos y elige lo que aparece. Está en el propio móvil, sin cuenta ni internet.",
+      alt: "Menú Familia de Coruja en portugués, con la protección activa, el aviso para poner el número secreto y los contactos de la familia.",
+      contactAlt: "Pantalla para cambiar un contacto de Coruja, con las opciones de pantalla inicial, urgencia, contestar automáticamente, fotos y ubicación.",
+      steps: [
+        {
+          title: "Abrirlo",
+          text: "En la pantalla inicial, pulsa la tarjeta oscura de la hora y mantén el dedo cuatro segundos. El menú se abre solo.",
+        },
+        {
+          title: "Poner el número secreto",
+          text: "Es lo primero que hay que hacer. Toca «Poner el número secreto» y elige cuatro números. Sin él, cualquiera abre el menú y no se pueden cambiar los contactos. Guárdalo en un lugar seguro: tres errores seguidos bloquean el menú durante un tiempo.",
+        },
+        {
+          title: "Cambiar los contactos",
+          text: "En los contactos de la familia, añade a una persona con nombre, número y foto. Los tres primeros son las caras de la pantalla inicial.",
+        },
+        {
+          title: "Elegir lo que puede hacer cada uno",
+          text: "Cada contacto tiene botones para activar o desactivar, explicados en la lista de abajo.",
+        },
+        {
+          title: "Elegir los botones del móvil",
+          text: "En «Funciones», muestra u oculta la radio, el banco, internet y YouTube. Ahí también se quita la voz al tocar los botones, se pone el móvil en silencio durante una hora y se prueba el aviso de medicina.",
+        },
+        {
+          title: "Conectar a una red wifi",
+          text: "Toca «Abrir Ajustes de Android» y elige la red. Al terminar, vuelve a Coruja.",
+        },
+      ],
+      optsTitle: "Las opciones de cada contacto",
+      opts: [
+        {
+          title: "Aparece en la pantalla inicial",
+          text: "La cara queda al principio y se llama con un toque.",
+        },
+        {
+          title: "Es el contacto de urgencia",
+          text: "Es la persona a la que llama el botón de urgencia.",
+        },
+        {
+          title: "Contesta automáticamente",
+          text: "Cuando llama esta persona, el móvil lo dice en voz alta y contesta solo. Actívalo solo para alguien de confianza de quien lo usa.",
+        },
+        {
+          title: "Las fotos que envía van al marco",
+          text: "Las fotos enviadas por MMS aparecen en FOTOS. Depende del operador, así que conviene probarlo.",
+        },
+        {
+          title: "Puede pedir la ubicación",
+          text: "Esta persona envía un SMS con la palabra ONDE y recibe la posición del móvil.",
+        },
+      ],
+      locTitle: "Antes de activar la ubicación",
+      loc: "Habla con la persona que va a usar el móvil y actívala solo si está de acuerdo. Cada respuesta es un SMS que paga su tarjeta, como máximo una por contacto cada cinco minutos y diez al día. Las peticiones quedan visibles en el menú Familia durante 30 días.",
+      outTitle: "Quitar Coruja",
+      out: "Al final del menú Familia, toca «Quitar la protección» y escribe LIBERAR. El móvil vuelve a la normalidad y ya puedes desinstalar la aplicación.",
+    },
+    install: {
+      title: "Cómo se instala",
+      lead: "Se instala por cable, con OficinaOS Diag en un ordenador Windows. Puede ser en casa o en una tienda.",
+      steps: [
+        {
+          title: "Prepara el móvil",
+          text: "Tiene que tener Android 9 o posterior y estar sin cuentas, incluida la de Google. En un móvil ya usado, eso puede obligar a restaurarlo de fábrica, lo que borra todo. Guarda antes las fotos y los contactos.",
+        },
+        {
+          title: "Pídeselo al Asistente IA",
+          text: "Abre el Diag, conecta el cable y escribe «instala Coruja». El asistente mira si el móvil sirve, propone qué desactivar e instala. Siempre pide autorización antes de cambiar el móvil.",
+        },
+        {
+          title: "Di quién es la familia",
+          text: "Durante la conversación indicas los contactos, la dirección de casa y quién puede recibir la ubicación. Los números y la dirección se quedan en el programa y en el móvil: no se envían a la IA.",
+        },
+        {
+          title: "Pruébalo antes de entregarlo",
+          text: "Haz una llamada, escucha la voz y abre el menú Familia para poner el número secreto.",
+        },
+      ],
+      price: "Para instalarla hace falta un vale o el Diag conectado a una tienda. El precio se acuerda con la tienda.",
+      cta: "Conocer el Diag",
+    },
+    faq: {
+      title: "Preguntas frecuentes",
+      items: [
+        {
+          q: "¿Qué móviles sirven?",
+          a: "Móviles con Android 9 o posterior. En iPhone no se puede. El Diag dice enseguida si el móvil conectado sirve.",
+        },
+        {
+          q: "¿Necesita internet?",
+          a: "Para llamadas, avisos de medicinas, fotos guardadas y lupa, no. La radio, el tiempo, las noticias, internet y las actualizaciones sí.",
+        },
+        {
+          q: "¿Los datos de la familia van a algún sitio?",
+          a: "Los contactos, las fotos y la dirección se quedan en el móvil. La ubicación solo sale por SMS, para los contactos que la familia ha autorizado.",
+        },
+        {
+          q: "¿El móvil se queda sin bloqueo de pantalla?",
+          a: "Sí. Coruja quita el código de la pantalla para que la persona no se quede bloqueada. Por eso, no dejes en el móvil datos que no quieras que vea quien lo coja.",
+        },
+        {
+          q: "¿Y si olvido el número secreto?",
+          a: "El menú Familia no se abre sin él. Si nadie lo sabe, solo queda restaurar el móvil de fábrica, lo que borra todo.",
+        },
+      ],
+    },
+    diagLink: "Ver la página de Coruja",
+  },
   diagPage: {
     metaTitle: "OficinaOS Diag — diagnóstico de móviles por cable, gratis",
     metaDesc:
-      "App Windows gratuita que lee Android e iPhone por USB: batería, pantalla, táctil y sensores, con informe HTML/JSON. Sin cuenta ni internet.",
+      "App Windows gratuita que lee Android e iPhone por cable, explica los problemas en lenguaje sencillo y guarda el antes y el después. Con Asistente IA.",
     hero: {
       label: "OficinaOS Diag",
       title: "Conecta el cable. El informe se escribe solo.",
       subtitle:
-        "App Windows gratuita que lee cualquier Android o iPhone por USB: batería, pantalla y táctil, sensores y almacenamiento. Todo se ejecuta en el PC, sin cuenta.",
+        "App Windows gratuita que lee Android e iPhone por USB, muestra lo que está bien y lo que necesita atención, y ayuda a resolverlo. La lectura se hace en el PC, sin cuenta.",
       cta: "Descargar para Windows",
       ctaSecondary: "Ver un informe de ejemplo",
       note: "Windows 10/11 · gratis · sin cuenta · código abierto (MIT)",
-      frameTitle: "Escaneo USB",
+      frameTitle: "Diagnóstico",
       frameCaption:
-        "Recreación ilustrativa de un escaneo de OficinaOS Diag con datos de ejemplo: un iPhone 13 conectado por USB, las pruebas completándose y el informe listo para exportar.",
-      device: "iPhone 13 · 128 GB",
-      connected: "Conectado por USB",
-      trusted: "«Confiar en este ordenador» aceptado",
-      tests: [
-        ["Identificación", "iOS 18.1 · número de serie leído"],
-        ["Batería", "87 % de capacidad · 412 ciclos"],
-        ["Almacenamiento y RAM", "56,6 de 128 GB usados"],
-        ["Sensores", "4 de 4 responden"],
-        ["Pantalla y táctil", "0 píxeles muertos · 1 zona muerta"],
-        ["Activación y operador", "Activado"],
+        "Pantalla de diagnóstico de OficinaOS Diag con datos de ejemplo: un Samsung Galaxy S21 con una zona de la pantalla sin respuesta, la batería al 87 % y el Asistente IA al lado.",
+    },
+    shots: {
+      title: "El programa por dentro",
+      lead: "Pantallas reales de la versión actual, con datos de ejemplo en portugués.",
+      items: [
+        { img: "coruja", title: "Instalar Coruja", text: "Convierte un Android en un móvil sencillo y seguro para los abuelos. El Asistente IA prepara, instala y configura; tú confirmas los pasos importantes.", alt: "Página de instalación de Coruja en OficinaOS Diag, con la pantalla de Coruja a la izquierda y el botón para instalar con la IA." },
+        { img: "entregar", title: "Antes y después de la reparación", text: "El Diag vuelve a medir y compara con la lectura anterior. Solo da por confirmado lo que muestran las dos lecturas.", alt: "Página de entrega de OficinaOS Diag, con la tabla que compara la lectura anterior con la actual." },
+        { img: "naoliga", title: "El móvil no enciende", text: "El programa escucha el cable y dice si el ordenador detecta el móvil, en qué modo está y qué probar, por orden.", alt: "Página «El móvil no enciende» de OficinaOS Diag, con el resultado del cable y los pasos que probar." },
       ],
-      reportReady: "Informe listo",
-      export: "Exportar HTML · JSON",
     },
     caps: {
-      title: "Lo que hace el Diag — gratis, siempre",
-      lead: "Sin cuenta y sin servidor: el escaneo se ejecuta 100 % en el PC. Dos extras opcionales lo conectan con quien repara.",
+      title: "Lo que hace el Diag",
+      lead: "La lectura y las herramientas son gratis, sin cuenta, y se ejecutan en el PC. La IA y la conexión con quien repara son opcionales.",
       free: [
-        { title: "Escaneo por USB", text: "Modelo, número de serie, versión del sistema, batería (nivel, temperatura, ciclos y capacidad real frente a la de diseño), almacenamiento, RAM y sensores." },
-        { title: "Prueba de pantalla y táctil", text: "La app sirve una página de prueba en la red local — en Android se abre sola, en iPhone se lee un código QR. Los píxeles muertos y las zonas táctiles muertas quedan en el informe." },
-        { title: "Informe HTML y JSON", text: "Cada escaneo exporta un informe imprimible (sirve como PDF para entregar al cliente) y el JSON en bruto con todos los datos." },
-        { title: "Historial en el PC", text: "Los escaneos anteriores se guardan en local — compara la salud de la batería del mismo equipo a lo largo del tiempo, útil en garantías y usados." },
-        { title: "Android e iPhone", text: "Android con adb ya incluido (nada que instalar en el PC). iPhone e iPad con el driver USB de Apple." },
-        { title: "Portugués e inglés, tres temas", text: "Terminal (el aspecto retro original), Windows 95 y Moderno. La elección se guarda." },
+        { title: "Lectura por cable", text: "Batería, almacenamiento, temperatura, seguridad, sistema y fallos registrados, parte por parte y en lenguaje sencillo. Lo que no se pudo leer aparece como no leído, nunca como bueno." },
+        { title: "Prueba de pantalla y táctil", text: "La prueba se hace en el propio móvil: en Android se abre sola, en iPhone se lee un código QR. Los defectos quedan en el informe." },
+        { title: "El móvil no enciende", text: "Dice si el ordenador detecta el móvil y en qué modo está, con guías para los modos de servicio de Samsung, iPhone y Android." },
+        { title: "Comprobar espionaje", text: "En un Android, busca apps espía conocidas sin necesitar internet y dice qué hacer después. El resultado se queda en la pantalla." },
+        { title: "Reparar y entregar", text: "Propone el mantenimiento que se puede hacer con seguridad y vuelve a medir para comparar el antes y el después." },
+        { title: "Informes e historial", text: "Informe para el cliente en HTML, para imprimir o guardar en PDF, datos en JSON, informe para la aseguradora y etiqueta. El historial se queda en el PC." },
+        { title: "Banco técnico", text: "Pantalla del Android en el PC, gestor de aplicaciones, prueba de esfuerzo e instalación del sistema oficial en Samsung, conservando los datos o borrándolo todo." },
+        { title: "Tres perfiles", text: "Personal, Mostrador y Técnico muestran solo lo que cada uno necesita. Se puede cambiar en cualquier momento." },
+        { title: "Cuatro idiomas, claro y oscuro", text: "Portugués, inglés, español y francés, con tema claro, oscuro o igual al de Windows." },
       ],
-      proTitle: "Con el Pro de quien repara",
+      proTitle: "Con IA y con quien repara",
       pro: [
-        { title: "Enviar a quien repara", text: "El cliente hace el escaneo en casa, escribe el código que le dieron y el diagnóstico llega a OficinaOS como pre-check." },
-        { title: "Informe en lenguaje sencillo", text: "Los datos técnicos se convierten en un texto claro para el cliente — «la batería está al 78 % de su capacidad original, se recomienda sustituirla»." },
+        { title: "Asistente IA", text: "Escribe lo que pasa y el asistente lee el móvil, explica lo que encontró y propone el paso siguiente. Pide autorización antes de cambiar el móvil." },
+        { title: "Instalar Coruja", text: "Limpieza, instalación, contactos y dirección de casa, todo en una conversación. Hace falta un vale o la conexión con una tienda." },
+        { title: "Análisis completo con IA", text: "Los datos técnicos se convierten en un texto claro para el cliente. Oferta de Navidad: 3 análisis al día en cada ordenador, sin cuenta, hasta el 16/01/2027 o hasta agotar la oferta." },
+        { title: "Enviar a quien repara", text: "El cliente hace el diagnóstico en casa, escribe el código que le dieron y llega a OficinaOS como pre-check." },
       ],
       proBadge: "Pro",
     },
@@ -2287,7 +2503,7 @@ export const t: Copy = {
         },
       ],
       jsonTitle: "JSON en bruto (extracto ilustrativo)",
-      exportNote: "En el Diag: Exportar → HTML (imprimible) o JSON.",
+      exportNote: "En el Diag: Entregar, Informe de diagnóstico, Exportar.",
     },
     integration: {
       title: "Del sofá del cliente al banco de trabajo",
@@ -2337,12 +2553,13 @@ export const t: Copy = {
     faq: {
       title: "Preguntas frecuentes",
       items: [
-        { q: "¿El Diag es gratis de verdad?", a: "Sí. El escaneo, la prueba de pantalla y táctil, la exportación y el historial son gratis, sin cuenta y sin límite. El código es abierto (MIT). Solo el envío a quien repara y el informe en lenguaje sencillo son módulos Pro — y los activa quien repara, no el cliente." },
-        { q: "¿Necesita internet?", a: "No. El escaneo se ejecuta 100 % en el PC. Solo se conecta si el usuario elige «Enviar a la tienda», «Informe IA» o «Enviar log» — y el destino es siempre el servidor de OficinaOS." },
+        { q: "¿El Diag es gratis de verdad?", a: "Sí. La lectura, las pruebas, la exportación, el historial y las herramientas del Banco técnico son gratis, sin cuenta y sin límite, y el código es abierto (MIT). El Asistente IA, la instalación de Coruja y el envío a quien repara son opcionales y pueden tener coste o necesitar un vale o una tienda. Hasta el 16/01/2027 hay una oferta de análisis con IA sin cuenta." },
+        { q: "¿Necesita internet?", a: "La lectura y las pruebas se hacen en el ordenador y en la red local. El programa se conecta a internet para buscar versiones nuevas, para usar la IA, para enviar un diagnóstico o un log, para enviar avisos de errores si lo autorizas, y para descargar lo que pediste, como Coruja, el mapa para el camino a casa o el sistema de un Samsung." },
         { q: "¿Funciona en Mac o Linux?", a: "No: el Diag es una app de Windows (10 u 11). El móvil puede ser Android, iPhone o iPad." },
-        { q: "¿Está en la Microsoft Store?", a: "Todavía no. Por ahora se distribuye como ZIP portátil en GitHub. Como el ejecutable aún no tiene firma de código, Windows puede mostrar el aviso SmartScreen la primera vez: «Más información» → «Ejecutar de todas formas»." },
+        { q: "¿Cómo se instala?", a: "Descarga el ZIP de esta página, extrae la carpeta completa y abre OficinaDiag.exe. Como el ejecutable aún no tiene firma de código de Windows, puede aparecer el aviso SmartScreen la primera vez: «Más información» → «Ejecutar de todas formas»." },
+        { q: "Ya tengo la v0.4.0. ¿Cómo actualizo?", a: "Descarga el ZIP nuevo y extráelo en una carpeta nueva. El botón de actualizar de la v0.4.0 tiene un error y vuelve a la versión antigua." },
         { q: "No detecta el móvil. ¿Y ahora?", a: "Comprueba que el cable es de datos (no solo de carga) y prueba otro puerto USB. Android: «Depuración USB» activada y la autorización aceptada en el móvil. iPhone: «Confiar en este ordenador» aceptado, driver de Apple instalado y la app Fotos cerrada. Mantén la pantalla desbloqueada durante el escaneo." },
-        { q: "¿Se guardan los datos del móvil?", a: "Solo en tu PC, en el historial local del Diag. No se envían a nadie sin una acción tuya, y la IA (cuando se usa) no entrena modelos con ellos." },
+        { q: "¿Se guardan los datos del móvil?", a: "El historial se queda en tu PC. Cuando usas la IA, los datos del diagnóstico, los registros de fallos y lo que escribas van a nuestro servidor y a un proveedor externo de IA. Los números de teléfono de los contactos y la dirección de casa no se envían a la IA. Si autorizas los avisos de errores, llevan el error y el modelo del móvil, nunca el IMEI, cuentas, contactos o conversaciones." },
       ],
     },
     download: {
@@ -2361,7 +2578,7 @@ export const t: Copy = {
       ],
       source: "Código fuente en GitHub",
       docs: "Documentación completa del Diag",
-      store: "Todavía no está en la Microsoft Store.",
+      store: "ZIP oficial, con actualizaciones firmadas.",
     },
     productLink: "Conocer OficinaOS Diag",
     docsLink: "Documentación completa",
