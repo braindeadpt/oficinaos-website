@@ -56,6 +56,10 @@ Cloudflare credential (wrangler.toml/jsonc carries the routes; the
 workflow builds + type-checks on every push/PR but does not deploy.
 `site`/`base` in `astro.config.mjs` already point at the domain.
 
+Every push to `main` is also built and published by Cloudflare Workers Builds.
+The Diag download page reads the latest GitHub release at build time, so a new
+Diag release only shows up after the next build of `main`.
+
 ## License
 
 MIT — see [LICENSE](LICENSE). OficinaOS is a fork of
