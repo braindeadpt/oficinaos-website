@@ -1,7 +1,5 @@
 ---
-// Hero de /diag (fase 3) — o momento «uau» da página: telemóvel ligado → testes a encher-se →
-// relatório pronto. Só CSS (transform/opacity, products.css §1), corre uma vez. O estado final
-// (tudo completo) é o estado base: sem JS ou com prefers-reduced-motion vê-se o relatório pronto.
+// Hero de /diag: ecrã real do programa, com dados de exemplo (a legenda acessível está no UiFrame).
 // A janela leva vt-product-diag: morph a partir da célula Diag do bento da home.
 import type { Copy } from "../../i18n/pt";
 import type { Locale } from "../../i18n/utils";
@@ -15,7 +13,6 @@ interface Props {
 }
 const { t, locale } = Astro.props;
 const h = t.diagPage.hero;
-const check = '<path d="m5 13 4 4L19 7"/>';
 ---
 
 <section data-product="diag" class="product-hero relative isolate overflow-x-clip" aria-labelledby="diag-hero-title">
@@ -54,50 +51,9 @@ const check = '<path d="m5 13 4 4L19 7"/>';
       </p>
     </div>
 
-    <div class="product-stage min-w-0 xl:-mr-16">
+    <div class="product-stage min-w-0">
       <UiFrame appName="OficinaOS Diag" title={h.frameTitle} product="diag" caption={h.frameCaption} vt="vt-product-diag">
-        <div class="dg-scan p-4 text-sm sm:p-5" aria-hidden="true">
-          <div class="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-lg border border-border bg-surface-2 p-3">
-            <span class="grid h-10 w-10 shrink-0 place-items-center rounded-md bg-product-soft text-on-product-soft">
-              <Icon name="smartphone" class="h-5 w-5" />
-            </span>
-            <span class="min-w-0 flex-1">
-              <span class="block font-semibold text-text">{h.device}</span>
-              <span class="block text-xs text-text-muted">{h.trusted}</span>
-            </span>
-            <span class="inline-flex items-center gap-1.5 rounded-full bg-success-soft px-2.5 py-1 text-xs font-semibold text-on-success-soft">
-              <span class="dg-dot h-2 w-2 rounded-full bg-current"></span>
-              {h.connected}
-            </span>
-          </div>
-
-          <ol role="list" class="mt-4 divide-y divide-border rounded-lg border border-border">
-            {
-              h.tests.map(([name, result]) => (
-                <li class="dg-test grid grid-cols-[1.25rem_minmax(0,1fr)] items-center gap-x-3 gap-y-1.5 px-3 py-2.5 sm:grid-cols-[1.25rem_minmax(0,11rem)_minmax(0,1fr)]">
-                  <span class="dg-ok grid h-5 w-5 place-items-center rounded-full bg-product text-on-product">
-                    <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" set:html={check} />
-                  </span>
-                  <span class="truncate font-medium text-text">{name}</span>
-                  <span class="col-start-2 min-w-0 sm:col-start-3">
-                    <span class="block h-1.5 overflow-hidden rounded-full bg-border">
-                      <span class="dg-fill block h-full w-full rounded-full bg-product" />
-                    </span>
-                    <span class="dg-res num mt-1 block truncate text-xs text-text-muted">{result}</span>
-                  </span>
-                </li>
-              ))
-            }
-          </ol>
-
-          <div class="dg-ready mt-4 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-product bg-product-soft px-3.5 py-3 text-on-product-soft">
-            <span class="inline-flex items-center gap-2 font-semibold">
-              <Icon name="clipboard" class="h-4 w-4" />
-              {h.reportReady}
-            </span>
-            <span class="text-xs font-semibold">{h.export}</span>
-          </div>
-        </div>
+        <img src={`/screenshots/diag/diagnostico-${locale}.webp`} width="1424" height="821" alt="" class="block h-auto w-full" fetchpriority="high" />
       </UiFrame>
     </div>
   </div>

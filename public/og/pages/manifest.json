@@ -2,6 +2,7 @@
  "_retired": {
   "alternativas-software-oficina-1097b6f7cb.jpg": null,
   "deixar-excel-papel-34b8650977.jpg": null,
+  "diag-01646a6af6.jpg": null,
   "diag-ad4f03631d.jpg": null,
   "docs-926e0125cb.jpg": null,
   "docs-ai-analyst-8d8c8fd71d.jpg": null,
@@ -21,6 +22,7 @@
   "en-7f5b508f31.jpg": null,
   "en-alternativas-software-oficina-f9acb5b516.jpg": null,
   "en-deixar-excel-papel-3e5de313b5.jpg": null,
+  "en-diag-d2f93d1d79.jpg": null,
   "en-diag-e1b14dbae4.jpg": null,
   "en-docs-31af874bca.jpg": null,
   "en-docs-ai-analyst-4e386be851.jpg": null,
@@ -56,6 +58,7 @@
   "es-99f21df2cc.jpg": null,
   "es-alternativas-software-oficina-49f0dc8f1b.jpg": null,
   "es-deixar-excel-papel-cdc930e065.jpg": null,
+  "es-diag-2063304cca.jpg": null,
   "es-diag-fd097267d3.jpg": null,
   "es-docs-02f38bf67a.jpg": null,
   "es-docs-ai-analyst-ef4015f216.jpg": null,
@@ -108,14 +111,19 @@
   "hash": "134dbcf8ca",
   "title": "Antes de pagar uma mensalidade, compare"
  },
+ "coruja": {
+  "file": "coruja-de8517e356.jpg",
+  "hash": "de8517e356",
+  "title": "Um telemóvel que os avós conseguem usar"
+ },
  "deixar-excel-papel": {
   "file": "deixar-excel-papel-e9e0c5b14f.jpg",
   "hash": "e9e0c5b14f",
   "title": "Do papel e do Excel para um programa de gestão"
  },
  "diag": {
-  "file": "diag-01646a6af6.jpg",
-  "hash": "01646a6af6",
+  "file": "diag-844594edd0.jpg",
+  "hash": "844594edd0",
   "title": "Ligue o cabo. O relatório faz o resto."
  },
  "docs": {
@@ -198,14 +206,19 @@
   "hash": "2e19f46101",
   "title": "Before paying a monthly fee, compare"
  },
+ "en-coruja": {
+  "file": "en-coruja-22de3857da.jpg",
+  "hash": "22de3857da",
+  "title": "A phone grandparents can actually use"
+ },
  "en-deixar-excel-papel": {
   "file": "en-deixar-excel-papel-bc9eb04240.jpg",
   "hash": "bc9eb04240",
   "title": "From paper and Excel to management software"
  },
  "en-diag": {
-  "file": "en-diag-d2f93d1d79.jpg",
-  "hash": "d2f93d1d79",
+  "file": "en-diag-d2ba037836.jpg",
+  "hash": "d2ba037836",
   "title": "Plug in the cable. The report writes itself."
  },
  "en-docs": {
@@ -363,14 +376,19 @@
   "hash": "2d1b7c5156",
   "title": "Antes de pagar una cuota mensual, compara"
  },
+ "es-coruja": {
+  "file": "es-coruja-d870c45679.jpg",
+  "hash": "d870c45679",
+  "title": "Un móvil que los abuelos pueden usar"
+ },
  "es-deixar-excel-papel": {
   "file": "es-deixar-excel-papel-e4673ecbaf.jpg",
   "hash": "e4673ecbaf",
   "title": "Del papel y del Excel a un programa de gestión"
  },
  "es-diag": {
-  "file": "es-diag-2063304cca.jpg",
-  "hash": "2063304cca",
+  "file": "es-diag-269f2c0dad.jpg",
+  "hash": "269f2c0dad",
   "title": "Conecta el cable. El informe se escribe solo."
  },
  "es-docs": {

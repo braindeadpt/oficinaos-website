@@ -35,6 +35,7 @@ const columns: { id: string; title: string; links: FLink[] }[] = [
         external: p.external,
         product: p.id,
       })),
+      { label: t.corujaPage.navLabel, href: localeUrl(locale, "/coruja/") },
       // Módulos também vendidos a empresas fora das oficinas (lista de espera).
       { label: t.modulePages.ponto.hero.label, href: localeUrl(locale, "/livro-de-ponto/") },
       { label: t.modulePages.atendimento.hero.label, href: localeUrl(locale, "/atendimento-ia/") },

@@ -208,7 +208,7 @@ export const t: Copy = {
       },
       {
         title: "The Cloud is optional",
-        desc: "Pro modules, OficinaOS Cloud accounts and Diag log uploads use our servers. They are only used if the shop (or the customer, in the Diag) turns them on.",
+        desc: "The Pro modules, OficinaOS Cloud accounts, AI and Diag's error reports use our servers. They are only used if the shop (or whoever uses Diag) turns them on.",
       },
       {
         title: "Declared extras",
@@ -233,9 +233,24 @@ export const t: Copy = {
         what: "The recent conversation and the public fields of the business profile — conversations are stored in the Cloud and deleted 90 days after the last activity",
       },
       {
+        name: "Diag AI Assistant and analyses",
+        to: "OficinaOS Cloud → the Cloud's AI provider (currently Marin, USA)",
+        what: "The diagnostic data, the crash logs and what is typed in the conversation, including contacts' names. Phone numbers and the home address stay in the app",
+      },
+      {
+        name: "Diag error reports",
+        to: "OficinaOS servers (Oracle Cloud, Japan) and GitHub (USA), in a private repository",
+        what: "Only with permission: the error, the app version and the phone's model and system. Never the IMEI, accounts, contacts or conversations",
+      },
+      {
+        name: "Updates and files Diag downloads",
+        to: "GitHub, OficinaOS Cloud, Samsung and BRouter (OpenStreetMap maps)",
+        what: "The file request and the IP address; for a Samsung system, also the model and region; for maps, only the wide area. If you agree to look the home up on Google Maps, the address goes to Google",
+      },
+      {
         name: "Diag log upload",
         to: "OficinaOS servers (Oracle Cloud, Japan — transfer covered by EU adequacy decision 2019/419)",
-        what: "Only when you press “Send log”: the tail of the diag.log file",
+        what: "Only when you press “Send the log to support”: the tail of the diag.log file",
       },
       {
         name: "Coruja / TV Bela installs (via Diag)",
@@ -1010,13 +1025,14 @@ export const t: Copy = {
     diag: {
       title: "OficinaOS Diag",
       subtitle:
-        "The free Windows tool that reads any Android or iPhone over USB — local scans are always free; send-to-shop and AI reports are Pro modules.",
+        "The free Windows tool that reads Android and iPhone over a cable. The reading is always free; AI, Coruja and sending to a shop are optional.",
       sections: [
         {
           heading: "Install",
           paragraphs: [
-            "Diag ships as a free portable ZIP on GitHub. It isn't on the Microsoft Store yet: the submission is awaiting Microsoft's approval.",
-            "Download the zip, extract the whole folder (the exe needs the files next to it) and run OficinaDiag.exe — Windows may show a SmartScreen warning on first run: «More info» → «Run anyway».",
+            "Diag ships as a free portable ZIP.",
+            "Download the zip, extract the whole folder (the app needs the files next to it) and open OficinaDiag.exe. Windows may show the SmartScreen warning the first time: “More info” → “Run anyway”.",
+            "On v0.4.0? Download the new zip and extract it to a new folder: the Update button in that version has a bug. From v0.5.0 on, Home tells you when there is a new version.",
           ],
           links: [
             { label: "Portable ZIP (GitHub)", href: DIAG_ZIP_URL },
@@ -1024,17 +1040,18 @@ export const t: Copy = {
           ],
         },
         {
-          heading: "Language and themes",
+          heading: "Profiles, languages and themes",
+          id: "language-and-themes",
           paragraphs: [
-            "Diag speaks Portuguese and English — pick the language in Options (⚙), saved next to the exe.",
-            "Three themes to choose from: Terminal (the original retro look), Windows 95 and Modern. The choice is saved and applies instantly.",
+            "On first use you choose the language (Portuguese, English, Spanish or French) and the profile: Personal, for your own phone; Counter, for serving customers; Technician, which opens the Workbench. You can change it all later in Settings.",
+            "The theme can be light, dark or the same as Windows.",
           ],
           links: [],
         },
         {
           heading: "What the scan reads — free",
           paragraphs: [
-            "Plug the phone in over USB and the scan runs 100% on the PC — nothing is sent anywhere:",
+            "Plug the phone in over USB. The reading runs on the PC and, on its own, sends nothing out of it:",
           ],
           table: {
             head: ["Data", "Android", "iPhone/iPad"],
@@ -1059,10 +1076,33 @@ export const t: Copy = {
           links: [],
         },
         {
+          heading: "Spyware check (Android)",
+          paragraphs: [
+            "The app looks for known spy apps without needing the internet, including by the signature of whoever made them. Location and parental-control apps are listed separately.",
+            "If it finds one, it tells you what to do next and who can help. The result stays on the screen: it doesn't go into reports or to the Cloud. Finding nothing doesn't guarantee the phone is free of surveillance.",
+          ],
+          links: [],
+        },
+        {
+          heading: "The phone won't turn on",
+          paragraphs: [
+            "From Home, the app listens to the cable and tells you whether the computer senses the phone, whether the connection fails or which service mode it is in. It has guides for Samsung Download, iPhone recovery and DFU, and Android Fastboot. It sends nothing to the phone.",
+          ],
+          links: [],
+        },
+        {
+          heading: "AI Assistant and Coruja",
+          paragraphs: [
+            "Type what you need, for example “install Coruja” or “the battery runs out fast”. The assistant reads the phone, explains what it found and goes through the steps with you. It asks permission before changing the phone, and asks again when a step erases data.",
+            "Coruja turns a phone with Android 9 or later into a simple phone for older people. To install it you need a voucher or Diag linked to a shop.",
+          ],
+          links: [],
+        },
+        {
           heading: "Export and history",
           paragraphs: [
-            "Every scan can be exported as an HTML report (retro look, printable → PDF to hand to the customer) and as raw JSON with all data.",
-            "History stays on the PC (%APPDATA%\\OficinaDiag) — compare a device's battery health over time, useful for warranties and used-device grading.",
+            "Every diagnosis exports as an HTML report, to print or save as PDF, and as JSON with all the data. There is also an insurance report and a device label.",
+            "In Hand over, the app compares the current reading with the previous one from the same phone. The history stays on the PC (%APPDATA%\\OficinaDiag).",
           ],
           links: [],
         },
@@ -1088,18 +1128,20 @@ export const t: Copy = {
           links: [],
         },
         {
-          heading: "AI report — ai-reports module",
+          heading: "Full AI analysis",
+          id: "ai-report-ai-reports-module",
           paragraphs: [
-            "With the module active, the raw technical scan data turns into a plain-language report for the customer — «the battery is at 78% of original capacity, replacement recommended».",
-            "Generation runs on OficinaOS Cloud with the server key — nothing runs on the customer's PC and the data isn't used to train models.",
+            "The technical data becomes a plain-language report for the customer. It is a Pro module. The Christmas offer gives 3 analyses a day per computer, no account, until 16/01/2027 or until the offer runs out.",
+            "The analysis runs on the OficinaOS server and with an external AI provider. Crash logs may contain user and folder names, so the app tells you and asks for confirmation before sending.",
           ],
           links: [],
         },
         {
           heading: "Privacy",
           paragraphs: [
-            "Scans are 100% local by default — nothing leaves the PC unless the user chooses «Send to shop» or «AI report». The destination is always the OficinaOS server, never third parties.",
-            "For troubleshooting, the «Send log» button sends the tail of the diag.log file (app technical lines only) for analysis — also opt-in, nothing automatic.",
+            "The reading and the tests run on the PC. The app goes online to look for new versions and to download what you asked for, such as Coruja, maps or a Samsung system.",
+            "When you use AI, the diagnostic data and the conversation go to the OficinaOS server and to an external AI provider. Names you type are part of the conversation; contacts' numbers and the home address stay in the app.",
+            "On first use, the app asks whether it may send error reports: they carry the error and the phone model, never the IMEI, accounts, contacts or conversations. You can change this in Settings. “Send the log to support” only sends when you press it.",
           ],
           links: [],
         },
@@ -1112,7 +1154,7 @@ export const t: Copy = {
               ["Android doesn't show up", "«USB debugging» enabled in developer options? Authorization prompt accepted on the phone?"],
               ["iPhone doesn't show up", "«Trust this computer» accepted? Apple driver installed (iTunes/Apple Devices)? Photos app closed?"],
               ["Scan fails halfway", "Keep the phone's screen unlocked and awake during the scan"],
-              ["Persistent issues", "File %APPDATA%\\OficinaDiag\\diag.log — or the «Send log» button in the app"],
+              ["Persistent issues", "File %APPDATA%\\OficinaDiag\\diag.log — or the «Send the log to support» button in the app"],
             ],
           },
           paragraphs: [],
@@ -2028,7 +2070,7 @@ export const t: Copy = {
       },
       diag: {
         title: "Cable diagnostics, with a report",
-        text: "Free Windows app that reads Android and iPhone over USB: battery, screen, sensors and storage.",
+        text: "Free Windows app that reads Android and iPhone over a cable, explains problems and helps you fix them, with an AI Assistant.",
         battery: "Battery health",
         cycles: "cycles",
       },
@@ -2173,50 +2215,226 @@ export const t: Copy = {
       cancelled: "Cancelled",
     },
   },
+  corujaPage: {
+    metaTitle: "Coruja: the simple phone for grandparents",
+    metaDesc: "Coruja turns an Android into a simple phone for older people: large letters, family faces, medicine reminders and a Family menu. In Portuguese, Spanish and Italian.",
+    navLabel: "Coruja, the grandparents' phone",
+    hero: {
+      label: "Coruja",
+      title: "A phone grandparents can actually use",
+      subtitle: "Coruja replaces the screen of an Android phone with large buttons and puts the family's faces right at the start. One tap makes the call, and the phone speaks out loud.",
+      cta: "Install with Diag",
+      ctaSecondary: "See the Family menu",
+      note: "Android 9 or later. It speaks Portuguese, Spanish and Italian, not English yet.",
+    },
+    homeAlt: "Coruja home screen in Portuguese: large time and date, three contacts with faces and buttons for calls, photos, questions, radio, camera and more.",
+    daily: {
+      title: "For the person who uses it every day",
+      lead: "Each screen does one thing, with large letters and a button back to the start. The screens below are in Portuguese.",
+      items: [
+        {
+          img: "chamada",
+          title: "Calling and answering",
+          text: "Tap the person's face and the call starts. The screen shows who is on the line and has a large button to hang up.",
+          alt: "Coruja call screen with the name Ana, the speaker button and the red hang-up button.",
+        },
+        {
+          img: "medicamento",
+          title: "Taking medicines",
+          text: "At the right time, the reminder fills the screen and speaks. The answer is “yes, done” or “remind me later”.",
+          alt: "Coruja medicine reminder, with buttons for done and remind me later.",
+        },
+        {
+          img: "perguntar",
+          title: "Asking out loud",
+          text: "What time it is, what day it is, the weather or the news. Just tap and speak. Weather and news need the internet.",
+          alt: "Coruja question screen with the green tap-and-speak button.",
+        },
+        {
+          img: "mais",
+          title: "And a few more things",
+          text: "Family photos, radio, camera, a magnifier with a light, a simplified internet and My home.",
+          alt: "Coruja's second page, with camera, magnifier, internet, my home and YouTube.",
+        },
+      ],
+    },
+    safe: {
+      title: "What helps protect them",
+      items: [
+        {
+          title: "Emergency",
+          text: "The emergency button calls the urgent contact. It counts three seconds first, leaving time to cancel an accidental tap.",
+        },
+        {
+          title: "My home",
+          text: "Shows how far away home is and in which direction, plus the address in large letters to ask for help in the street. It can also tell the family where the person is, by SMS.",
+        },
+        {
+          title: "Fake websites",
+          text: "Coruja's browser refuses sites known to imitate banks, postal services or the government. It helps, but it won't catch every scam.",
+        },
+        {
+          title: "Hard to break",
+          text: "Nobody uninstalls the app or changes the language by accident. The screen always goes back to the start.",
+        },
+      ],
+      note: "Coruja is a help. It doesn't replace 112, a medical device or someone's company.",
+    },
+    family: {
+      title: "The Family menu",
+      lead: "This is where the family changes contacts and chooses what appears. It is on the phone itself, with no account and no internet. The names between quotes are the ones on the Portuguese screen.",
+      alt: "Coruja's Family menu in Portuguese, with the protection active, the prompt to set the secret number and the family contacts section.",
+      contactAlt: "Coruja's edit contact screen, with options for home screen, urgent contact, automatic answer, photos and location.",
+      steps: [
+        {
+          title: "Open it",
+          text: "On the home screen, press the dark clock card and hold for four seconds. The menu opens on its own.",
+        },
+        {
+          title: "Set the secret number",
+          text: "Do this first. Tap «Pôr o número secreto» and choose four digits. Without it, anyone can open the menu and contacts can't be changed. Keep it somewhere safe: three mistakes in a row lock the menu for a while.",
+        },
+        {
+          title: "Change the contacts",
+          text: "Under «Contactos da família», add a person with a name, number and photo. The first three are the faces on the home screen.",
+        },
+        {
+          title: "Choose what each person can do",
+          text: "Each contact has switches, explained in the list below.",
+        },
+        {
+          title: "Choose the phone's buttons",
+          text: "Under «Funções», show or hide the radio, bank, internet and YouTube. You can also turn off the voice when buttons are tapped, silence the phone for an hour and test the medicine reminder.",
+        },
+        {
+          title: "Connect to Wi-Fi",
+          text: "Tap «Abrir as Definições do Android» and choose the network. Then go back to Coruja.",
+        },
+      ],
+      optsTitle: "The options for each contact",
+      opts: [
+        {
+          title: "Appears on the home screen",
+          text: "The face stays at the start and one tap calls it.",
+        },
+        {
+          title: "Is the urgent contact",
+          text: "This is the person the emergency button calls.",
+        },
+        {
+          title: "Answers automatically",
+          text: "When this person calls, the phone announces it out loud and answers on its own. Only turn it on for someone the user trusts.",
+        },
+        {
+          title: "Their photos go to the frame",
+          text: "Photos sent by MMS appear in the photos button. It depends on the operator, so test it.",
+        },
+        {
+          title: "Can ask for the location",
+          text: "This person sends an SMS with the word ONDE and receives the phone's position.",
+        },
+      ],
+      locTitle: "Before turning location on",
+      loc: "Talk to the person who will use the phone and only turn it on if they agree. Each reply is an SMS paid by their SIM, at most one per contact every five minutes and ten a day. Requests stay visible in the Family menu for 30 days.",
+      outTitle: "Removing Coruja",
+      out: "At the bottom of the Family menu, tap «Retirar a proteção» and type LIBERTAR. The phone goes back to normal and you can uninstall the app.",
+    },
+    install: {
+      title: "How to install it",
+      lead: "It is installed over a cable, with OficinaOS Diag on a Windows computer. You can do it at home or in a shop.",
+      steps: [
+        {
+          title: "Prepare the phone",
+          text: "It needs Android 9 or later and no accounts, including Google's. On a used phone that may mean a factory reset, which erases everything. Save the photos and contacts first.",
+        },
+        {
+          title: "Ask the AI Assistant",
+          text: "Open Diag, plug in the cable and type “install Coruja”. The assistant checks whether the phone is suitable, suggests what to turn off and installs it. It always asks permission before changing the phone.",
+        },
+        {
+          title: "Say who the family is",
+          text: "During the conversation you give the contacts, the home address and who may receive the location. The AI gets the names, but not the numbers or the address. To find the home on the map, the app asks before opening Google Maps with the address.",
+        },
+        {
+          title: "Try it before handing it over",
+          text: "Make a call, listen to the voice and open the Family menu to set the secret number.",
+        },
+      ],
+      price: "To install it you need a voucher or Diag linked to a shop. The price is agreed with the shop.",
+      cta: "Discover Diag",
+    },
+    faq: {
+      title: "Frequently asked questions",
+      items: [
+        {
+          q: "Which phones work?",
+          a: "Phones with Android 9 or later. iPhones don't. Diag tells you straight away whether the connected phone is suitable.",
+        },
+        {
+          q: "Does it need the internet?",
+          a: "Not for calls, medicine reminders, saved photos and the magnifier. Radio, weather, news, the browser and updates do.",
+        },
+        {
+          q: "Does the family's data go anywhere?",
+          a: "Photos, numbers and the address stay on the phone. During installation, contacts' names and what you type in the conversation go to the AI provider. If you agree to look the home up on the map, the address goes to Google. Once installed, the location only leaves by SMS, to the contacts the family has authorised.",
+        },
+        {
+          q: "Does the phone lose its screen lock?",
+          a: "Yes. Coruja removes the screen code so the person doesn't get stuck. So don't keep data on the phone that you wouldn't want others to see.",
+        },
+        {
+          q: "What if I forget the secret number?",
+          a: "The Family menu won't open without it. If nobody knows it, the only way out is a factory reset, which erases everything.",
+        },
+      ],
+    },
+    diagLink: "See the Coruja page",
+  },
   diagPage: {
     metaTitle: "OficinaOS Diag — free phone diagnostics over USB",
     metaDesc:
-      "Free, open-source Windows app that reads Android and iPhone over USB: battery, screen, touch and sensors, with an HTML/JSON report.",
+      "Free Windows app that reads Android and iPhone over a cable, explains problems in plain language and keeps the before and after. With an AI Assistant.",
     hero: {
       label: "OficinaOS Diag",
       title: "Plug in the cable. The report writes itself.",
       subtitle:
-        "Free Windows app that reads any Android or iPhone over USB: battery, screen and touch, sensors and storage. Everything runs on the PC, no account.",
+        "Free Windows app that reads Android and iPhone over USB, shows what is fine and what needs attention, and helps you fix it. The reading runs on the PC, no account.",
       cta: "Download for Windows",
       ctaSecondary: "See a sample report",
       note: "Windows 10/11 · free · no account · open source (MIT)",
-      frameTitle: "USB scan",
+      frameTitle: "Diagnosis",
       frameCaption:
-        "Illustrative recreation of an OficinaOS Diag scan with sample data: an iPhone 13 connected over USB, the tests completing and the report ready to export.",
-      device: "iPhone 13 · 128 GB",
-      connected: "Connected over USB",
-      trusted: "“Trust This Computer” accepted",
-      tests: [
-        ["Identification", "iOS 18.1 · serial read"],
-        ["Battery", "87% of capacity · 412 cycles"],
-        ["Storage and RAM", "56.6 of 128 GB used"],
-        ["Sensors", "4 of 4 responding"],
-        ["Screen and touch", "0 dead pixels · 1 dead zone"],
-        ["Activation and carrier", "Activated"],
+        "OficinaOS Diag diagnosis screen with sample data: a Samsung Galaxy S21 with an unresponsive screen area, the battery at 87% and the AI Assistant alongside.",
+    },
+    shots: {
+      title: "Inside the app",
+      lead: "Real screens from the current version, with sample data in Portuguese.",
+      items: [
+        { img: "coruja", title: "Install Coruja", text: "Turns an Android into a simple, safe phone for grandparents. The AI Assistant prepares, installs and sets it up; you confirm the important steps.", alt: "Coruja installation page in OficinaOS Diag, with the Coruja screen on the left and the button to install with AI." },
+        { img: "entregar", title: "Before and after the repair", text: "Diag measures again and compares with the previous reading. It only confirms what both readings show.", alt: "Hand-over page in OficinaOS Diag, with the table comparing the previous reading with the current one." },
+        { img: "naoliga", title: "The phone won't turn on", text: "The app listens to the cable and tells you whether the computer senses the phone, which mode it is in and what to try, in order.", alt: "“The phone won't turn on” page in OficinaOS Diag, with the cable result and the steps to try." },
       ],
-      reportReady: "Report ready",
-      export: "Export HTML · JSON",
     },
     caps: {
-      title: "What Diag does — free, always",
-      lead: "No account and no server: the scan runs 100% on the PC. Two optional extras connect it to whoever does the repair.",
+      title: "What Diag does",
+      lead: "The reading and the tools are free, need no account and run on the PC. AI and the link to a repairer are optional.",
       free: [
-        { title: "USB scan", text: "Model, serial number, OS version, battery (level, temperature, cycles and real vs. design capacity), storage, RAM and sensors." },
-        { title: "Screen and touch test", text: "The app serves a test page on the local network — Android opens it by itself, iPhone scans a QR code. Dead pixels and dead touch zones go into the report." },
-        { title: "HTML and JSON report", text: "Every scan exports a printable report (save as PDF and hand it to the customer) plus the raw JSON with all the data." },
-        { title: "History on the PC", text: "Previous scans stay on the PC — compare the battery health of the same device over time, handy for warranties and used devices." },
-        { title: "Android and iPhone", text: "Android with adb built in (nothing to install on the PC). iPhone and iPad with Apple's USB driver." },
-        { title: "Portuguese and English, three themes", text: "Terminal (the original retro look), Windows 95 and Modern. Your choice is remembered." },
+        { title: "Reading over a cable", text: "Battery, storage, temperature, security, system and recorded crashes, part by part and in plain language. What could not be read is shown as not read, never as good." },
+        { title: "Screen and touch test", text: "The test runs on the phone itself: Android opens it on its own, iPhone scans a QR code. Any faults go into the report." },
+        { title: "The phone won't turn on", text: "Tells you whether the computer senses the phone and which mode it is in, with guides for Samsung, iPhone and Android service modes." },
+        { title: "Spyware check", text: "On Android, looks for known spy apps without needing the internet and tells you what to do next. The result stays on the screen." },
+        { title: "Repair and hand over", text: "Suggests the maintenance that can be done safely, then measures again to compare before and after." },
+        { title: "Reports and history", text: "Customer report in HTML, to print or save as PDF, data in JSON, insurance report and label. The history stays on the PC." },
+        { title: "Workbench for technicians", text: "Android screen mirroring, app manager, stress test and official system installation on Samsung, keeping the data or erasing everything." },
+        { title: "Three profiles", text: "Personal, Counter and Technician show only what each person needs. You can switch at any time." },
+        { title: "Four languages, light and dark", text: "Portuguese, English, Spanish and French, with a light theme, a dark theme or the one Windows uses." },
       ],
-      proTitle: "With the repairer's Pro",
+      proTitle: "With AI and with your repairer",
       pro: [
-        { title: "Send to the repairer", text: "The customer runs the scan at home, types the code they were given and the diagnosis reaches OficinaOS as a pre-check." },
-        { title: "Plain-language report", text: "The technical data becomes a clear text for the customer — “the battery is at 78% of its original capacity, replacement recommended”." },
+        { title: "AI Assistant", text: "Say what is wrong; the assistant reads the phone, explains what it found and suggests the next step. It asks permission before changing the phone." },
+        { title: "Install Coruja", text: "Clean-up, installation, contacts and home address, all in one conversation. You need a voucher or a link to a shop." },
+        { title: "Full AI analysis", text: "The technical data becomes a clear text for the customer. Christmas offer: 3 analyses a day per computer, no account, until 16/01/2027 or until the offer runs out." },
+        { title: "Send to the repairer", text: "The customer runs the diagnosis at home, types the code they were given and it reaches OficinaOS as a pre-check." },
       ],
       proBadge: "Pro",
     },
@@ -2282,7 +2500,7 @@ export const t: Copy = {
         },
       ],
       jsonTitle: "Raw JSON (illustrative excerpt)",
-      exportNote: "In Diag: Export → HTML (printable) or JSON.",
+      exportNote: "In Diag: Hand over, Diagnostic report, Export.",
     },
     integration: {
       title: "From the customer's sofa to the bench",
@@ -2332,12 +2550,13 @@ export const t: Copy = {
     faq: {
       title: "Frequently asked questions",
       items: [
-        { q: "Is Diag really free?", a: "Yes. The scan, the screen and touch test, export and history are free, with no account and no limit. The code is open source (MIT). Only sending to a repairer and the plain-language report are Pro modules — switched on by the repairer, not the customer." },
-        { q: "Does it need internet?", a: "No. The scan runs 100% on the PC. It only goes online if the user chooses “Send to shop”, “AI report” or “Send log” — and the destination is always the OficinaOS server." },
+        { q: "Is Diag really free?", a: "Yes. The reading, the tests, exporting, the history and the Workbench tools are free, with no account and no limit, and the code is open source (MIT). The AI Assistant, installing Coruja and sending to a repairer are optional and may have a cost or need a voucher or a shop. Until 16/01/2027 there is an offer of AI analyses with no account." },
+        { q: "Does it need internet?", a: "The reading and the tests run on the computer and the local network. The app goes online to look for new versions, to use AI, to send a diagnosis or a log, to send error reports if you allow it, and to download what you asked for, such as Coruja, the map for the way home or a Samsung system." },
         { q: "Does it run on Mac or Linux?", a: "No: Diag is a Windows app (10 or 11). The phone can be Android, iPhone or iPad." },
-        { q: "Is it on the Microsoft Store?", a: "Not yet. For now it ships as a portable ZIP on GitHub. Because the executable isn't code-signed yet, Windows may show the SmartScreen warning the first time: “More info” → “Run anyway”." },
+        { q: "How do I install it?", a: "Download the ZIP from this page, extract the whole folder and open OficinaDiag.exe. Because the executable has no Windows code signature yet, the SmartScreen warning may appear the first time: “More info” → “Run anyway”." },
+        { q: "I already have v0.4.0. How do I update?", a: "Download the new ZIP and extract it to a new folder. The Update button in v0.4.0 has a bug and goes back to the old version." },
         { q: "The phone isn't detected. What now?", a: "Check that the cable is a data cable (not charge-only) and try another USB port. Android: “USB debugging” on and the authorisation prompt accepted on the phone. iPhone: “Trust This Computer” accepted, Apple driver installed and the Photos app closed. Keep the screen unlocked during the scan." },
-        { q: "Is the phone's data stored?", a: "Only on your PC, in Diag's local history. It isn't sent to anyone without an action from you, and the AI (when used) doesn't train models on it." },
+        { q: "Is the phone's data stored?", a: "The history stays on your PC. When you use AI, the diagnostic data, the crash logs and what you type go to our server and to an external AI provider. Contacts' phone numbers and the home address are not sent to the AI. If you allow error reports, they carry the error and the phone model, never the IMEI, accounts, contacts or conversations." },
       ],
     },
     download: {
@@ -2356,7 +2575,7 @@ export const t: Copy = {
       ],
       source: "Source code on GitHub",
       docs: "Full Diag documentation",
-      store: "Not on the Microsoft Store yet.",
+      store: "Official ZIP, with signed updates.",
     },
     productLink: "About OficinaOS Diag",
     docsLink: "Full documentation",
@@ -3067,7 +3286,7 @@ export const t: Copy = {
         title: "Your customers' data",
         items: [
           "The AI only sees the business profile and the conversation with that customer.",
-          "Conversations aren't used to train AI models.",
+          "Conversations aren't used to train AI models. A customer's feedback is only used to improve the service if they agree.",
           "Data kept separate for each business, with encrypted backups.",
           "You can review every conversation in the dashboard and take over any of them.",
         ],

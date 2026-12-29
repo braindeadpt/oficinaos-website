@@ -20,6 +20,21 @@ export interface UpdateEntry {
 
 export const UPDATES: UpdateEntry[] = [
   {
+    date: "2026-12-29",
+    tier: "diag",
+    area: { pt: "OficinaOS Diag", en: "OficinaOS Diag", es: "OficinaOS Diag" },
+    title: {
+      pt: "v0.5.0: Assistente IA, Coruja e novo visual",
+      en: "v0.5.0: AI Assistant, Coruja and a new look",
+      es: "v0.5.0: Asistente IA, Coruja y nuevo aspecto",
+    },
+    desc: {
+      pt: "Diagnóstico por partes, Assistente IA, instalação da Coruja, verificação de espionagem e comparação do antes e do depois, em quatro línguas. Quem tem a v0.4.0 descarrega o ZIP novo à mão uma vez.",
+      en: "Diagnosis by part, AI Assistant, Coruja installation, spyware check and before/after comparison, in four languages. If you have v0.4.0, download the new ZIP by hand once.",
+      es: "Diagnóstico por partes, Asistente IA, instalación de Coruja, comprobación de espionaje y comparación del antes y el después, en cuatro idiomas. Quien tiene la v0.4.0 descarga el ZIP nuevo a mano una vez.",
+    },
+  },
+  {
     date: "2026-11-27",
     tier: "pro",
     area: { pt: "Livro de Ponto", en: "Time Clock", es: "Registro de jornada" },

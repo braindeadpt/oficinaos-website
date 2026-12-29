@@ -1,0 +1,143 @@
+---
+// /coruja: o telemóvel dos avós. Ecrãs reais da aplicação (dados de exemplo) e guia do menu Família.
+import type { Copy } from "../../i18n/pt";
+import type { Locale } from "../../i18n/utils";
+import { localeUrl } from "../../i18n/utils";
+import Footer from "../Footer.astro";
+import Nav from "../Nav.astro";
+import Faq from "../ui/Faq.astro";
+import Heading from "../ui/Heading.astro";
+import Section from "../ui/Section.astro";
+
+interface Props {
+  t: Copy;
+  locale: Locale;
+}
+const { t, locale } = Astro.props;
+const c = t.corujaPage;
+const shot = (name: string) => `/screenshots/coruja/${name}.webp`;
+const phone = "block h-auto w-full rounded-[1.75rem] border-[6px] border-[#10243e] bg-surface shadow-lg ring-1 ring-border-strong";
+---
+
+<Nav t={t} locale={locale} />
+<main id="main" tabindex="-1" data-product="diag">
+  <section class="product-hero relative isolate overflow-x-clip" aria-labelledby="coruja-title">
+    <div class="mx-auto grid max-w-6xl items-center gap-12 px-4 pt-10 pb-16 sm:px-6 sm:pt-16 lg:grid-cols-[minmax(0,7fr)_minmax(0,4fr)] lg:gap-20 lg:pb-24">
+      <div class="min-w-0">
+        <p class="product-eyebrow text-sm font-semibold text-product">
+          <span class="h-2.5 w-2.5 rounded-full bg-product" aria-hidden="true"></span>
+          {c.hero.label}
+        </p>
+        <h1 id="coruja-title" class="mt-4 text-[clamp(2.25rem,5.2vw,3.5rem)] leading-[1.05] font-extrabold tracking-[-0.03em] text-balance text-text">{c.hero.title}</h1>
+        <p class="mt-5 max-w-xl text-pretty text-lg text-text-muted sm:text-xl">{c.hero.subtitle}</p>
+        <div class="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:gap-5">
+          <a href="#install" class="product-cta inline-flex h-12 items-center justify-center whitespace-nowrap rounded-full bg-product px-6 text-md font-semibold text-on-product hover:bg-product-hover">{c.hero.cta}</a>
+          <a href="#family" class="inline-flex h-12 items-center justify-center whitespace-nowrap rounded-full px-3 text-md font-semibold text-link underline decoration-border-strong underline-offset-4 hover:text-primary-hover">{c.hero.ctaSecondary}</a>
+        </div>
+        <p class="mt-3 text-sm text-text-muted">{c.hero.note}</p>
+      </div>
+      <img src={shot("inicio")} width="720" height="1520" alt={c.homeAlt} class:list={[phone, "mx-auto max-w-72"]} fetchpriority="high" />
+    </div>
+  </section>
+
+  <Section id="daily" tone="raised" product="diag" labelledby="daily-title">
+    <Heading id="daily-title">
+      {c.daily.title}
+      <Fragment slot="lead">{c.daily.lead}</Fragment>
+    </Heading>
+    <ul role="list" class="mt-12 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        c.daily.items.map((it) => (
+          <li class="min-w-0">
+            <img src={shot(it.img)} width="720" height="1520" alt={it.alt} class:list={[phone, "mx-auto max-w-60"]} loading="lazy" decoding="async" />
+            <h3 class="mt-6 font-display text-lg font-bold text-text">{it.title}</h3>
+            <p class="mt-2 text-pretty text-base text-text-muted">{it.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </Section>
+
+  <Section id="safe" product="diag" labelledby="safe-title">
+    <Heading id="safe-title">{c.safe.title}</Heading>
+    <dl class="mt-10 grid gap-x-12 gap-y-8 sm:grid-cols-2">
+      {
+        c.safe.items.map((it) => (
+          <div>
+            <dt class="font-display text-lg font-bold text-text">{it.title}</dt>
+            <dd class="mt-2 text-pretty text-base text-text-muted">{it.text}</dd>
+          </div>
+        ))
+      }
+    </dl>
+    <p class="mt-10 max-w-2xl text-base font-semibold text-text">{c.safe.note}</p>
+  </Section>
+
+  <Section id="family" tone="raised" product="diag" labelledby="family-title" class="scroll-mt-16">
+    <Heading id="family-title">
+      {c.family.title}
+      <Fragment slot="lead">{c.family.lead}</Fragment>
+    </Heading>
+    <div class="mt-12 grid gap-12 lg:grid-cols-[minmax(0,1fr)_17rem] lg:gap-16">
+      <ol role="list" class="min-w-0 space-y-7">
+        {
+          c.family.steps.map((s, i) => (
+            <li class="grid grid-cols-[2rem_minmax(0,1fr)] gap-4">
+              <span class="num grid h-8 w-8 place-items-center rounded-full bg-product-soft text-sm font-bold text-on-product-soft" aria-hidden="true">{i + 1}</span>
+              <div>
+                <h3 class="font-display text-lg font-bold text-text">{s.title}</h3>
+                <p class="mt-1 max-w-prose text-base text-text-muted">{s.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+      <img src={shot("familia")} width="720" height="1520" alt={c.family.alt} class:list={[phone, "mx-auto max-w-68"]} loading="lazy" decoding="async" />
+    </div>
+    <div class="mt-16 grid gap-12 lg:grid-cols-[17rem_minmax(0,1fr)] lg:gap-16">
+      <img src={shot("contacto")} width="720" height="1520" alt={c.family.contactAlt} class:list={[phone, "mx-auto max-w-68 max-lg:order-last"]} loading="lazy" decoding="async" />
+      <div class="min-w-0">
+        <h3 class="font-display text-xl font-bold text-text">{c.family.optsTitle}</h3>
+        <dl class="mt-5 divide-y divide-border border-y border-border">
+          {
+            c.family.opts.map((o) => (
+              <div class="py-4">
+                <dt class="font-semibold text-text">{o.title}</dt>
+                <dd class="mt-1 max-w-prose text-base text-text-muted">{o.text}</dd>
+              </div>
+            ))
+          }
+        </dl>
+        <h3 class="mt-10 font-display text-xl font-bold text-text">{c.family.locTitle}</h3>
+        <p class="mt-2 max-w-prose text-base text-text-muted">{c.family.loc}</p>
+        <h3 class="mt-8 font-display text-xl font-bold text-text">{c.family.outTitle}</h3>
+        <p class="mt-2 max-w-prose text-base text-text-muted">{c.family.out}</p>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="install" product="diag" labelledby="install-title" class="scroll-mt-16">
+    <Heading id="install-title">
+      {c.install.title}
+      <Fragment slot="lead">{c.install.lead}</Fragment>
+    </Heading>
+    <ol role="list" class="mt-10 grid gap-x-12 gap-y-8 sm:grid-cols-2">
+      {
+        c.install.steps.map((s, i) => (
+          <li class="grid grid-cols-[2rem_minmax(0,1fr)] gap-4">
+            <span class="num grid h-8 w-8 place-items-center rounded-full bg-product-soft text-sm font-bold text-on-product-soft" aria-hidden="true">{i + 1}</span>
+            <div>
+              <h3 class="font-display text-lg font-bold text-text">{s.title}</h3>
+              <p class="mt-1 text-base text-text-muted">{s.text}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+    <p class="mt-10 max-w-2xl text-base text-text">{c.install.price}</p>
+    <a href={localeUrl(locale, "/diag/")} class="mt-6 inline-flex h-12 items-center justify-center rounded-md bg-product px-5 text-md font-semibold text-on-product hover:bg-product-hover">{c.install.cta}</a>
+  </Section>
+
+  <Faq title={c.faq.title} items={c.faq.items} product="diag" />
+</main>
+<Footer t={t} locale={locale} />
