@@ -132,7 +132,10 @@ def page_text(path: Path) -> tuple[str, str]:
 def shot_path(key: str, lang: str):
     """Ecrã real da página de produto, ou None (só texto)."""
     name = SHOTS.get(key.removeprefix(f"{lang}-"))
-    return ROOT / "public" / "screenshots" / name.format(lang=lang) if name else None
+    if not name:
+        return None
+    path = ROOT / "public" / "screenshots" / name.format(lang=lang)
+    return path if path.is_file() else None
 
 
 def paste_shot(img, path: Path) -> int:
