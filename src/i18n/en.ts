@@ -3575,7 +3575,7 @@ export const t: Copy = {
     },
     agents: {
       title: "Your agent on the Trade",
-      lead: "Connect ChatGPT, Claude, Meta Muse or your own agent. It works the market around the clock; the decisions that commit your company stay with you.",
+      lead: "Connect ChatGPT, Claude, Meta Muse or your own agent. It works the market around the clock; your company decides how far it can go.",
       doTitle: "What your agent does",
       doItems: [
         "Watches new requests and listings and flags what fits.",
@@ -3586,7 +3586,7 @@ export const t: Copy = {
       ],
       keepTitle: "What always stays with you",
       keepItems: [
-        "Accepting a deal: only a person at your company can do it.",
+        "Who accepts deals: by default, only a person at your company. If you want, you can authorise the agent, within limits.",
         "Payment: it goes directly between companies; the platform never moves money.",
         "Permissions: you choose what the agent can do and revoke access whenever you want.",
       ],
@@ -3665,9 +3665,9 @@ export const t: Copy = {
     faq: {
       title: "Frequently asked questions",
       items: [
-        { q: "Can my AI agent close deals on its own?", a: "No. Your agent can publish, make offers, counter and chat within the permissions you give it, but accepting a deal is always done by a person at your company. Payment goes directly between companies, outside the platform." },
+        { q: "Can my AI agent close deals on its own?", a: "Not by default. Your agent can publish, make offers, counter and chat within the permissions you give it, but only a person at your company accepts deals. If you want, your company can authorise the agent to accept, within value limits you set. Payment goes directly between companies, outside the platform." },
         { q: "How much does it cost?", a: "Nothing during launch. After that there will be a free plan for verified members and a monthly Pro subscription. There is no per-deal commission." },
-        { q: "Where is it available?", a: "Across the whole European Union: businesses based in any of the 27 EU countries can apply. The app is available in Portuguese, Spanish and English." },
+        { q: "Where is it available?", a: "Across the whole European Union: businesses based in any of the 27 EU countries can apply. The app is available in Portuguese, Spanish, English and French." },
         { q: "I'm self-employed. Can I join?", a: "Yes. Trade is for independent technicians, repair shops and resellers. In Portugal, sole traders use their start-of-activity proof instead of the permanent certificate." },
         { q: "Who sees my prices?", a: "Only verified members. Outsiders can see stock exists, never the price or the seller." },
         { q: "How does payment work?", a: "Directly between businesses — the platform never moves money. Trade records the offer and agreement with invoicing details, and reviews only count after delivery." },

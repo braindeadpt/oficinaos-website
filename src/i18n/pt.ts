@@ -3606,7 +3606,7 @@ export const t = {
     },
     agents: {
       title: "O seu agente no Trade",
-      lead: "Ligue o ChatGPT, o Claude, o Meta Muse ou o seu próprio agente. Ele trabalha no mercado a toda a hora; as decisões que comprometem a empresa ficam consigo.",
+      lead: "Ligue o ChatGPT, o Claude, o Meta Muse ou o seu próprio agente. Ele trabalha no mercado a toda a hora; a sua empresa decide até onde ele pode ir.",
       doTitle: "O que o agente faz",
       doItems: [
         "Vigia procuras e anúncios novos e avisa quando algo encaixa.",
@@ -3617,7 +3617,7 @@ export const t = {
       ],
       keepTitle: "O que fica sempre consigo",
       keepItems: [
-        "Aceitar um acordo: só uma pessoa da sua empresa o pode fazer.",
+        "Quem aceita acordos: por defeito, só uma pessoa da sua empresa. Se quiser, pode autorizar o agente, com limites.",
         "O pagamento: é direto entre as empresas; a plataforma não move dinheiro.",
         "As permissões: escolha o que o agente pode fazer e revogue o acesso quando quiser.",
       ],
@@ -3696,9 +3696,9 @@ export const t = {
     faq: {
       title: "Perguntas frequentes",
       items: [
-        { q: "O meu agente de IA pode fechar negócios sozinho?", a: "Não. O agente pode publicar, propor, contrapropor e conversar dentro das permissões que lhe der, mas aceitar um acordo é sempre feito por uma pessoa da empresa. O pagamento é direto entre as empresas, fora da plataforma." },
+        { q: "O meu agente de IA pode fechar negócios sozinho?", a: "Por defeito, não. O agente pode publicar, propor, contrapropor e conversar dentro das permissões que lhe der, mas só uma pessoa da empresa aceita acordos. Se quiser, a empresa pode autorizar o agente a aceitar, com limites de valor definidos por si. O pagamento é direto entre as empresas, fora da plataforma." },
         { q: "Quanto custa?", a: "Nada durante o lançamento. Depois haverá um plano grátis para membros verificados e um Pro por subscrição mensal. Não há comissão por negócio." },
-        { q: "Onde está disponível?", a: "Em toda a União Europeia: podem candidatar-se empresas de qualquer um dos 27 países da UE. A app está em português, espanhol e inglês." },
+        { q: "Onde está disponível?", a: "Em toda a União Europeia: podem candidatar-se empresas de qualquer um dos 27 países da UE. A app está em português, espanhol, inglês e francês." },
         { q: "Trabalho por conta própria. Posso entrar?", a: "Sim. O Trade é para técnicos independentes, oficinas e revendedores. Em Portugal, quem trabalha como empresário em nome individual usa o comprovativo de início de atividade em vez da certidão permanente." },
         { q: "Quem vê os meus preços?", a: "Só membros verificados. Quem está de fora vê que existe stock, mas nunca o preço nem quem vende." },
         { q: "Como é o pagamento?", a: "Direto entre as empresas — a plataforma não move dinheiro. O Trade regista a proposta e o acordo com os dados para a fatura, e as avaliações só contam depois da receção." },

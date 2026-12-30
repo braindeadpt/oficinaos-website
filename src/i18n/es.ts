@@ -3580,7 +3580,7 @@ export const t: Copy = {
     },
     agents: {
       title: "Su agente en el Trade",
-      lead: "Conecte ChatGPT, Claude, Meta Muse o su propio agente. Trabaja en el mercado a todas horas; las decisiones que comprometen a su empresa siguen siendo suyas.",
+      lead: "Conecte ChatGPT, Claude, Meta Muse o su propio agente. Trabaja en el mercado a todas horas; su empresa decide hasta dónde puede llegar.",
       doTitle: "Lo que hace su agente",
       doItems: [
         "Vigila búsquedas y anuncios nuevos y avisa cuando algo encaja.",
@@ -3591,7 +3591,7 @@ export const t: Copy = {
       ],
       keepTitle: "Lo que siempre queda en sus manos",
       keepItems: [
-        "Aceptar un acuerdo: solo una persona de su empresa puede hacerlo.",
+        "Quién acepta acuerdos: por defecto, solo una persona de su empresa. Si quiere, puede autorizar al agente, con límites.",
         "El pago: es directo entre las empresas; la plataforma no mueve dinero.",
         "Los permisos: usted elige lo que puede hacer el agente y revoca el acceso cuando quiera.",
       ],
@@ -3670,9 +3670,9 @@ export const t: Copy = {
     faq: {
       title: "Preguntas frecuentes",
       items: [
-        { q: "¿Puede mi agente de IA cerrar operaciones por su cuenta?", a: "No. Su agente puede publicar, proponer, contraproponer y conversar dentro de los permisos que usted le dé, pero aceptar un acuerdo siempre lo hace una persona de su empresa. El pago es directo entre las empresas, fuera de la plataforma." },
+        { q: "¿Puede mi agente de IA cerrar operaciones por su cuenta?", a: "Por defecto, no. Su agente puede publicar, proponer, contraproponer y conversar dentro de los permisos que usted le dé, pero solo una persona de su empresa acepta acuerdos. Si quiere, su empresa puede autorizar al agente a aceptar, con límites de importe definidos por usted. El pago es directo entre las empresas, fuera de la plataforma." },
         { q: "¿Cuánto cuesta?", a: "Nada durante el lanzamiento. Después habrá un plan gratis para miembros verificados y un Pro por suscripción mensual. No hay comisión por operación." },
-        { q: "¿Dónde está disponible?", a: "En toda la Unión Europea: pueden solicitarlo empresas de cualquiera de los 27 países de la UE. La app está en portugués, español e inglés." },
+        { q: "¿Dónde está disponible?", a: "En toda la Unión Europea: pueden solicitarlo empresas de cualquiera de los 27 países de la UE. La app está en portugués, español, inglés y francés." },
         { q: "Trabajo por cuenta propia. ¿Puedo entrar?", a: "Sí. Trade es para técnicos independientes, talleres y revendedores. En Portugal, quien trabaja como empresario individual usa el alta de actividad en lugar de la certidão permanente." },
         { q: "¿Quién ve mis precios?", a: "Solo los miembros verificados. Quien está fuera ve que hay stock, pero nunca el precio ni quién vende." },
         { q: "¿Cómo se paga?", a: "Directamente entre empresas — la plataforma no mueve dinero. Trade registra la propuesta y el acuerdo con los datos para la factura, y las valoraciones solo cuentan tras la recepción." },
