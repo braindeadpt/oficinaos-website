@@ -1,5 +1,5 @@
 ---
-// /diag (fase 3): hero (ecrã real) → o que faz → ecrãs → relatório de exemplo → ligação à
+// /diag (fase 3): hero (telemóvel por dentro) → o que faz → ecrãs → relatório de exemplo → ligação à
 // OficinaOS → compatibilidade → FAQ → descarregar. A documentação continua em /docs/diag/.
 import type { Copy } from "../../i18n/pt";
 import type { Locale } from "../../i18n/utils";
@@ -83,7 +83,7 @@ const directZip = !!rel && rel.zipUrl !== rel.url;
                 <a href={localeUrl(locale, "/coruja/")} class="mt-3 inline-block font-semibold text-link underline underline-offset-2 hover:text-primary-hover">{t.corujaPage.diagLink}</a>
               )}
             </figcaption>
-            <img src={`/screenshots/diag/${s.img}-${locale}.webp`} width="1264" height="683" alt={s.alt} class="h-auto w-full rounded-lg border border-border shadow-md" loading="lazy" decoding="async" />
+            <img src={`/screenshots/diag/${s.img}-${locale}.webp`} width={s.img === "diagnostico" ? 1424 : 1264} height={s.img === "diagnostico" ? 821 : 683} alt={s.alt} class="h-auto w-full rounded-lg border border-border shadow-md" loading="lazy" decoding="async" />
           </figure>
         ))
       }

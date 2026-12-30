@@ -3,6 +3,7 @@
   "alternativas-software-oficina-1097b6f7cb.jpg": null,
   "deixar-excel-papel-34b8650977.jpg": null,
   "diag-01646a6af6.jpg": null,
+  "diag-844594edd0.jpg": null,
   "diag-ad4f03631d.jpg": null,
   "docs-926e0125cb.jpg": null,
   "docs-ai-analyst-8d8c8fd71d.jpg": null,
@@ -22,6 +23,7 @@
   "en-7f5b508f31.jpg": null,
   "en-alternativas-software-oficina-f9acb5b516.jpg": null,
   "en-deixar-excel-papel-3e5de313b5.jpg": null,
+  "en-diag-d2ba037836.jpg": null,
   "en-diag-d2f93d1d79.jpg": null,
   "en-diag-e1b14dbae4.jpg": null,
   "en-docs-31af874bca.jpg": null,
@@ -59,6 +61,7 @@
   "es-alternativas-software-oficina-49f0dc8f1b.jpg": null,
   "es-deixar-excel-papel-cdc930e065.jpg": null,
   "es-diag-2063304cca.jpg": null,
+  "es-diag-269f2c0dad.jpg": null,
   "es-diag-fd097267d3.jpg": null,
   "es-docs-02f38bf67a.jpg": null,
   "es-docs-ai-analyst-ef4015f216.jpg": null,
@@ -122,9 +125,9 @@
   "title": "Do papel e do Excel para um programa de gestão"
  },
  "diag": {
-  "file": "diag-844594edd0.jpg",
-  "hash": "844594edd0",
-  "title": "Ligue o cabo. O relatório faz o resto."
+  "file": "diag-974dbfdc19.jpg",
+  "hash": "974dbfdc19",
+  "title": "Ligue o cabo. Saiba o que tem e como resolver."
  },
  "docs": {
   "file": "docs-e768cf6509.jpg",
@@ -217,9 +220,9 @@
   "title": "From paper and Excel to management software"
  },
  "en-diag": {
-  "file": "en-diag-d2ba037836.jpg",
-  "hash": "d2ba037836",
-  "title": "Plug in the cable. The report writes itself."
+  "file": "en-diag-8c06f39055.jpg",
+  "hash": "8c06f39055",
+  "title": "Plug in the cable. See what's wrong and how to fix it."
  },
  "en-docs": {
   "file": "en-docs-4dd0ccd6ec.jpg",
@@ -387,9 +390,9 @@
   "title": "Del papel y del Excel a un programa de gestión"
  },
  "es-diag": {
-  "file": "es-diag-269f2c0dad.jpg",
-  "hash": "269f2c0dad",
-  "title": "Conecta el cable. El informe se escribe solo."
+  "file": "es-diag-163a578b42.jpg",
+  "hash": "163a578b42",
+  "title": "Conecta el cable. Descubre qué tiene y cómo resolverlo."
  },
  "es-docs": {
   "file": "es-docs-885a69f83d.jpg",

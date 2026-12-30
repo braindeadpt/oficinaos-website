@@ -36,41 +36,40 @@
   }
 }
 
-/* ───────────── 4 · Trade: frase → filtros → anúncios ─────────────
-   Estado base = pesquisa resolvida (nota da IA, chips e anúncios visíveis). Com movimento
-   permitido, corre UMA vez: a nota da IA aparece, os chips entram um a um e depois os
-   anúncios sobem para o lugar. A opacidade salta 0 → 1 (steps) em vez de fundir: texto
-   semitransparente a meio da animação reprovava o contraste no Lighthouse; o movimento
-   (transform) continua suave. */
-@media (prefers-reduced-motion: no-preference) {
-  .trd-search .trd-ai {
-    animation:
-      trd-rise var(--dur-3) var(--ease-out) both,
-      trd-show var(--dur-3) steps(1, jump-start) both;
-    animation-delay: 0.5s;
-  }
-  .trd-search .trd-chip {
-    animation:
-      trd-pop var(--dur-2) var(--ease-out) both,
-      trd-show var(--dur-2) steps(1, jump-start) both;
-  }
-  .trd-search .trd-row {
-    animation:
-      trd-rise var(--dur-3) var(--ease-out) both,
-      trd-show var(--dur-3) steps(1, jump-start) both;
-  }
-  .trd-chip:nth-child(1) { animation-delay: 0.9s; }
-  .trd-chip:nth-child(2) { animation-delay: 1.05s; }
-  .trd-chip:nth-child(3) { animation-delay: 1.2s; }
-  .trd-chip:nth-child(4) { animation-delay: 1.35s; }
-  .trd-chip:nth-child(5) { animation-delay: 1.5s; }
-  .trd-chip:nth-child(6) { animation-delay: 1.65s; }
-  .trd-row:nth-child(1) { animation-delay: 2.1s; }
-  .trd-row:nth-child(2) { animation-delay: 2.3s; }
-  .trd-row:nth-child(3) { animation-delay: 2.5s; }
+/* ───────────── 4 · Trade e Diag: cenas dos heros ─────────────
+   Estado base = cena completa. Com movimento permitido corre UMA vez. Trade: o pedido, a
+   resposta do agente e a decisão entram por ordem. Diag: a linha sobe do cabo até às peças
+   e só depois aparecem as leituras. A opacidade salta 0 → 1 (steps) em vez de fundir: texto
+   semitransparente a meio da animação reprovava o contraste no Lighthouse. */
+.dgs-line {
+  transform-box: fill-box;
+  transform-origin: 0 100%;
 }
-@keyframes trd-pop {
-  from { transform: scale(0.85); }
+@media (prefers-reduced-motion: no-preference) {
+  .trd-msg,
+  .dgs-read {
+    animation:
+      trd-rise var(--dur-3) var(--ease-out) both,
+      trd-show var(--dur-3) steps(1, jump-start) both;
+  }
+  .trd-msg:nth-child(1) { animation-delay: 0.4s; }
+  .trd-msg:nth-child(2) { animation-delay: 0.9s; }
+  .trd-msg:nth-child(3) { animation-delay: 1.4s; }
+  .dgs-line { animation: dgs-up 0.3s linear both; }
+  .dgs-line-x { animation-name: dgs-across; animation-duration: 0.1s; }
+  .dgs-line-1 { animation-delay: 0.3s; }
+  .dgs-line-2 { animation-delay: 0.6s; }
+  .dgs-line-3 { animation-delay: 0.7s; animation-duration: 0.5s; }
+  .dgs-line-4 { animation-delay: 0.95s; }
+  .dgs-read-storage { animation-delay: 1.05s; }
+  .dgs-read-cpu { animation-delay: 1.2s; }
+  .dgs-read-ai { animation-delay: 1.5s; }
+}
+@keyframes dgs-up {
+  from { transform: scaleY(0); }
+}
+@keyframes dgs-across {
+  from { transform: scaleX(0); }
 }
 @keyframes trd-rise {
   from { transform: translateY(8px); }
