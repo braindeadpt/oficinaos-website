@@ -2395,21 +2395,28 @@ export const t: Copy = {
     metaDesc:
       "Free Windows app that reads Android and iPhone over a cable, explains problems in plain language and keeps the before and after. With an AI Assistant.",
     hero: {
-      label: "OficinaOS Diag",
-      title: "Plug in the cable. The report writes itself.",
-      subtitle:
-        "Free Windows app that reads Android and iPhone over USB, shows what is fine and what needs attention, and helps you fix it. The reading runs on the PC, no account.",
+      title: "Plug in the cable.",
+      titleLine: "See what's wrong and how to fix it.",
+      subtitle: "Diag reads Android and iPhone from the inside, without opening them, and helps you fix them step by step.",
       cta: "Download for Windows",
       ctaSecondary: "See a sample report",
-      note: "Windows 10/11 · free · no account · open source (MIT)",
-      frameTitle: "Diagnosis",
-      frameCaption:
-        "OficinaOS Diag diagnosis screen with sample data: a Samsung Galaxy S21 with an unresponsive screen area, the battery at 87% and the AI Assistant alongside.",
+      note: "Free, no account, open source (MIT). Windows 10 and 11.",
+      sceneCaption:
+        "Illustration with sample data: the inside of a phone connected by cable to OficinaOS Diag. The battery is worn, at 71% of its original capacity, the processor reaches 62 °C under load and storage is 42% full. The AI Assistant suggests replacing the battery and measuring again.",
+      battery: { value: "71%", label: "Worn battery" },
+      cpu: { value: "62 °C", label: "Processor hot under load" },
+      storage: { value: "42%", label: "Storage used" },
+      ai: {
+        name: "AI Assistant",
+        text: "The battery only holds 71% of its original charge. Replace it and measure again.",
+        action: "See the steps",
+      },
     },
     shots: {
       title: "Inside the app",
       lead: "Real screens from the current version, with sample data in Portuguese.",
       items: [
+        { img: "diagnostico", title: "The whole diagnosis on one screen", text: "It brings together what it read over the cable and the tests done on the phone. In the screen test, slide your finger and see the areas that don't respond.", alt: "OficinaOS Diag diagnosis screen with sample data: a Samsung Galaxy S21 with an unresponsive screen area, the battery at 87% and the AI Assistant alongside." },
         { img: "coruja", title: "Install Coruja", text: "Turns an Android into a simple, safe phone for grandparents. The AI Assistant prepares, installs and sets it up; you confirm the important steps.", alt: "Coruja installation page in OficinaOS Diag, with the Coruja screen on the left and the button to install with AI." },
         { img: "entregar", title: "Before and after the repair", text: "Diag measures again and compares with the previous reading. It only confirms what both readings show.", alt: "Hand-over page in OficinaOS Diag, with the table comparing the previous reading with the current one." },
         { img: "naoliga", title: "The phone won't turn on", text: "The app listens to the cable and tells you whether the computer senses the phone, which mode it is in and what to try, in order.", alt: "“The phone won't turn on” page in OficinaOS Diag, with the cable result and the steps to try." },
@@ -3517,32 +3524,32 @@ export const t: Copy = {
     metaDesc:
       "B2B exchange where verified technicians and shops buy and sell parts, devices and lots — and your AI agent negotiates too. No consumers, no commissions. Across the EU.",
     hero: {
-      label: "OficinaOS Trade",
-      badge: "Free at launch",
       titleBefore: "The B2B",
       titleHighlight: "exchange",
       titleAfter: "for parts and devices.",
       titleAgentLine: "Your AI agent negotiates too.",
       subtitle:
-        "The network where verified technicians, repair shops, resellers and distributors buy and sell devices, parts and lots, in bulk or one at a time. No consumers, no minimums, no commission per deal.",
-      cta: "Apply — it's free",
+        "Buy and sell between verified businesses across the European Union. Paste the link to your list and the catalogue updates every day.",
+      cta: "Apply, it's free",
       ctaSecondary: "Browse the market",
-      note: "Verified businesses only · Across the European Union",
-      frameTitle: "Market",
-      frameCaption:
-        "Illustrative recreation of OficinaOS Trade search with sample data: the phrase «10 iPhone 13 screens in Porto, original» becomes filters (part, screen, original new, iPhone 13, Porto, stock of at least 10) and three matching listings appear, with the price reserved for verified members.",
-      query: "10 iPhone 13 screens in Porto, original",
-      searchButton: "Search",
-      aiApplied: "Filters suggested by AI from your phrase.",
-      aiBeta: "beta",
-      aiUndo: "Search the text only",
-      chips: ["Part", "Screen", "Original new", "iPhone 13", "Porto", "stock ≥ 10"],
-      results: [
-        ["iPhone 13 OLED screen", "Part · Original new · New", "Porto", "×12"],
-        ["iPhone 13 screens · lot", "Lot · Original new · New", "Porto", "×25"],
-        ["iPhone 13 screen with frame", "Part · Original new · New", "Porto", "×10"],
+      note: "Verified businesses only. No commission per deal. Free at launch.",
+      sceneCaption:
+        "Illustration with sample data: a shop adds the link to its list and gets a single listing with 340 items. A repair shop is looking for 20 iPhone 12 batteries, the shop's agent replies with a proposal and the shop decides whether to accept.",
+      link: "shop.example/list",
+      linkRead: "Read today",
+      catalogue: "Your catalogue",
+      catalogueCount: "340 items, one listing",
+      items: [
+        ["iPhone 13 OLED screen", "12 pcs"],
+        ["iPhone 12 battery", "35 pcs"],
+        ["Galaxy S21 charging port", "18 pcs"],
       ],
-      priceLock: "Price visible to verified members",
+      buyer: "Repair shop in Braga",
+      request: "Looking for 20 iPhone 12 batteries",
+      agent: "Your agent",
+      reply: "I have 35. I can ship 20 in 24 hours.",
+      decision: "Accepting is up to you",
+      review: "Review and accept",
     },
     how: {
       title: "How it works",
@@ -3575,7 +3582,7 @@ export const t: Copy = {
     },
     agents: {
       title: "Your agent on the Trade",
-      lead: "Connect ChatGPT, Claude, Meta Muse or your own agent. It works the market around the clock; the decisions that commit your company stay with you.",
+      lead: "Connect ChatGPT, Claude, Meta Muse or your own agent. It works the market around the clock; your company decides how far it can go.",
       doTitle: "What your agent does",
       doItems: [
         "Watches new requests and listings and flags what fits.",
@@ -3586,7 +3593,7 @@ export const t: Copy = {
       ],
       keepTitle: "What always stays with you",
       keepItems: [
-        "Accepting a deal: only a person at your company can do it.",
+        "Who accepts deals: by default, only a person at your company. If you want, you can authorise the agent, within limits.",
         "Payment: it goes directly between companies; the platform never moves money.",
         "Permissions: you choose what the agent can do and revoke access whenever you want.",
       ],
@@ -3665,9 +3672,9 @@ export const t: Copy = {
     faq: {
       title: "Frequently asked questions",
       items: [
-        { q: "Can my AI agent close deals on its own?", a: "No. Your agent can publish, make offers, counter and chat within the permissions you give it, but accepting a deal is always done by a person at your company. Payment goes directly between companies, outside the platform." },
+        { q: "Can my AI agent close deals on its own?", a: "Not by default. Your agent can publish, make offers, counter and chat within the permissions you give it, but only a person at your company accepts deals. If you want, your company can authorise the agent to accept, within value limits you set. Payment goes directly between companies, outside the platform." },
         { q: "How much does it cost?", a: "Nothing during launch. After that there will be a free plan for verified members and a monthly Pro subscription. There is no per-deal commission." },
-        { q: "Where is it available?", a: "Across the whole European Union: businesses based in any of the 27 EU countries can apply. The app is available in Portuguese, Spanish and English." },
+        { q: "Where is it available?", a: "Across the whole European Union: businesses based in any of the 27 EU countries can apply. The app is available in Portuguese, Spanish, English and French." },
         { q: "I'm self-employed. Can I join?", a: "Yes. Trade is for independent technicians, repair shops and resellers. In Portugal, sole traders use their start-of-activity proof instead of the permanent certificate." },
         { q: "Who sees my prices?", a: "Only verified members. Outsiders can see stock exists, never the price or the seller." },
         { q: "How does payment work?", a: "Directly between businesses — the platform never moves money. Trade records the offer and agreement with invoicing details, and reviews only count after delivery." },

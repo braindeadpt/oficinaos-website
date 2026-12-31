@@ -1,11 +1,12 @@
 ---
-// Hero de /diag: ecrã real do programa, com dados de exemplo (a legenda acessível está no UiFrame).
-// A janela leva vt-product-diag: morph a partir da célula Diag do bento da home.
+// Hero de /diag: o telemóvel visto por dentro e o cabo a chegar às peças que o Diag lê.
+// Só mostra leituras feitas com o cabo (o teste de toque faz-se com o dedo e está em #screens).
+// O telemóvel leva vt-product-diag: morph a partir da célula Diag do bento da home.
 import type { Copy } from "../../i18n/pt";
 import type { Locale } from "../../i18n/utils";
 import { localeUrl } from "../../i18n/utils";
 import Icon from "../Icon.astro";
-import UiFrame from "../ui/UiFrame.astro";
+import DiagPhone from "./DiagPhone.astro";
 
 interface Props {
   t: Copy;
@@ -16,21 +17,17 @@ const h = t.diagPage.hero;
 ---
 
 <section data-product="diag" class="product-hero relative isolate overflow-x-clip" aria-labelledby="diag-hero-title">
-  <div class="bg-tech-grid tech-grid-fade pointer-events-none absolute inset-0 -z-10" aria-hidden="true"></div>
-  <div class="mx-auto grid max-w-7xl items-center gap-12 px-4 pt-10 pb-16 sm:px-6 sm:pt-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14 lg:pt-20 lg:pb-24">
+  <div class="mx-auto grid max-w-7xl items-center gap-8 px-4 pt-6 pb-14 sm:px-6 sm:pt-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-16 lg:pt-12 lg:pb-20">
     <div class="min-w-0">
-      <p class="product-eyebrow text-sm font-semibold text-product">
-        <span class="h-2.5 w-2.5 rounded-full bg-product" aria-hidden="true"></span>
-        {h.label}
-      </p>
       <h1
         id="diag-hero-title"
-        class="mt-4 text-[clamp(2.25rem,5.2vw,3.5rem)] leading-[1.05] font-extrabold tracking-[-0.03em] text-balance text-text"
+        class="text-[clamp(2.125rem,5.2vw,3.625rem)] leading-[1.05] font-extrabold tracking-[-0.035em] text-balance text-text"
       >
         {h.title}
+        <span class="block text-product">{h.titleLine}</span>
       </h1>
-      <p class="mt-5 max-w-xl text-pretty text-lg text-text-muted sm:text-xl">{h.subtitle}</p>
-      <div class="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:gap-5">
+      <p class="mt-4 max-w-xl text-pretty text-lg text-text-muted sm:mt-5 sm:text-xl">{h.subtitle}</p>
+      <div class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-1 sm:mt-8">
         <a
           href="#download"
           class="product-cta inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-product px-6 text-md font-semibold text-on-product hover:bg-product-hover"
@@ -40,21 +37,42 @@ const h = t.diagPage.hero;
         </a>
         <a
           href="#report"
-          class="inline-flex h-12 items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-3 text-md font-semibold text-link underline decoration-border-strong underline-offset-4 transition-colors hover:text-primary-hover sm:justify-start"
+          class="inline-flex h-12 items-center whitespace-nowrap text-md font-semibold text-link underline decoration-border-strong underline-offset-4 transition-colors hover:text-primary-hover"
         >
           {h.ctaSecondary}
         </a>
       </div>
       <p class="mt-3 text-sm text-text-muted">
-        {h.note} ·
+        {h.note}
         <a href={localeUrl(locale, "/docs/diag/")} class="text-link underline underline-offset-2 hover:text-primary-hover">{t.diagPage.docsLink}</a>
       </p>
     </div>
 
-    <div class="product-stage min-w-0">
-      <UiFrame appName="OficinaOS Diag" title={h.frameTitle} product="diag" caption={h.frameCaption} vt="vt-product-diag">
-        <img src={`/screenshots/diag/diagnostico-${locale}.webp`} width="1424" height="821" alt="" class="block h-auto w-full" fetchpriority="high" />
-      </UiFrame>
-    </div>
+    <figure class="mx-auto w-full min-w-0 max-w-[40rem]">
+      <div class="relative" aria-hidden="true">
+        <div class="relative">
+          <DiagPhone battery={h.battery} class="vt-product-diag w-[52%] sm:w-[45%]" />
+          {
+            [
+              { ...h.cpu, pos: "top-[16.3%]", read: "dgs-read-cpu", tone: "text-[var(--oos-color-warning)]" },
+              { ...h.storage, pos: "top-[42.3%]", read: "dgs-read-storage", tone: "text-text" },
+            ].map((r) => (
+              <p class:list={["absolute right-0 left-[58%] -mt-4 sm:left-1/2 sm:-mt-6", r.pos]}>
+                <span class:list={["dgs-read block", r.read]}>
+                  <span class:list={["num block font-display text-[1.75rem] leading-8 font-extrabold tracking-[-0.03em] sm:text-4xl sm:leading-12", r.tone]}>{r.value}</span>
+                  <span class="block text-sm text-text-muted sm:text-lg">{r.label}</span>
+                </span>
+              </p>
+            ))
+          }
+        </div>
+        <div class="dgs-read dgs-read-ai rounded-2xl border border-border bg-surface p-4 shadow-lg sm:absolute sm:right-0 sm:bottom-[9%] sm:left-1/2 sm:p-5">
+          <p class="text-sm font-bold text-product">{h.ai.name}</p>
+          <p class="mt-1 text-pretty text-md text-text sm:text-base">{h.ai.text}</p>
+          <span class="mt-3 inline-flex rounded-full bg-product px-4 py-2 text-sm font-semibold text-on-product">{h.ai.action}</span>
+        </div>
+      </div>
+      <figcaption class="sr-only">{h.sceneCaption}</figcaption>
+    </figure>
   </div>
 </section>

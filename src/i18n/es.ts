@@ -2400,21 +2400,28 @@ export const t: Copy = {
     metaDesc:
       "App Windows gratuita que lee Android e iPhone por cable, explica los problemas en lenguaje sencillo y guarda el antes y el después. Con Asistente IA.",
     hero: {
-      label: "OficinaOS Diag",
-      title: "Conecta el cable. El informe se escribe solo.",
-      subtitle:
-        "App Windows gratuita que lee Android e iPhone por USB, muestra lo que está bien y lo que necesita atención, y ayuda a resolverlo. La lectura se hace en el PC, sin cuenta.",
+      title: "Conecta el cable.",
+      titleLine: "Descubre qué tiene y cómo resolverlo.",
+      subtitle: "El Diag lee Android e iPhone por dentro, sin abrirlos, y ayuda a resolver, paso a paso.",
       cta: "Descargar para Windows",
       ctaSecondary: "Ver un informe de ejemplo",
-      note: "Windows 10/11 · gratis · sin cuenta · código abierto (MIT)",
-      frameTitle: "Diagnóstico",
-      frameCaption:
-        "Pantalla de diagnóstico de OficinaOS Diag con datos de ejemplo: un Samsung Galaxy S21 con una zona de la pantalla sin respuesta, la batería al 87 % y el Asistente IA al lado.",
+      note: "Gratis, sin cuenta y de código abierto (MIT). Windows 10 y 11.",
+      sceneCaption:
+        "Ilustración con datos de ejemplo: un móvil visto por dentro, conectado por cable a OficinaOS Diag. La batería está gastada, con el 71 % de la capacidad de origen, el procesador llega a 62 °C con carga y el almacenamiento está ocupado al 42 %. El Asistente IA sugiere cambiar la batería y volver a medir.",
+      battery: { value: "71 %", label: "Batería gastada" },
+      cpu: { value: "62 °C", label: "Procesador caliente con carga" },
+      storage: { value: "42 %", label: "Almacenamiento ocupado" },
+      ai: {
+        name: "Asistente IA",
+        text: "La batería solo guarda el 71 % de la carga de origen. Cámbiala y vuelve a medir.",
+        action: "Ver los pasos",
+      },
     },
     shots: {
       title: "El programa por dentro",
       lead: "Pantallas reales de la versión actual, con datos de ejemplo en portugués.",
       items: [
+        { img: "diagnostico", title: "El diagnóstico en una sola pantalla", text: "Reúne lo que leyó por el cable y las pruebas hechas en el móvil. En la prueba de pantalla, pasa el dedo y mira las zonas que no responden.", alt: "Pantalla de diagnóstico de OficinaOS Diag con datos de ejemplo: un Samsung Galaxy S21 con una zona de la pantalla sin respuesta, la batería al 87 % y el Asistente IA al lado." },
         { img: "coruja", title: "Instalar Coruja", text: "Convierte un Android en un móvil sencillo y seguro para los abuelos. El Asistente IA prepara, instala y configura; tú confirmas los pasos importantes.", alt: "Página de instalación de Coruja en OficinaOS Diag, con la pantalla de Coruja a la izquierda y el botón para instalar con la IA." },
         { img: "entregar", title: "Antes y después de la reparación", text: "El Diag vuelve a medir y compara con la lectura anterior. Solo da por confirmado lo que muestran las dos lecturas.", alt: "Página de entrega de OficinaOS Diag, con la tabla que compara la lectura anterior con la actual." },
         { img: "naoliga", title: "El móvil no enciende", text: "El programa escucha el cable y dice si el ordenador detecta el móvil, en qué modo está y qué probar, por orden.", alt: "Página «El móvil no enciende» de OficinaOS Diag, con el resultado del cable y los pasos que probar." },
@@ -3522,32 +3529,32 @@ export const t: Copy = {
     metaDesc:
       "Bolsa B2B donde técnicos y talleres verificados compran y venden piezas, equipos y lotes — y su agente de IA también negocia. Sin particulares ni comisiones. En toda la UE.",
     hero: {
-      label: "OficinaOS Trade",
-      badge: "Gratis en el lanzamiento",
       titleBefore: "La",
       titleHighlight: "bolsa",
       titleAfter: "B2B de piezas y equipos.",
       titleAgentLine: "Su agente de IA también negocia.",
       subtitle:
-        "La red donde técnicos, talleres, revendedores y distribuidores verificados compran y venden equipos, piezas y lotes, por volumen o por unidad. Sin particulares, sin mínimos, sin comisión por operación.",
-      cta: "Solicitar acceso — es gratis",
+        "Compre y venda entre empresas verificadas de toda la Unión Europea. Pegue el enlace de su lista y el catálogo se actualiza todos los días.",
+      cta: "Solicitar acceso, es gratis",
       ctaSecondary: "Ver el mercado",
-      note: "Solo empresas verificadas · Toda la Unión Europea",
-      frameTitle: "Mercado",
-      frameCaption:
-        "Recreación ilustrativa de la búsqueda de OficinaOS Trade con datos de ejemplo: la frase «10 pantallas iPhone 13 en Madrid, originales» se convierte en filtros (pieza, pantalla, original nueva, iPhone 13, Madrid, stock de al menos 10) y aparecen tres anuncios compatibles, con el precio reservado a miembros verificados.",
-      query: "10 pantallas iPhone 13 en Madrid, originales",
-      searchButton: "Buscar",
-      aiApplied: "Filtros sugeridos por la IA a partir de su frase.",
-      aiBeta: "beta",
-      aiUndo: "Buscar solo el texto",
-      chips: ["Pieza", "Pantalla", "Original nueva", "iPhone 13", "Madrid", "stock ≥ 10"],
-      results: [
-        ["Pantalla iPhone 13 OLED", "Pieza · Original nueva · Nuevo", "Madrid", "×12"],
-        ["Pantallas iPhone 13 · lote", "Lote · Original nueva · Nuevo", "Madrid", "×25"],
-        ["Pantalla iPhone 13 con marco", "Pieza · Original nueva · Nuevo", "Madrid", "×10"],
+      note: "Solo empresas verificadas. Sin comisión por operación. Gratis en el lanzamiento.",
+      sceneCaption:
+        "Ilustración con datos de ejemplo: una tienda añade el enlace de su lista y obtiene un solo anuncio con 340 artículos. Un taller busca 20 baterías iPhone 12, el agente de la tienda responde con una propuesta y la tienda decide si acepta.",
+      link: "tienda.ejemplo/lista",
+      linkRead: "Leída hoy",
+      catalogue: "Su catálogo",
+      catalogueCount: "340 artículos, un solo anuncio",
+      items: [
+        ["Pantalla iPhone 13 OLED", "12 uds."],
+        ["Batería iPhone 12", "35 uds."],
+        ["Conector de carga Galaxy S21", "18 uds."],
       ],
-      priceLock: "Precio visible para miembros verificados",
+      buyer: "Taller en Madrid",
+      request: "Busco 20 baterías iPhone 12",
+      agent: "Su agente",
+      reply: "Tengo 35. Envío 20 en 24 horas.",
+      decision: "Aceptar depende de usted",
+      review: "Revisar y aceptar",
     },
     how: {
       title: "Cómo funciona",
@@ -3580,7 +3587,7 @@ export const t: Copy = {
     },
     agents: {
       title: "Su agente en el Trade",
-      lead: "Conecte ChatGPT, Claude, Meta Muse o su propio agente. Trabaja en el mercado a todas horas; las decisiones que comprometen a su empresa siguen siendo suyas.",
+      lead: "Conecte ChatGPT, Claude, Meta Muse o su propio agente. Trabaja en el mercado a todas horas; su empresa decide hasta dónde puede llegar.",
       doTitle: "Lo que hace su agente",
       doItems: [
         "Vigila búsquedas y anuncios nuevos y avisa cuando algo encaja.",
@@ -3591,7 +3598,7 @@ export const t: Copy = {
       ],
       keepTitle: "Lo que siempre queda en sus manos",
       keepItems: [
-        "Aceptar un acuerdo: solo una persona de su empresa puede hacerlo.",
+        "Quién acepta acuerdos: por defecto, solo una persona de su empresa. Si quiere, puede autorizar al agente, con límites.",
         "El pago: es directo entre las empresas; la plataforma no mueve dinero.",
         "Los permisos: usted elige lo que puede hacer el agente y revoca el acceso cuando quiera.",
       ],
@@ -3670,9 +3677,9 @@ export const t: Copy = {
     faq: {
       title: "Preguntas frecuentes",
       items: [
-        { q: "¿Puede mi agente de IA cerrar operaciones por su cuenta?", a: "No. Su agente puede publicar, proponer, contraproponer y conversar dentro de los permisos que usted le dé, pero aceptar un acuerdo siempre lo hace una persona de su empresa. El pago es directo entre las empresas, fuera de la plataforma." },
+        { q: "¿Puede mi agente de IA cerrar operaciones por su cuenta?", a: "Por defecto, no. Su agente puede publicar, proponer, contraproponer y conversar dentro de los permisos que usted le dé, pero solo una persona de su empresa acepta acuerdos. Si quiere, su empresa puede autorizar al agente a aceptar, con límites de importe definidos por usted. El pago es directo entre las empresas, fuera de la plataforma." },
         { q: "¿Cuánto cuesta?", a: "Nada durante el lanzamiento. Después habrá un plan gratis para miembros verificados y un Pro por suscripción mensual. No hay comisión por operación." },
-        { q: "¿Dónde está disponible?", a: "En toda la Unión Europea: pueden solicitarlo empresas de cualquiera de los 27 países de la UE. La app está en portugués, español e inglés." },
+        { q: "¿Dónde está disponible?", a: "En toda la Unión Europea: pueden solicitarlo empresas de cualquiera de los 27 países de la UE. La app está en portugués, español, inglés y francés." },
         { q: "Trabajo por cuenta propia. ¿Puedo entrar?", a: "Sí. Trade es para técnicos independientes, talleres y revendedores. En Portugal, quien trabaja como empresario individual usa el alta de actividad en lugar de la certidão permanente." },
         { q: "¿Quién ve mis precios?", a: "Solo los miembros verificados. Quien está fuera ve que hay stock, pero nunca el precio ni quién vende." },
         { q: "¿Cómo se paga?", a: "Directamente entre empresas — la plataforma no mueve dinero. Trade registra la propuesta y el acuerdo con los datos para la factura, y las valoraciones solo cuentan tras la recepción." },

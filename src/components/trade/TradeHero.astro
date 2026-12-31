@@ -1,53 +1,41 @@
 ---
-// Hero de /trade (fase 4) — o momento «uau»: uma frase em linguagem natural vira filtros (chips)
-// e os anúncios compatíveis aparecem, com o preço reservado a membros verificados. É a pesquisa
-// real do Trade (F3b, beta) recriada em HTML com dados de exemplo.
-// Só CSS (transform/opacity, products.css §4), corre uma vez. O estado final é o estado base:
-// sem JS ou com prefers-reduced-motion vê-se a pesquisa resolvida.
-// A janela leva vt-product-trade: morph a partir da célula Trade do bento da home.
+// Hero de /trade: o link da lista vira um só anúncio com o catálogo inteiro, chega um pedido,
+// o agente responde e a pessoa decide. Recriação em HTML com dados de exemplo; a mesma cena
+// está na landing do Trade (oficinaos-market web/src/pages/landing.tsx).
+// Só CSS (transform/opacity, products.css §4), corre uma vez. O estado final é o estado base.
+// O catálogo leva vt-product-trade: morph a partir da célula Trade do bento da home.
 import type { Copy } from "../../i18n/pt";
 import { TRADE_APPLY_URL, TRADE_MARKET_URL } from "../../lib/products";
-import Icon from "../Icon.astro";
-import UiFrame from "../ui/UiFrame.astro";
 
 interface Props {
   t: Copy;
 }
 const { t } = Astro.props;
 const h = t.tradePage.hero;
-const x = '<path d="M18 6 6 18M6 6l12 12"/>';
+const MATCH = 1; // o artigo do catálogo que o pedido procura
 ---
 
 <section data-product="trade" class="product-hero relative isolate overflow-x-clip" aria-labelledby="trade-hero-title">
-  <div class="bg-tech-grid tech-grid-fade pointer-events-none absolute inset-0 -z-10" aria-hidden="true"></div>
-  <div class="mx-auto grid max-w-7xl items-center gap-12 px-4 pt-10 pb-16 sm:px-6 sm:pt-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14 lg:pt-20 lg:pb-24">
+  <div class="mx-auto grid max-w-7xl items-center gap-8 px-4 pt-6 pb-14 sm:px-6 sm:pt-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-16 lg:pt-16 lg:pb-24">
     <div class="min-w-0">
-      <p class="flex flex-wrap items-center gap-3 text-sm font-semibold text-product">
-        <span class="product-eyebrow">
-          <span class="h-2.5 w-2.5 rounded-full bg-product" aria-hidden="true"></span>
-          {h.label}
-        </span>
-        <span class="rounded-full bg-product-soft px-2.5 py-0.5 text-xs font-semibold text-on-product-soft">{h.badge}</span>
-      </p>
       <h1
         id="trade-hero-title"
-        class="mt-4 text-[clamp(2.25rem,5.2vw,3.5rem)] leading-[1.05] font-extrabold tracking-[-0.03em] text-balance text-text"
+        class="text-[clamp(2.125rem,5.2vw,3.625rem)] leading-[1.05] font-extrabold tracking-[-0.035em] text-balance text-text"
       >
-        {h.titleBefore} <span class="text-product">{h.titleHighlight}</span> {h.titleAfter}
-        <span class="mt-3 block text-[clamp(1.25rem,2.6vw,1.75rem)] leading-tight font-bold tracking-[-0.02em] text-text">{h.titleAgentLine}</span>
+        {h.titleBefore} {h.titleHighlight} {h.titleAfter}
+        <span class="mt-3 block text-[clamp(1.3rem,2.7vw,1.9rem)] leading-tight tracking-[-0.02em] text-product">{h.titleAgentLine}</span>
       </h1>
-      <p class="mt-5 max-w-xl text-pretty text-lg text-text-muted sm:text-xl">{h.subtitle}</p>
-      <div class="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:gap-5">
+      <p class="mt-4 max-w-xl text-pretty text-lg text-text-muted sm:mt-5 sm:text-xl">{h.subtitle}</p>
+      <div class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-1 sm:mt-8">
         <a
           href={TRADE_APPLY_URL}
-          class="product-cta inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-product px-6 text-md font-semibold text-on-product hover:bg-product-hover"
+          class="product-cta inline-flex h-12 items-center justify-center whitespace-nowrap rounded-full bg-product px-6 text-md font-semibold text-on-product hover:bg-product-hover"
         >
           {h.cta}
-          <Icon name="arrow" class="h-4 w-4" />
         </a>
         <a
           href={TRADE_MARKET_URL}
-          class="inline-flex h-12 items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-3 text-md font-semibold text-link underline decoration-border-strong underline-offset-4 transition-colors hover:text-primary-hover sm:justify-start"
+          class="inline-flex h-12 items-center whitespace-nowrap text-md font-semibold text-link underline decoration-border-strong underline-offset-4 transition-colors hover:text-primary-hover"
         >
           {h.ctaSecondary}
         </a>
@@ -55,55 +43,52 @@ const x = '<path d="M18 6 6 18M6 6l12 12"/>';
       <p class="mt-3 text-sm text-text-muted">{h.note}</p>
     </div>
 
-    <div class="product-stage min-w-0 xl:-mr-16">
-      <UiFrame appName="OficinaOS Trade" title={h.frameTitle} product="trade" caption={h.frameCaption} vt="vt-product-trade">
-        <div class="trd-search p-4 text-sm sm:p-5" aria-hidden="true">
-          <div class="flex items-center gap-2 rounded-lg border border-border-strong bg-bg py-1.5 pr-1.5 pl-3">
-            <Icon name="search" class="h-4 w-4 shrink-0 text-text-subtle" />
-            <span class="min-w-0 flex-1 truncate py-1 text-text">{h.query}</span>
-            <span class="hidden h-8 shrink-0 items-center rounded-md bg-product px-3 text-xs font-semibold text-on-product sm:inline-flex">{h.searchButton}</span>
+    <figure class="min-w-0">
+      <div aria-hidden="true">
+        <div class="vt-product-trade rounded-2xl border border-border bg-surface px-3.5 pt-3.5 pb-14 shadow-lg sm:mr-14 sm:px-5 sm:pt-5 sm:pb-16">
+          <div class="flex items-center gap-2.5 rounded-lg border border-border-strong bg-bg px-3 py-2.5 text-sm text-text-muted sm:text-md">
+            <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7" />
+            </svg>
+            <span class="min-w-0 truncate">{h.link}</span>
+            <span class="ml-auto shrink-0 font-semibold text-product">{h.linkRead}</span>
           </div>
-
-          <p class="trd-ai mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-text-muted">
-            <span class="rounded-full bg-product-soft px-2 py-0.5 font-semibold text-on-product-soft">{h.aiBeta}</span>
-            <span>{h.aiApplied}</span>
-            <span class="font-semibold text-link underline underline-offset-2">{h.aiUndo}</span>
+          <p class="mx-1 mt-5 mb-2 flex flex-wrap items-baseline justify-between gap-x-3">
+            <span class="font-display text-xl font-bold tracking-[-0.01em] text-text">{h.catalogue}</span>
+            <span class="text-sm text-text-muted">{h.catalogueCount}</span>
           </p>
-
-          <ul role="list" class="mt-3 flex flex-wrap gap-2">
+          <ul role="list" class="border-t border-border text-md">
             {
-              h.chips.map((c) => (
-                <li class="trd-chip inline-flex h-7 items-center gap-1.5 rounded-full border border-product bg-product-soft pr-2 pl-3 text-xs font-semibold text-on-product-soft">
-                  {c}
-                  <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" set:html={x} />
-                </li>
-              ))
-            }
-          </ul>
-
-          <ul role="list" class="mt-4 divide-y divide-border rounded-lg border border-border">
-            {
-              h.results.map(([title, meta, region, qty]) => (
-                <li class="trd-row grid grid-cols-[2.5rem_minmax(0,1fr)] items-center gap-x-3 gap-y-2 px-3 py-3 sm:grid-cols-[2.5rem_minmax(0,1fr)_auto]">
-                  <span class="grid h-10 w-10 place-items-center rounded-md bg-surface-2 text-text-subtle">
-                    <Icon name="smartphone" class="h-5 w-5" />
-                  </span>
-                  <span class="min-w-0">
-                    <span class="block truncate font-semibold text-text">{title}</span>
-                    <span class="block truncate text-xs text-text-muted">
-                      {meta} · {region} · <span class="num">{qty}</span>
-                    </span>
-                  </span>
-                  <span class="col-start-2 inline-flex w-fit items-center gap-1.5 rounded-md bg-surface-2 px-2 py-1 text-xs font-semibold text-text-muted sm:col-start-3">
-                    <Icon name="lock" class="h-3.5 w-3.5" />
-                    {h.priceLock}
-                  </span>
+              h.items.map(([name, qty], i) => (
+                <li
+                  class:list={[
+                    "flex justify-between gap-3 rounded-lg px-3 py-2.5",
+                    i === MATCH ? "bg-product-soft font-semibold text-on-product-soft" : "text-text",
+                  ]}
+                >
+                  <span class="min-w-0">{name}</span>
+                  <span class:list={["num shrink-0", i !== MATCH && "text-text-muted"]}>{qty}</span>
                 </li>
               ))
             }
           </ul>
         </div>
-      </UiFrame>
-    </div>
+        <div class="relative -mt-9 ml-3.5 grid grid-cols-[minmax(0,1fr)] gap-2.5 text-md sm:-mt-11 sm:ml-24">
+          <p class="trd-msg max-w-[19rem] rounded-2xl border border-border bg-surface px-4 py-3 text-text shadow-md sm:max-w-sm">
+            <span class="block text-sm text-text-muted">{h.buyer}</span>
+            {h.request}
+          </p>
+          <p class="trd-msg max-w-full justify-self-end rounded-2xl bg-product-soft px-4 py-3 text-on-product-soft shadow-md">
+            <span class="block text-sm">{h.agent}</span>
+            {h.reply}
+          </p>
+          <p class="trd-msg flex w-full max-w-[26rem] items-center justify-between gap-3 justify-self-end rounded-2xl bg-text py-2.5 pr-2.5 pl-4 text-sm font-semibold text-bg shadow-md">
+            <span>{h.decision}</span>
+            <span class="shrink-0 rounded-lg bg-product px-3.5 py-2 text-on-product">{h.review}</span>
+          </p>
+        </div>
+      </div>
+      <figcaption class="sr-only">{h.sceneCaption}</figcaption>
+    </figure>
   </div>
 </section>

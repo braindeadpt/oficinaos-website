@@ -2426,21 +2426,28 @@ export const t = {
     metaDesc:
       "App Windows grátis que lê Android e iPhone por cabo, explica os problemas em linguagem simples e guarda o antes e o depois. Com Assistente IA.",
     hero: {
-      label: "OficinaOS Diag",
-      title: "Ligue o cabo. O relatório faz o resto.",
-      subtitle:
-        "App Windows grátis que lê Android e iPhone por USB, mostra o que está bem e o que precisa de atenção, e ajuda a resolver. A leitura corre no PC, sem conta.",
+      title: "Ligue o cabo.",
+      titleLine: "Saiba o que tem e como resolver.",
+      subtitle: "O Diag lê Android e iPhone por dentro, sem os abrir, e ajuda a resolver, passo a passo.",
       cta: "Descarregar para Windows",
       ctaSecondary: "Ver um relatório de exemplo",
-      note: "Windows 10/11 · grátis · sem conta · código aberto (MIT)",
-      frameTitle: "Diagnóstico",
-      frameCaption:
-        "Ecrã de diagnóstico do OficinaOS Diag com dados de exemplo: um Samsung Galaxy S21 com uma zona do ecrã sem resposta, a bateria a 87 % e o Assistente IA ao lado.",
+      note: "Grátis, sem conta e de código aberto (MIT). Windows 10 e 11.",
+      sceneCaption:
+        "Ilustração com dados de exemplo: um telemóvel visto por dentro, ligado por cabo ao OficinaOS Diag. A bateria está gasta, com 71 % da capacidade de origem, o processador chega a 62 °C em esforço e o armazenamento está 42 % ocupado. O Assistente IA sugere trocar a bateria e voltar a medir.",
+      battery: { value: "71 %", label: "Bateria gasta" },
+      cpu: { value: "62 °C", label: "Processador quente em esforço" },
+      storage: { value: "42 %", label: "Armazenamento ocupado" },
+      ai: {
+        name: "Assistente IA",
+        text: "A bateria só guarda 71 % da carga de origem. Troque-a e volte a medir.",
+        action: "Ver os passos",
+      },
     },
     shots: {
       title: "O programa por dentro",
       lead: "Ecrãs reais da versão atual, com dados de exemplo.",
       items: [
+        { img: "diagnostico", title: "O diagnóstico num só ecrã", text: "Junta o que leu pelo cabo aos testes feitos no telemóvel. No teste do ecrã, passe o dedo e veja as zonas que não respondem.", alt: "Ecrã de diagnóstico do OficinaOS Diag com dados de exemplo: um Samsung Galaxy S21 com uma zona do ecrã sem resposta, a bateria a 87 % e o Assistente IA ao lado." },
         { img: "coruja", title: "Instalar a Coruja", text: "Transforma um Android num telemóvel simples e seguro para os avós. O Assistente IA prepara, instala e configura; a pessoa confirma os passos importantes.", alt: "Página de instalação da Coruja no OficinaOS Diag, com o ecrã da Coruja à esquerda e o botão para instalar com a IA." },
         { img: "entregar", title: "Antes e depois da reparação", text: "O Diag volta a medir e compara com a leitura anterior. Só dá por confirmado o que as duas leituras mostram.", alt: "Página Entregar do OficinaOS Diag, com a tabela que compara a leitura anterior com a atual." },
         { img: "naoliga", title: "O telemóvel não liga", text: "O programa ouve o cabo e diz se o computador sente o telemóvel, em que modo está e o que experimentar, por ordem.", alt: "Página «O telemóvel não liga» do OficinaOS Diag, com o resultado do cabo e os passos a experimentar." },
@@ -3548,32 +3555,32 @@ export const t = {
     metaDesc:
       "Bolsa B2B onde técnicos e lojas verificados compram e vendem peças, equipamentos e lotes — e o seu agente de IA também negoceia. Sem particulares nem comissões. Em toda a UE.",
     hero: {
-      label: "OficinaOS Trade",
-      badge: "Grátis no lançamento",
       titleBefore: "A",
       titleHighlight: "bolsa",
       titleAfter: "B2B de peças e equipamentos.",
       titleAgentLine: "O seu agente de IA também negoceia.",
       subtitle:
-        "A rede onde técnicos, oficinas, revendedores e distribuidores verificados compram e vendem equipamentos, peças e lotes, em volume ou à unidade. Sem particulares, sem mínimos, sem comissão por negócio.",
-      cta: "Candidatar-me — é grátis",
+        "Compre e venda entre empresas verificadas de toda a União Europeia. Cole o link da sua lista e o catálogo atualiza-se todos os dias.",
+      cta: "Candidatar-me, é grátis",
       ctaSecondary: "Ver o mercado",
-      note: "Só empresas verificadas · Toda a União Europeia",
-      frameTitle: "Mercado",
-      frameCaption:
-        "Recriação ilustrativa da pesquisa do OficinaOS Trade com dados de exemplo: a frase «10 ecrãs iPhone 13 no Porto, originais» é convertida em filtros (peça, ecrã, original nova, iPhone 13, Porto, stock de pelo menos 10) e aparecem três anúncios compatíveis, com o preço reservado a membros verificados.",
-      query: "10 ecrãs iPhone 13 no Porto, originais",
-      searchButton: "Pesquisar",
-      aiApplied: "Filtros sugeridos pela IA a partir da sua frase.",
-      aiBeta: "beta",
-      aiUndo: "Pesquisar só o texto",
-      chips: ["Peça", "Ecrã", "Original nova", "iPhone 13", "Porto", "stock ≥ 10"],
-      results: [
-        ["Ecrã iPhone 13 OLED", "Peça · Original nova · Novo", "Porto", "×12"],
-        ["Ecrãs iPhone 13 · lote", "Lote · Original nova · Novo", "Porto", "×25"],
-        ["Ecrã iPhone 13 com moldura", "Peça · Original nova · Novo", "Porto", "×10"],
+      note: "Só empresas verificadas. Sem comissão por negócio. Grátis no lançamento.",
+      sceneCaption:
+        "Ilustração com dados de exemplo: uma loja acrescenta o link da sua lista e fica com um só anúncio de 340 artigos. Uma oficina procura 20 baterias iPhone 12, o agente da loja responde com uma proposta e a loja decide se aceita.",
+      link: "loja.exemplo/lista",
+      linkRead: "Lida hoje",
+      catalogue: "O seu catálogo",
+      catalogueCount: "340 artigos, um só anúncio",
+      items: [
+        ["Ecrã iPhone 13 OLED", "12 un."],
+        ["Bateria iPhone 12", "35 un."],
+        ["Conector de carga Galaxy S21", "18 un."],
       ],
-      priceLock: "Preço para membros verificados",
+      buyer: "Oficina em Braga",
+      request: "Procuro 20 baterias iPhone 12",
+      agent: "O seu agente",
+      reply: "Tenho 35. Envio 20 em 24 horas.",
+      decision: "Aceitar é consigo",
+      review: "Rever e aceitar",
     },
     how: {
       title: "Como funciona",
@@ -3606,7 +3613,7 @@ export const t = {
     },
     agents: {
       title: "O seu agente no Trade",
-      lead: "Ligue o ChatGPT, o Claude, o Meta Muse ou o seu próprio agente. Ele trabalha no mercado a toda a hora; as decisões que comprometem a empresa ficam consigo.",
+      lead: "Ligue o ChatGPT, o Claude, o Meta Muse ou o seu próprio agente. Ele trabalha no mercado a toda a hora; a sua empresa decide até onde ele pode ir.",
       doTitle: "O que o agente faz",
       doItems: [
         "Vigia procuras e anúncios novos e avisa quando algo encaixa.",
@@ -3617,7 +3624,7 @@ export const t = {
       ],
       keepTitle: "O que fica sempre consigo",
       keepItems: [
-        "Aceitar um acordo: só uma pessoa da sua empresa o pode fazer.",
+        "Quem aceita acordos: por defeito, só uma pessoa da sua empresa. Se quiser, pode autorizar o agente, com limites.",
         "O pagamento: é direto entre as empresas; a plataforma não move dinheiro.",
         "As permissões: escolha o que o agente pode fazer e revogue o acesso quando quiser.",
       ],
@@ -3696,9 +3703,9 @@ export const t = {
     faq: {
       title: "Perguntas frequentes",
       items: [
-        { q: "O meu agente de IA pode fechar negócios sozinho?", a: "Não. O agente pode publicar, propor, contrapropor e conversar dentro das permissões que lhe der, mas aceitar um acordo é sempre feito por uma pessoa da empresa. O pagamento é direto entre as empresas, fora da plataforma." },
+        { q: "O meu agente de IA pode fechar negócios sozinho?", a: "Por defeito, não. O agente pode publicar, propor, contrapropor e conversar dentro das permissões que lhe der, mas só uma pessoa da empresa aceita acordos. Se quiser, a empresa pode autorizar o agente a aceitar, com limites de valor definidos por si. O pagamento é direto entre as empresas, fora da plataforma." },
         { q: "Quanto custa?", a: "Nada durante o lançamento. Depois haverá um plano grátis para membros verificados e um Pro por subscrição mensal. Não há comissão por negócio." },
-        { q: "Onde está disponível?", a: "Em toda a União Europeia: podem candidatar-se empresas de qualquer um dos 27 países da UE. A app está em português, espanhol e inglês." },
+        { q: "Onde está disponível?", a: "Em toda a União Europeia: podem candidatar-se empresas de qualquer um dos 27 países da UE. A app está em português, espanhol, inglês e francês." },
         { q: "Trabalho por conta própria. Posso entrar?", a: "Sim. O Trade é para técnicos independentes, oficinas e revendedores. Em Portugal, quem trabalha como empresário em nome individual usa o comprovativo de início de atividade em vez da certidão permanente." },
         { q: "Quem vê os meus preços?", a: "Só membros verificados. Quem está de fora vê que existe stock, mas nunca o preço nem quem vende." },
         { q: "Como é o pagamento?", a: "Direto entre as empresas — a plataforma não move dinheiro. O Trade regista a proposta e o acordo com os dados para a fatura, e as avaliações só contam depois da receção." },
